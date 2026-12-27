@@ -1,0 +1,499 @@
+{
+ "table": "solider_army_cfg",
+ "source_file": "hotall/byteconfig/solider_army_cfg.bytes",
+ "record_count": 27,
+ "raw_bytes_sum_records_including_id": 3996,
+ "sha256_source": "ba967e6ac1d8e1c13fee9c5bfe2e470d864cdb16ed3ba2ec44a6c81dc742388b",
+ "decode_level": "full",
+ "fields_decoded": "ints[9]+attacker_effect+defender_effect+empty_field_or_info",
+ "validation": "27/27 行结构完整并逐行与 Lua soliderarmyconfig 比对通过",
+ "ref_type_counts": {},
+ "records": [
+  {
+   "id": 1000,
+   "ints": [
+    1,
+    100000,
+    0,
+    1,
+    1,
+    2,
+    8,
+    101,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "01000000a08601000000000001000000010000000200000008000000650000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 1001,
+   "ints": [
+    1,
+    100000,
+    0,
+    1,
+    1,
+    2,
+    8,
+    101,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "01000000a08601000000000001000000010000000200000008000000650000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 1002,
+   "ints": [
+    1,
+    100000,
+    0,
+    1,
+    1,
+    2,
+    8,
+    101,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "01000000a08601000000000001000000010000000200000008000000650000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 1003,
+   "ints": [
+    1,
+    100000,
+    0,
+    1,
+    1,
+    2,
+    8,
+    101,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "01000000a08601000000000001000000010000000200000008000000650000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 1004,
+   "ints": [
+    2,
+    100000,
+    0,
+    1,
+    1,
+    2,
+    8,
+    101,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "02000000a08601000000000001000000010000000200000008000000650000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 1005,
+   "ints": [
+    1,
+    100000,
+    0,
+    1,
+    1,
+    2,
+    8,
+    101,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "01000000a08601000000000001000000010000000200000008000000650000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 2000,
+   "ints": [
+    2,
+    100000,
+    0,
+    2,
+    1,
+    2,
+    8,
+    102,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "02000000a08601000000000002000000010000000200000008000000660000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 2001,
+   "ints": [
+    2,
+    100000,
+    0,
+    2,
+    1,
+    2,
+    8,
+    102,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "02000000a08601000000000002000000010000000200000008000000660000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 2002,
+   "ints": [
+    2,
+    100000,
+    0,
+    2,
+    1,
+    2,
+    8,
+    102,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "02000000a08601000000000002000000010000000200000008000000660000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 2003,
+   "ints": [
+    2,
+    100000,
+    0,
+    2,
+    1,
+    2,
+    8,
+    102,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "02000000a08601000000000002000000010000000200000008000000660000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 2004,
+   "ints": [
+    2,
+    100000,
+    0,
+    2,
+    1,
+    2,
+    8,
+    102,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "02000000a08601000000000002000000010000000200000008000000660000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 2005,
+   "ints": [
+    2,
+    100000,
+    0,
+    2,
+    1,
+    2,
+    8,
+    102,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "02000000a08601000000000002000000010000000200000008000000660000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 3000,
+   "ints": [
+    3,
+    100000,
+    0,
+    1,
+    1,
+    2,
+    8,
+    103,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "03000000a08601000000000001000000010000000200000008000000670000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 3001,
+   "ints": [
+    3,
+    100000,
+    0,
+    1,
+    1,
+    2,
+    8,
+    103,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "03000000a08601000000000001000000010000000200000008000000670000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 3002,
+   "ints": [
+    3,
+    100000,
+    0,
+    1,
+    1,
+    2,
+    8,
+    103,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "03000000a08601000000000001000000010000000200000008000000670000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 3003,
+   "ints": [
+    3,
+    100000,
+    0,
+    1,
+    1,
+    2,
+    8,
+    103,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "03000000a08601000000000001000000010000000200000008000000670000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 3004,
+   "ints": [
+    3,
+    100000,
+    0,
+    1,
+    1,
+    2,
+    8,
+    103,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "03000000a08601000000000001000000010000000200000008000000670000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 3005,
+   "ints": [
+    3,
+    100000,
+    0,
+    1,
+    1,
+    2,
+    8,
+    103,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "03000000a08601000000000001000000010000000200000008000000670000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 4000,
+   "ints": [
+    4,
+    100000,
+    0,
+    1,
+    2,
+    2,
+    14,
+    0,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "04000000a0860100000000000100000002000000020000000e000000000000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 4001,
+   "ints": [
+    4,
+    100000,
+    0,
+    1,
+    2,
+    2,
+    14,
+    0,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "04000000a0860100000000000100000002000000020000000e000000000000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 4002,
+   "ints": [
+    4,
+    100000,
+    0,
+    1,
+    2,
+    2,
+    14,
+    0,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "04000000a0860100000000000100000002000000020000000e000000000000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 4003,
+   "ints": [
+    4,
+    100000,
+    0,
+    1,
+    2,
+    2,
+    14,
+    0,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "04000000a0860100000000000100000002000000020000000e000000000000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 4004,
+   "ints": [
+    4,
+    100000,
+    0,
+    1,
+    2,
+    2,
+    14,
+    0,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "04000000a0860100000000000100000002000000020000000e000000000000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 4005,
+   "ints": [
+    4,
+    100000,
+    0,
+    1,
+    2,
+    2,
+    14,
+    0,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "04000000a0860100000000000100000002000000020000000e000000000000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 10000,
+   "ints": [
+    1,
+    100000,
+    0,
+    1,
+    1,
+    2,
+    8,
+    101,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "01000000a08601000000000001000000010000000200000008000000650000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 20000,
+   "ints": [
+    2,
+    100000,
+    0,
+    2,
+    1,
+    2,
+    8,
+    102,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "02000000a08601000000000002000000010000000200000008000000660000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  },
+  {
+   "id": 30000,
+   "ints": [
+    3,
+    100000,
+    0,
+    1,
+    1,
+    2,
+    8,
+    103,
+    0
+   ],
+   "attacker_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "defender_effect": "Effect/BattleEffect/public_effect/gongjian_effect",
+   "empty_field_or_info": "",
+   "raw_payload_hex": "03000000a08601000000000001000000010000000200000008000000670000000000000001314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f65666665637401314566666563742f426174746c654566666563742f7075626c69635f6566666563742f676f6e676a69616e5f6566666563740100"
+  }
+ ]
+}

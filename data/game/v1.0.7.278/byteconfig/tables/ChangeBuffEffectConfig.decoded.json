@@ -1,0 +1,96 @@
+{
+ "table": "ChangeBuffEffectConfig",
+ "source_file": "hotall/byteconfig/ChangeBuffEffectConfig.bytes",
+ "record_count": 3,
+ "raw_bytes_sum_records_including_id": 600,
+ "sha256_source": "894b7d47861213dcd51943baec18dcb9b9727a1a6f07f99934c0be7d50c7eb27",
+ "decode_level": "generic",
+ "fields_decoded": "describe(prefix)+refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex",
+ "validation": "通用解码：describe 3/3 行有前缀（含空串，不等于都有名字）；typed token 8 个；原始负载逐字节保留",
+ "ref_type_counts": {
+  "BattleEffectConfig": 8
+ },
+ "records": [
+  {
+   "id": 11111100384,
+   "describe": "ChangeBuffEffectConfigzuoshaoaddtime",
+   "payload_len": 114,
+   "refs": [],
+   "ref_counts": {},
+   "strings": [],
+   "raw_payload_hex": "01244368616e676542756666456666656374436f6e6669677a756f7368616f61646474696d65000100000000000000000101000000000010000000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000001000000000000000000000000000000000001000000000000000001000000020000000100000000010000000000"
+  },
+  {
+   "id": 10305200384,
+   "describe": "ChangeBuffEffectConfigyaoshi",
+   "payload_len": 182,
+   "refs": [
+    {
+     "offset": 112,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10305200314
+    },
+    {
+     "offset": 125,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10305201314
+    },
+    {
+     "offset": 138,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10305202314
+    },
+    {
+     "offset": 151,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10305203314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 4
+   },
+   "strings": [],
+   "raw_payload_hex": "011c4368616e676542756666456666656374436f6e66696779616f736869000100000000000000000100000000010100000008000000010000000000000000000000000000000000000000000100000000010100000034330000000000000101000000e1320000000000000000000000000000000000000001000000000000000001000000000000000104000000012b051066bae03c6602000000012b051066a2e43c6602000000012b0510668ae83c6602000000012b05106672ec3c6602000000010300000008000000200000004000000000"
+  },
+  {
+   "id": 10305201384,
+   "describe": "ChangeBuffEffectConfigyaoshi",
+   "payload_len": 182,
+   "refs": [
+    {
+     "offset": 112,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10305205314
+    },
+    {
+     "offset": 125,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10305206314
+    },
+    {
+     "offset": 138,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10305207314
+    },
+    {
+     "offset": 151,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10305208314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 4
+   },
+   "strings": [],
+   "raw_payload_hex": "011c4368616e676542756666456666656374436f6e66696779616f736869000100000000000000000100000000010100000008000000010000000000000000000000000000000000000000000100000000010100000034330000000000000101000000e1320000000000000000000000000000000000000001000000000000000001000000000000000104000000012b05106642f43c6602000000012b0510662af83c6602000000012b05106612fc3c6602000000012b051066faff3c6602000000010300000008000000200000004000000000"
+  }
+ ]
+}

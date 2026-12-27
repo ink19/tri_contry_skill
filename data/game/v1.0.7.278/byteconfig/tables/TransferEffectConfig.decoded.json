@@ -1,0 +1,63 @@
+{
+ "table": "TransferEffectConfig",
+ "source_file": "hotall/byteconfig/TransferEffectConfig.bytes",
+ "record_count": 2,
+ "raw_bytes_sum_records_including_id": 276,
+ "sha256_source": "b1d3a8f4eb07b93453a202218c2555ab8ed36edf055ef39d164e5e475a1e59e0",
+ "decode_level": "generic",
+ "fields_decoded": "describe(prefix)+refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex",
+ "validation": "通用解码：describe 2/2 行有前缀（含空串，不等于都有名字）；typed token 4 个；原始负载逐字节保留",
+ "ref_type_counts": {
+  "BattleSkillConfig": 4
+ },
+ "records": [
+  {
+   "id": 11011101383,
+   "describe": "",
+   "payload_len": 128,
+   "refs": [
+    {
+     "offset": 66,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11011103112
+    },
+    {
+     "offset": 79,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11011101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "010000010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000100000000000000000000000000000000000001fbec06ca881950900200000001fbec06cab811509002000000010100000008000000010000000001000000000100000000000000000000000000000000"
+  },
+  {
+   "id": 1210100383,
+   "describe": "",
+   "payload_len": 128,
+   "refs": [
+    {
+     "offset": 66,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1210100112
+    },
+    {
+     "offset": 79,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1210101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "010000010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000100000000000000000000000000000000000001fbec06ca90a920480000000001fbec06ca78ad204800000000010100000078000000010000000001000000000100000000000000000100000000000000"
+  }
+ ]
+}

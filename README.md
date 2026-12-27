@@ -78,9 +78,11 @@ cargo build --release --manifest-path rust_sim/Cargo.toml
   - 25 名武将修正后的兵种适性
   - 补全并实装缘分【魏之肱骨】（夏侯惇 + 夏侯渊）
   - 修正 6 件宝物发动概率（`镇泣戟 40%`、`铁脊蛇矛 35%`、`祛疾符水 60%`、`八面汉剑 60%`、`明月珰 38%/升橙59%`、`缚将索 28%/升紫35%/升橙50%`）
-- `data/game/v1.0.7.278/` 收录补充导出的原始结构化数据（均为纯通用游戏配置，不含个人数据）：
+  - **持续伤害（DOT）基础倍率由 `0.58` 校准为官方 `0.65`**（`DamageEffectConfig` 灼烧/中毒/溃逃/伤损均为 `0.65`，并与 `game_rules_doc.txt` 4 组实机对照误差 `<0.25%` 吻合）
+- `data/game/v1.0.7.278/` 收录全量提取的通用游戏配置（不含个人数据与音频/UI 噪声表）：
   - `treasure_skills_113.json`：113 件宝物全品质×10 级参数与升阶加成（含原始 `%`）
   - `treasure_up_class_130.json`：130 条宝物升阶拓片消耗表
   - `low_quality_heroes_24.json`：24 名紫/蓝起步武将初始与升橙技能渲染
   - `global_cfg_736.json`：736 项全局常量表
-- 仍待补齐的底层硬缺口：`hotall/byteconfig/` 二进制结算与 Buff 配置（`BuffEffectConfig.bytes` / `BattleBehaviorConfig.bytes` / `BattleConstConfig.bytes`）、210 条战法独立参数与发动概率、兵种进阶/战术语言文本（原包本身缺失）、以及核心伤害/成长公式曲线。
+  - `byteconfig/`：79 张非空 ByteConfig 全部解码后的核心战斗表（`BattleBehaviorConfig_719`、`BuffEffectConfig_814`、`BattleConstConfig`、`skill_parameter_cfg_768`、`type_hash_dict_26`、`byteconfig_index_181`、`missing_config_level_var_191.csv` 及 `tables/` 下 64 张战斗逻辑/效果表）
+- 已确认的静态边界：原始 C# 属性名、`libil2cpp.so` 原生伤害公式代码、188 个未随包下发的 `ConfigLevelVar` ID 以及兵种进阶/战术缺失文本均不在当前热更包中。

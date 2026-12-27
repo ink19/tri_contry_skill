@@ -1,0 +1,22 @@
+{
+ "table": "EventConditionEffectConfig",
+ "source_file": "hotall/byteconfig/EventConditionEffectConfig.bytes",
+ "record_count": 1,
+ "raw_bytes_sum_records_including_id": 135,
+ "sha256_source": "45a08d1ad0485bf41c4bd38c99637bc9863dc75d35c44c814d093102c39571e2",
+ "decode_level": "generic",
+ "fields_decoded": "describe(prefix)+refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex",
+ "validation": "通用解码：describe 1/1 行有前缀（含空串，不等于都有名字）；typed token 0 个；原始负载逐字节保留",
+ "ref_type_counts": {},
+ "records": [
+  {
+   "id": 11207100325,
+   "describe": "",
+   "payload_len": 125,
+   "refs": [],
+   "ref_counts": {},
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000001000000000000000000000000000000000000000000000000000001000000000001000000000100000000000000000000000000000000000000000001000000000000000000000000"
+  }
+ ]
+}

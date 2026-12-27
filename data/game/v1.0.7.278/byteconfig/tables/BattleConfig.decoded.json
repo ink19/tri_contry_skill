@@ -1,0 +1,87 @@
+{
+ "table": "BattleConfig",
+ "source_file": "hotall/byteconfig/BattleConfig.bytes",
+ "record_count": 6,
+ "raw_bytes_sum_records_including_id": 126,
+ "sha256_source": "5c4d710f111e7c4e66b2b2221f8f121ab0e4a08716ae6106fe5511059f37d789",
+ "decode_level": "full",
+ "fields_decoded": "refs:[BattleSkillConfig → u64 id]",
+ "validation": "6/6 行 13B typed ref：type4=0xbb0e62fd(BattleSkillConfig)，目标 id=323033",
+ "ref_type_counts": {
+  "BattlePointsConfig": 6
+ },
+ "records": [
+  {
+   "id": 550000,
+   "refs": [
+    {
+     "offset": 0,
+     "type": "BattlePointsConfig",
+     "type_hash": "0xbb0e62fd",
+     "id": 323033
+    }
+   ],
+   "raw_payload_hex": "01fd620ebbd9ed040000000000"
+  },
+  {
+   "id": 610000,
+   "refs": [
+    {
+     "offset": 0,
+     "type": "BattlePointsConfig",
+     "type_hash": "0xbb0e62fd",
+     "id": 323033
+    }
+   ],
+   "raw_payload_hex": "01fd620ebbd9ed040000000000"
+  },
+  {
+   "id": 550001,
+   "refs": [
+    {
+     "offset": 0,
+     "type": "BattlePointsConfig",
+     "type_hash": "0xbb0e62fd",
+     "id": 323033
+    }
+   ],
+   "raw_payload_hex": "01fd620ebbd9ed040000000000"
+  },
+  {
+   "id": 550002,
+   "refs": [
+    {
+     "offset": 0,
+     "type": "BattlePointsConfig",
+     "type_hash": "0xbb0e62fd",
+     "id": 323033
+    }
+   ],
+   "raw_payload_hex": "01fd620ebbd9ed040000000000"
+  },
+  {
+   "id": 550003,
+   "refs": [
+    {
+     "offset": 0,
+     "type": "BattlePointsConfig",
+     "type_hash": "0xbb0e62fd",
+     "id": 323033
+    }
+   ],
+   "raw_payload_hex": "01fd620ebbd9ed040000000000"
+  },
+  {
+   "id": 550004,
+   "refs": [
+    {
+     "offset": 0,
+     "type": "BattlePointsConfig",
+     "type_hash": "0xbb0e62fd",
+     "id": 323033
+    }
+   ],
+   "raw_payload_hex": "01fd620ebbd9ed040000000000"
+  }
+ ]
+}

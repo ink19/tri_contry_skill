@@ -1,0 +1,102 @@
+{
+ "table": "DivideEffectConfig",
+ "source_file": "hotall/byteconfig/DivideEffectConfig.bytes",
+ "record_count": 2,
+ "raw_bytes_sum_records_including_id": 310,
+ "sha256_source": "8cd419711645543de3ae1d23f0d6c20e954e6f783930345ad40f8c0980b5b25a",
+ "decode_level": "generic",
+ "fields_decoded": "describe(prefix)+refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex",
+ "validation": "通用解码：describe 2/2 行有前缀（含空串，不等于都有名字）；typed token 10 个；原始负载逐字节保留",
+ "ref_type_counts": {
+  "BattleEffectConfig": 8,
+  "BattleSkillConfig": 2
+ },
+ "records": [
+  {
+   "id": 10014200385,
+   "describe": "",
+   "payload_len": 158,
+   "refs": [
+    {
+     "offset": 75,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100067101314
+    },
+    {
+     "offset": 88,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100081101314
+    },
+    {
+     "offset": 101,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10014200314
+    },
+    {
+     "offset": 114,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10014201112
+    },
+    {
+     "offset": 132,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10014200316
+    },
+    {
+     "offset": 145,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10014200206
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 5,
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0100000100000000000000000100000000010000000001000000000000000000000000000000000000000000010000000001000000000100000000000000000000000000000000000103000000012b05106682ca764c17000000012b051066026a4c4d17000000012b051066fa91e4540200000001fbec06ca1895e454020000000102000000012b051066fc91e45402000000012b0510668e91e45402000000"
+  },
+  {
+   "id": 10414200385,
+   "describe": "",
+   "payload_len": 132,
+   "refs": [
+    {
+     "offset": 75,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100060100314
+    },
+    {
+     "offset": 88,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100061100314
+    },
+    {
+     "offset": 101,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10414201112
+    },
+    {
+     "offset": 119,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10414200314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 3,
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0100000100000000000000000100000000010000000001000000000000000000000000000000000000000000010000000001000000000100000000000000000000000000000000000102000000012b051066daf60b4c17000000012b0510661a391b4c1700000001fbec06ca1819bc6c020000000101000000012b051066fa15bc6c02000000"
+  }
+ ]
+}

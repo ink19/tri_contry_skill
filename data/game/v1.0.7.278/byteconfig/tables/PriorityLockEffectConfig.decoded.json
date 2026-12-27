@@ -1,0 +1,41 @@
+{
+ "table": "PriorityLockEffectConfig",
+ "source_file": "hotall/byteconfig/PriorityLockEffectConfig.bytes",
+ "record_count": 1,
+ "raw_bytes_sum_records_including_id": 144,
+ "sha256_source": "a9339894ebf65aad01d2e272ef064f36d3126d98d317ad923f34ab6da2459b0f",
+ "decode_level": "generic",
+ "fields_decoded": "describe(prefix)+refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex",
+ "validation": "通用解码：describe 1/1 行有前缀（含空串，不等于都有名字）；typed token 2 个；原始负载逐字节保留",
+ "ref_type_counts": {
+  "BattleSkillConfig": 1,
+  "BattleEffectConfig": 1
+ },
+ "records": [
+  {
+   "id": 101021100000,
+   "describe": "",
+   "payload_len": 134,
+   "refs": [
+    {
+     "offset": 103,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1231900112
+    },
+    {
+     "offset": 121,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 101021100314
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1,
+    "BattleEffectConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000101000000010000000100000000000000000100000000010000000001000000000100000000000000000001000100000000010001000000000100010000000001000100000000010000000001000000000100000000010000000000000000000000000000000001fbec06cad04d6d49000000000101000000012b0510661aa9538517000000"
+  }
+ ]
+}

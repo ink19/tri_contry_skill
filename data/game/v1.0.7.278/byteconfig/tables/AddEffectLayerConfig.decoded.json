@@ -1,0 +1,27 @@
+{
+ "table": "AddEffectLayerConfig",
+ "source_file": "hotall/byteconfig/AddEffectLayerConfig.bytes",
+ "record_count": 1,
+ "raw_bytes_sum_records_including_id": 94,
+ "sha256_source": "40d15e425856ea3f1421eeb84e5431f72cf6e240131ca4c643a0499aca23a9fd",
+ "decode_level": "generic",
+ "fields_decoded": "describe(prefix)+refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex",
+ "validation": "通用解码：describe 1/1 行有前缀（含空串，不等于都有名字）；typed token 0 个；原始负载逐字节保留",
+ "ref_type_counts": {},
+ "records": [
+  {
+   "id": 10404200392,
+   "describe": "",
+   "payload_len": 84,
+   "refs": [],
+   "ref_counts": {},
+   "strings": [
+    {
+     "offset": 73,
+     "value": "shenggu"
+    }
+   ],
+   "raw_payload_hex": "0100000100000000000000000100000000010000000001000000000000000000000000000000000000000000010000000000000000000000000000000000000001000000000101000000077368656e67677502000000"
+  }
+ ]
+}

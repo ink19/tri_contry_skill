@@ -1,0 +1,33 @@
+{
+ "table": "SpellComboEffectConfig",
+ "source_file": "hotall/byteconfig/SpellComboEffectConfig.bytes",
+ "record_count": 1,
+ "raw_bytes_sum_records_including_id": 132,
+ "sha256_source": "ca8a1a2a3f6b92b37aed588148c909bd654feaaa5423d9b29b376e646103d918",
+ "decode_level": "generic",
+ "fields_decoded": "describe(prefix)+refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex",
+ "validation": "通用解码：describe 1/1 行有前缀（含空串，不等于都有名字）；typed token 1 个；原始负载逐字节保留",
+ "ref_type_counts": {
+  "const_double": 1
+ },
+ "records": [
+  {
+   "id": 1220500000,
+   "describe": "",
+   "payload_len": 122,
+   "refs": [
+    {
+     "offset": 83,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0100010000000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000001000000000000000000000000000000000001000000010100000001ffffffff000000000000f03f000000000000f03f0101000000a48e0100000000000100000001"
+  }
+ ]
+}

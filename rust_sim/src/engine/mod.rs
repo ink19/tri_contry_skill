@@ -2112,7 +2112,9 @@ impl<'a> BattleSim<'a> {
                             side: s_side as usize,
                             idx: s_idx as usize,
                         };
-                        let mut rate = 0.58;
+                        // DamageEffectConfig.bytes 官方常量（灼烧/中毒/溃逃/伤损均为 0.65）
+                        // 实机战报 game_rules_doc 交叉验证：溃逃/普攻 1.6209 vs 0.65/0.40=1.625；溃逃/碧蛟长刀 0.9270~0.9294 vs 0.65/0.70=0.9286
+                        let mut rate = 0.65;
                         if (0..3).any(|idx| {
                             let x = &self.teams[s_side as usize][idx];
                             x.alive() && x.hero == HeroId::ZhangBaoQun && x.sk == 2

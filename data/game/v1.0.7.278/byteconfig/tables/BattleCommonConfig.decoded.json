@@ -1,0 +1,317 @@
+{
+ "table": "BattleCommonConfig",
+ "source_file": "hotall/byteconfig/BattleCommonConfig.bytes",
+ "record_count": 40,
+ "raw_bytes_sum_records_including_id": 1238,
+ "sha256_source": "57cf3e302254ab94356601f46ac633ab718bc5fe67cbf30f8e04d025446674a9",
+ "decode_level": "full",
+ "fields_decoded": "params(ASCII 字符串数组)",
+ "validation": "40/40 行 params 与 Lua mixing/battlecommonconfig 的 Params 一致；Lua 的中文描述不在二进制中",
+ "ref_type_counts": {},
+ "records": [
+  {
+   "id": 1,
+   "params": [
+    "30"
+   ],
+   "raw_payload_hex": "0101000000023330"
+  },
+  {
+   "id": 2,
+   "params": [
+    "30"
+   ],
+   "raw_payload_hex": "0101000000023330"
+  },
+  {
+   "id": 3,
+   "params": [
+    "Effect/currency_other/guangquan_effect/guangquan_effect_lan"
+   ],
+   "raw_payload_hex": "01010000003b4566666563742f63757272656e63795f6f746865722f6775616e677175616e5f6566666563742f6775616e677175616e5f6566666563745f6c616e"
+  },
+  {
+   "id": 4,
+   "params": [
+    "Effect/currency_other/guangquan_effect/guangquan_effect_hong"
+   ],
+   "raw_payload_hex": "01010000003c4566666563742f63757272656e63795f6f746865722f6775616e677175616e5f6566666563742f6775616e677175616e5f6566666563745f686f6e67"
+  },
+  {
+   "id": 5,
+   "params": [
+    "2"
+   ],
+   "raw_payload_hex": "01010000000132"
+  },
+  {
+   "id": 6,
+   "params": [
+    "1"
+   ],
+   "raw_payload_hex": "01010000000131"
+  },
+  {
+   "id": 7,
+   "params": [
+    "Effect/currency_other/yanwu_effect/yanwu_hit"
+   ],
+   "raw_payload_hex": "01010000002c4566666563742f63757272656e63795f6f746865722f79616e77755f6566666563742f79616e77755f686974"
+  },
+  {
+   "id": 8,
+   "params": [
+    "Role/qizhi/qizhi_blue_Prefab/qizhi_blue_Prefab_skeletonPrefab"
+   ],
+   "raw_payload_hex": "01010000003d526f6c652f71697a68692f71697a68695f626c75655f5072656661622f71697a68695f626c75655f5072656661625f736b656c65746f6e507265666162"
+  },
+  {
+   "id": 9,
+   "params": [
+    "Role/qizhi/qizhi_red_Prefab/qizhi_red_Prefab_skeletonPrefab"
+   ],
+   "raw_payload_hex": "01010000003b526f6c652f71697a68692f71697a68695f7265645f5072656661622f71697a68695f7265645f5072656661625f736b656c65746f6e507265666162"
+  },
+  {
+   "id": 10,
+   "params": [
+    "-20",
+    "30"
+   ],
+   "raw_payload_hex": "0102000000032d3230023330"
+  },
+  {
+   "id": 11,
+   "params": [
+    "50",
+    "30"
+   ],
+   "raw_payload_hex": "0102000000023530023330"
+  },
+  {
+   "id": 12,
+   "params": [
+    "1.5",
+    "1.5",
+    "1.5"
+   ],
+   "raw_payload_hex": "010300000003312e3503312e3503312e35"
+  },
+  {
+   "id": 13,
+   "params": [
+    "0",
+    "0",
+    "0"
+   ],
+   "raw_payload_hex": "0103000000013001300130"
+  },
+  {
+   "id": 14,
+   "params": [],
+   "raw_payload_hex": "0100000000"
+  },
+  {
+   "id": 15,
+   "params": [
+    "1.2"
+   ],
+   "raw_payload_hex": "010100000003312e32"
+  },
+  {
+   "id": 16,
+   "params": [
+    "1.5",
+    "0.83"
+   ],
+   "raw_payload_hex": "010200000003312e3504302e3833"
+  },
+  {
+   "id": 17,
+   "params": [
+    "Effect/currency_other/jian_effect/fx_e_jian_effect_108"
+   ],
+   "raw_payload_hex": "0101000000364566666563742f63757272656e63795f6f746865722f6a69616e5f6566666563742f66785f655f6a69616e5f6566666563745f313038"
+  },
+  {
+   "id": 18,
+   "params": [
+    "1.5"
+   ],
+   "raw_payload_hex": "010100000003312e35"
+  },
+  {
+   "id": 19,
+   "params": [
+    "0.1",
+    "0.8",
+    "0.8",
+    "0.8"
+   ],
+   "raw_payload_hex": "010400000003302e3103302e3803302e3803302e38"
+  },
+  {
+   "id": 20,
+   "params": [
+    "-10",
+    "3",
+    "2",
+    "0.7",
+    "-200",
+    "0.3"
+   ],
+   "raw_payload_hex": "0106000000032d31300133013203302e37042d32303003302e33"
+  },
+  {
+   "id": 21,
+   "params": [
+    "0",
+    "200",
+    "0"
+   ],
+   "raw_payload_hex": "01030000000130033230300130"
+  },
+  {
+   "id": 22,
+   "params": [
+    "8",
+    "12"
+   ],
+   "raw_payload_hex": "01020000000138023132"
+  },
+  {
+   "id": 23,
+   "params": [
+    "0.2",
+    "0.08",
+    "0.1"
+   ],
+   "raw_payload_hex": "010300000003302e3204302e303803302e31"
+  },
+  {
+   "id": 24,
+   "params": [
+    "Effect/currency_other/kaizhan_effect/kaizhan_effect",
+    "2"
+   ],
+   "raw_payload_hex": "0102000000334566666563742f63757272656e63795f6f746865722f6b61697a68616e5f6566666563742f6b61697a68616e5f6566666563740132"
+  },
+  {
+   "id": 25,
+   "params": [
+    "0"
+   ],
+   "raw_payload_hex": "01010000000130"
+  },
+  {
+   "id": 26,
+   "params": [
+    "-50",
+    "230"
+   ],
+   "raw_payload_hex": "0102000000032d353003323330"
+  },
+  {
+   "id": 27,
+   "params": [
+    "50",
+    "130"
+   ],
+   "raw_payload_hex": "010200000002353003313330"
+  },
+  {
+   "id": 28,
+   "params": [
+    "Effect/Ui_effect/shifangshibai_effect/shifangshibai_effect"
+   ],
+   "raw_payload_hex": "01010000003a4566666563742f55695f6566666563742f73686966616e677368696261695f6566666563742f73686966616e677368696261695f656666656374"
+  },
+  {
+   "id": 29,
+   "params": [
+    "Effect/currency_other/kaichang_effect/kaichang_effect",
+    "1.4"
+   ],
+   "raw_payload_hex": "0102000000354566666563742f63757272656e63795f6f746865722f6b61696368616e675f6566666563742f6b61696368616e675f65666665637403312e34"
+  },
+  {
+   "id": 30,
+   "params": [
+    "4"
+   ],
+   "raw_payload_hex": "01010000000134"
+  },
+  {
+   "id": 31,
+   "params": [
+    "24301"
+   ],
+   "raw_payload_hex": "0101000000053234333031"
+  },
+  {
+   "id": 32,
+   "params": [
+    "24302"
+   ],
+   "raw_payload_hex": "0101000000053234333032"
+  },
+  {
+   "id": 33,
+   "params": [
+    "300003"
+   ],
+   "raw_payload_hex": "010100000006333030303033"
+  },
+  {
+   "id": 34,
+   "params": [
+    "200006"
+   ],
+   "raw_payload_hex": "010100000006323030303036"
+  },
+  {
+   "id": 35,
+   "params": [
+    "200007"
+   ],
+   "raw_payload_hex": "010100000006323030303037"
+  },
+  {
+   "id": 36,
+   "params": [
+    "910008"
+   ],
+   "raw_payload_hex": "010100000006393130303038"
+  },
+  {
+   "id": 37,
+   "params": [
+    "0",
+    "2",
+    "0"
+   ],
+   "raw_payload_hex": "0103000000013001320130"
+  },
+  {
+   "id": 38,
+   "params": [
+    "3000123"
+   ],
+   "raw_payload_hex": "01010000000733303030313233"
+  },
+  {
+   "id": 39,
+   "params": [
+    "3000124"
+   ],
+   "raw_payload_hex": "01010000000733303030313234"
+  },
+  {
+   "id": 40,
+   "params": [
+    "1"
+   ],
+   "raw_payload_hex": "01010000000131"
+  }
+ ]
+}

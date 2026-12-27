@@ -1,0 +1,606 @@
+{
+ "table": "ChoiceProbabilityEffectConfig",
+ "source_file": "hotall/byteconfig/ChoiceProbabilityEffectConfig.bytes",
+ "record_count": 19,
+ "raw_bytes_sum_records_including_id": 2873,
+ "sha256_source": "18949c9371b61412d498f183aae4554ad758782ff429df3fa70f14e766265d38",
+ "decode_level": "generic",
+ "fields_decoded": "describe(prefix)+refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex",
+ "validation": "通用解码：describe 19/19 行有前缀（含空串，不等于都有名字）；typed token 59 个；原始负载逐字节保留",
+ "ref_type_counts": {
+  "BattleEffectConfig": 59
+ },
+ "records": [
+  {
+   "id": 10407200309,
+   "describe": "",
+   "payload_len": 118,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10407200203
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10407203203
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000100000000000102000000012b051066cb45516c02000000012b0510668351516c020000000102000000000000000000e03f000000000000e03f"
+  },
+  {
+   "id": 10412200309,
+   "describe": "",
+   "payload_len": 118,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10412200314
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10412201314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000000000000000102000000012b0510667a919d6c02000000012b05106662959d6c020000000102000000000000000000e03f000000000000e03f"
+  },
+  {
+   "id": 10215200309,
+   "describe": "",
+   "payload_len": 118,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100061100314
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100060100314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000100000000000102000000012b0510661a391b4c17000000012b051066daf60b4c170000000102000000000000000000e03f000000000000e03f"
+  },
+  {
+   "id": 10412201309,
+   "describe": "",
+   "payload_len": 118,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10412202314
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10412203314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000000000000000102000000012b0510664a999d6c02000000012b051066329d9d6c020000000102000000000000000000e03f000000000000e03f"
+  },
+  {
+   "id": 11304101309,
+   "describe": "",
+   "payload_len": 181,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100084100314
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100082100314
+    },
+    {
+     "offset": 97,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100061100314
+    },
+    {
+     "offset": 110,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100060100314
+    },
+    {
+     "offset": 123,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100083100314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 5
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000100000000000105000000012b051066da2c7a4d17000000012b0510665aa85b4d17000000012b0510661a391b4c17000000012b051066daf60b4c17000000012b0510669aea6a4d1700000001050000009a9999999999c93f9a9999999999c93f9a9999999999c93f9a9999999999c93f9a9999999999c93f"
+  },
+  {
+   "id": 1200200309,
+   "describe": "",
+   "payload_len": 160,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100080100314
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100081100314
+    },
+    {
+     "offset": 97,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100082100314
+    },
+    {
+     "offset": 110,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100083100314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 4
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000000000000000104000000012b051066da233d4d17000000012b0510661a664c4d17000000012b0510665aa85b4d17000000012b0510669aea6a4d170000000104000000000000000000d03f000000000000d03f000000000000d03f000000000000d03f"
+  },
+  {
+   "id": 31002100309,
+   "describe": "",
+   "payload_len": 160,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 31002101314
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 31002100314
+    },
+    {
+     "offset": 97,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 31002102314
+    },
+    {
+     "offset": 110,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 31002103314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 4
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000000000000000104000000012b0510664286de3707000000012b0510665a82de3707000000012b0510662a8ade3707000000012b051066128ede37070000000104000000000000000000d03f000000000000d03f000000000000d03f000000000000d03f"
+  },
+  {
+   "id": 11564100309,
+   "describe": "",
+   "payload_len": 118,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 11564100203
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 11564101203
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 2
+   },
+   "strings": [
+    {
+     "offset": 75,
+     "value": "fk*F"
+    },
+    {
+     "offset": 88,
+     "value": "fS.F"
+    }
+   ],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000000000000000102000000012b0510666b2a46b102000000012b051066532e46b1020000000102000000000000000000e03f000000000000e03f"
+  },
+  {
+   "id": 11213100309,
+   "describe": "",
+   "payload_len": 223,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100020100314
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100021100314
+    },
+    {
+     "offset": 97,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100022100314
+    },
+    {
+     "offset": 110,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100023100314
+    },
+    {
+     "offset": 123,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100024100314
+    },
+    {
+     "offset": 136,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100025100314
+    },
+    {
+     "offset": 149,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100026100314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 7
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000000000000000107000000012b051066da9ca94917000000012b0510661adfb84917000000012b0510665a21c84917000000012b0510669a63d74917000000012b051066daa5e64917000000012b0510661ae8f54917000000012b0510665a2a054a1700000001070000009a9999999999a93fb81e85eb51b8ae3f0ad7a3703d0ac73fb81e85eb51b8be3f9a9999999999b93fd7a3703d0ad7d33f0ad7a3703d0ac73f"
+  },
+  {
+   "id": 11217100309,
+   "describe": "",
+   "payload_len": 118,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 11217101314
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 11217102314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000000000000000102000000012b0510660262979c02000000012b051066ea65979c020000000102000000000000000000e03f000000000000e03f"
+  },
+  {
+   "id": 11006100309,
+   "describe": "",
+   "payload_len": 118,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100060100314
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 11006101314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000000000000000102000000012b051066daf60b4c17000000012b05106642c703900200000001020000009a9999999999e13fcdccccccccccdc3f"
+  },
+  {
+   "id": 11017100309,
+   "describe": "",
+   "payload_len": 160,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100080100314
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100081100314
+    },
+    {
+     "offset": 97,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100082100314
+    },
+    {
+     "offset": 110,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100083100314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 4
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000100000000000104000000012b051066da233d4d17000000012b0510661a664c4d17000000012b0510665aa85b4d17000000012b0510669aea6a4d170000000104000000000000000000d03f000000000000d03f000000000000d03f000000000000d03f"
+  },
+  {
+   "id": 10321200309,
+   "describe": "",
+   "payload_len": 118,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10321200314
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10321201314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000000000000000102000000012b051066ba04316702000000012b051066a2083167020000000102000000000000000000e03f000000000000e03f"
+  },
+  {
+   "id": 1232101309,
+   "describe": "",
+   "payload_len": 118,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 1232102314
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 1232103314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000000000000000102000000012b051066aa63704900000000012b05106692677049000000000102000000000000000000e03f000000000000e03f"
+  },
+  {
+   "id": 1460400309,
+   "describe": "",
+   "payload_len": 223,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100020100314
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100021100314
+    },
+    {
+     "offset": 97,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100022100314
+    },
+    {
+     "offset": 110,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100023100314
+    },
+    {
+     "offset": 123,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100024100314
+    },
+    {
+     "offset": 136,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100025100314
+    },
+    {
+     "offset": 149,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100026100314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 7
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000000000000000107000000012b051066da9ca94917000000012b0510661adfb84917000000012b0510665a21c84917000000012b0510669a63d74917000000012b051066daa5e64917000000012b0510661ae8f54917000000012b0510665a2a054a1700000001070000009a9999999999a93fb81e85eb51b8ae3f0ad7a3703d0ac73fb81e85eb51b8be3f9a9999999999b93fd7a3703d0ad7d33f0ad7a3703d0ac73f"
+  },
+  {
+   "id": 11557100309,
+   "describe": "",
+   "payload_len": 160,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100080100314
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100081100314
+    },
+    {
+     "offset": 97,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100082100314
+    },
+    {
+     "offset": 110,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 100083100314
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 4
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000000000000000104000000012b051066da233d4d17000000012b0510661a664c4d17000000012b0510665aa85b4d17000000012b0510669aea6a4d170000000104000000000000000000d03f000000000000d03f000000000000d03f000000000000d03f"
+  },
+  {
+   "id": 10022200309,
+   "describe": "",
+   "payload_len": 118,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10022200301
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10022201301
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000000000000000102000000012b051066eda35e5502000000012b051066d5a75e55020000000102000000000000000000e03f000000000000e03f"
+  },
+  {
+   "id": 10113200309,
+   "describe": "",
+   "payload_len": 118,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10113200301
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10113201301
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000000000000000102000000012b051066ad30cb5a02000000012b0510669534cb5a020000000102000000000000000000e03f000000000000e03f"
+  },
+  {
+   "id": 1211400309,
+   "describe": "",
+   "payload_len": 118,
+   "refs": [
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 1211400203
+    },
+    {
+     "offset": 84,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 1211401203
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000000010000000000000000000000000000000000000102000000012b0510660b80344800000000012b051066f3833448000000000102000000000000000000e03f000000000000e03f"
+  }
+ ]
+}

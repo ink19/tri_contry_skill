@@ -1,0 +1,77 @@
+{
+ "table": "BattleGlobleConfig",
+ "source_file": "hotall/byteconfig/BattleGlobleConfig.bytes",
+ "record_count": 7,
+ "raw_bytes_sum_records_including_id": 187,
+ "sha256_source": "97be8276652265e4846d1c425a1ec8d7ada5c554247abd601bdda2a67ca48ceb",
+ "decode_level": "full",
+ "fields_decoded": "values(ASCII 字符串数组)+trailing_flag(u32)",
+ "validation": "7/7 行完整消费至 EOF；与 battle_globle_cfg 同结构",
+ "ref_type_counts": {},
+ "records": [
+  {
+   "id": 1,
+   "values": [
+    "8"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000001380100000000"
+  },
+  {
+   "id": 2,
+   "values": [
+    "4"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000001340100000000"
+  },
+  {
+   "id": 3,
+   "values": [
+    "0.05",
+    "0.06",
+    "0.07",
+    "0.08",
+    "0.09",
+    "0.1",
+    "0.11",
+    "0.12"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010800000004302e303504302e303604302e303704302e303804302e303903302e3104302e313104302e31320100000000"
+  },
+  {
+   "id": 4,
+   "values": [
+    "15001"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "01010000000531353030310100000000"
+  },
+  {
+   "id": 5,
+   "values": [
+    "1.1",
+    "0.9"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010200000003312e3103302e390100000000"
+  },
+  {
+   "id": 6,
+   "values": [
+    "1"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000001310100000000"
+  },
+  {
+   "id": 7,
+   "values": [
+    "1"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000001310100000000"
+  }
+ ]
+}

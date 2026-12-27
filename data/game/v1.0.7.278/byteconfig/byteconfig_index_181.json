@@ -1,0 +1,1269 @@
+[
+ {
+  "file": "15501_15501.bytes",
+  "表名": "15501_15501",
+  "字节数": 33476,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15501_15502.bytes",
+  "表名": "15501_15502",
+  "字节数": 32465,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15501_15503.bytes",
+  "表名": "15501_15503",
+  "字节数": 32986,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15501_15504.bytes",
+  "表名": "15501_15504",
+  "字节数": 32253,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15501_15505.bytes",
+  "表名": "15501_15505",
+  "字节数": 33229,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15501_15506.bytes",
+  "表名": "15501_15506",
+  "字节数": 32986,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15502_15501.bytes",
+  "表名": "15502_15501",
+  "字节数": 32465,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15502_15502.bytes",
+  "表名": "15502_15502",
+  "字节数": 31454,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15502_15503.bytes",
+  "表名": "15502_15503",
+  "字节数": 31975,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15502_15504.bytes",
+  "表名": "15502_15504",
+  "字节数": 31242,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15502_15505.bytes",
+  "表名": "15502_15505",
+  "字节数": 32218,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15502_15506.bytes",
+  "表名": "15502_15506",
+  "字节数": 31975,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15503_15501.bytes",
+  "表名": "15503_15501",
+  "字节数": 32986,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15503_15502.bytes",
+  "表名": "15503_15502",
+  "字节数": 31975,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15503_15503.bytes",
+  "表名": "15503_15503",
+  "字节数": 32496,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15503_15504.bytes",
+  "表名": "15503_15504",
+  "字节数": 31763,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15503_15505.bytes",
+  "表名": "15503_15505",
+  "字节数": 32739,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15503_15506.bytes",
+  "表名": "15503_15506",
+  "字节数": 32496,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15504_15501.bytes",
+  "表名": "15504_15501",
+  "字节数": 32253,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15504_15502.bytes",
+  "表名": "15504_15502",
+  "字节数": 31242,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15504_15503.bytes",
+  "表名": "15504_15503",
+  "字节数": 31763,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15504_15504.bytes",
+  "表名": "15504_15504",
+  "字节数": 31030,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15504_15505.bytes",
+  "表名": "15504_15505",
+  "字节数": 32006,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15504_15506.bytes",
+  "表名": "15504_15506",
+  "字节数": 31763,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15505_15501.bytes",
+  "表名": "15505_15501",
+  "字节数": 33229,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15505_15502.bytes",
+  "表名": "15505_15502",
+  "字节数": 32218,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15505_15503.bytes",
+  "表名": "15505_15503",
+  "字节数": 32739,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15505_15504.bytes",
+  "表名": "15505_15504",
+  "字节数": 32006,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15505_15505.bytes",
+  "表名": "15505_15505",
+  "字节数": 32982,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15505_15506.bytes",
+  "表名": "15505_15506",
+  "字节数": 32739,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15506_15501.bytes",
+  "表名": "15506_15501",
+  "字节数": 32986,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15506_15502.bytes",
+  "表名": "15506_15502",
+  "字节数": 31975,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15506_15503.bytes",
+  "表名": "15506_15503",
+  "字节数": 32496,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15506_15504.bytes",
+  "表名": "15506_15504",
+  "字节数": 31763,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15506_15505.bytes",
+  "表名": "15506_15505",
+  "字节数": 32739,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "15506_15506.bytes",
+  "表名": "15506_15506",
+  "字节数": 32496,
+  "记录数": null,
+  "类别": "非ByteConfig格式(数字命名,另一套资源)"
+ },
+ {
+  "file": "AddEffectLayerConfig.bytes",
+  "表名": "AddEffectLayerConfig",
+  "字节数": 109,
+  "记录数": 1,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "AddEffectLimitEffectConfig.bytes",
+  "表名": "AddEffectLimitEffectConfig",
+  "字节数": 844,
+  "记录数": 5,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "AddEffectOfContainStatusAvatarAmountEffectConfig.bytes",
+  "表名": "AddEffectOfContainStatusAvatarAmountEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "AggroSkillConfig.bytes",
+  "表名": "AggroSkillConfig",
+  "字节数": 966,
+  "记录数": 11,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "AppendAttackEffectConfig.bytes",
+  "表名": "AppendAttackEffectConfig",
+  "字节数": 3131,
+  "记录数": 23,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "ArmySkillConfig.bytes",
+  "表名": "ArmySkillConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "AttackEffectConfig.bytes",
+  "表名": "AttackEffectConfig",
+  "字节数": 2023,
+  "记录数": 21,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "AudioConfig.bytes",
+  "表名": "AudioConfig",
+  "字节数": 75111,
+  "记录数": 2608,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "BalanceEffectConfig.bytes",
+  "表名": "BalanceEffectConfig",
+  "字节数": 3094,
+  "记录数": 14,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "BattleBehaviorConfig.bytes",
+  "表名": "BattleBehaviorConfig",
+  "字节数": 146391,
+  "记录数": 719,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "BattleCommonConfig.bytes",
+  "表名": "BattleCommonConfig",
+  "字节数": 1363,
+  "记录数": 40,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "BattleComparerConfig.bytes",
+  "表名": "BattleComparerConfig",
+  "字节数": 25515,
+  "记录数": 214,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "BattleComparerTextConfig.bytes",
+  "表名": "BattleComparerTextConfig",
+  "字节数": 2362,
+  "记录数": 20,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "BattleConfig.bytes",
+  "表名": "BattleConfig",
+  "字节数": 159,
+  "记录数": 6,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "BattleConstConfig.bytes",
+  "表名": "BattleConstConfig",
+  "字节数": 51,
+  "记录数": 1,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "BattleFetterConfig.bytes",
+  "表名": "BattleFetterConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "BattleGlobleConfig.bytes",
+  "表名": "BattleGlobleConfig",
+  "字节数": 213,
+  "记录数": 7,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "BattleImpactPropertyConfig.bytes",
+  "表名": "BattleImpactPropertyConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "BattlePointsConfig.bytes",
+  "表名": "BattlePointsConfig",
+  "字节数": 628,
+  "记录数": 1,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "BattlePreloadConfig.bytes",
+  "表名": "BattlePreloadConfig",
+  "字节数": 1810,
+  "记录数": 23,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "BattleRoleConfig.bytes",
+  "表名": "BattleRoleConfig",
+  "字节数": 6510,
+  "记录数": 100,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "BattleSetFirstTargetConfig.bytes",
+  "表名": "BattleSetFirstTargetConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "BattleSoloConfig.bytes",
+  "表名": "BattleSoloConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "BattleSupportConfig.bytes",
+  "表名": "BattleSupportConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "BattleTerrainConfig.bytes",
+  "表名": "BattleTerrainConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "BattleTextConfig.bytes",
+  "表名": "BattleTextConfig",
+  "字节数": 11453,
+  "记录数": 107,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "BattleTroopsConfig.bytes",
+  "表名": "BattleTroopsConfig",
+  "字节数": 35773,
+  "记录数": 24,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "BattleViewConfig.bytes",
+  "表名": "BattleViewConfig",
+  "字节数": 310,
+  "记录数": 2,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "BounceEffectsEffectConfig.bytes",
+  "表名": "BounceEffectsEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "BuffChangeEachEffectConfig.bytes",
+  "表名": "BuffChangeEachEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "BuffEffectConfig.bytes",
+  "表名": "BuffEffectConfig",
+  "字节数": 188891,
+  "记录数": 814,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "CameraShakeEffectConfig.bytes",
+  "表名": "CameraShakeEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "CameraZoomConfig.bytes",
+  "表名": "CameraZoomConfig",
+  "字节数": 1186,
+  "记录数": 2,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "ChangeBehaviorEffectConfig.bytes",
+  "表名": "ChangeBehaviorEffectConfig",
+  "字节数": 383,
+  "记录数": 3,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "ChangeBuffEffectConfig.bytes",
+  "表名": "ChangeBuffEffectConfig",
+  "字节数": 629,
+  "记录数": 3,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "ChangeTargetEffectConfig.bytes",
+  "表名": "ChangeTargetEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "ChargeEffectConfig.bytes",
+  "表名": "ChargeEffectConfig",
+  "字节数": 359,
+  "记录数": 2,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "CheckAroundRoleAmountEffectConfig.bytes",
+  "表名": "CheckAroundRoleAmountEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "CheckAttackTargetsAndAddEffectsEffectConfig.bytes",
+  "表名": "CheckAttackTargetsAndAddEffectsEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "CheckCauseDamageEffectConfig.bytes",
+  "表名": "CheckCauseDamageEffectConfig",
+  "字节数": 206,
+  "记录数": 1,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "CheckProbabilityChangeEffectConfig.bytes",
+  "表名": "CheckProbabilityChangeEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "CheckProbabilityEffectConfig.bytes",
+  "表名": "CheckProbabilityEffectConfig",
+  "字节数": 17920,
+  "记录数": 98,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "CheckPropertyEffectConfig.bytes",
+  "表名": "CheckPropertyEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "CheckRageAddEffectConfig.bytes",
+  "表名": "CheckRageAddEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "CheckStatusEffectConfig.bytes",
+  "表名": "CheckStatusEffectConfig",
+  "字节数": 8945,
+  "记录数": 51,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "CheckStatusProEffectConfig.bytes",
+  "表名": "CheckStatusProEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "CheckTypeEffectConfig.bytes",
+  "表名": "CheckTypeEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "ChoiceProbabilityEffectConfig.bytes",
+  "表名": "ChoiceProbabilityEffectConfig",
+  "字节数": 3014,
+  "记录数": 19,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "CommonBulletEffectConfig.bytes",
+  "表名": "CommonBulletEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "CommonChargeEffectConfig.bytes",
+  "表名": "CommonChargeEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "CommonDamageEffectConfig.bytes",
+  "表名": "CommonDamageEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "ComparerAddEffectEffectConfig.bytes",
+  "表名": "ComparerAddEffectEffectConfig",
+  "字节数": 135,
+  "记录数": 1,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "ComparerRandomRoleEffectConfig.bytes",
+  "表名": "ComparerRandomRoleEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "ConditionBuffEffectConfig.bytes",
+  "表名": "ConditionBuffEffectConfig",
+  "字节数": 28385,
+  "记录数": 131,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "ConditionFilterSkillConfig.bytes",
+  "表名": "ConditionFilterSkillConfig",
+  "字节数": 100757,
+  "记录数": 600,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "ConditionJuxtaposeEffectConfig.bytes",
+  "表名": "ConditionJuxtaposeEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "ConditionSwitchEffectConfig.bytes",
+  "表名": "ConditionSwitchEffectConfig",
+  "字节数": 27102,
+  "记录数": 140,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "ConvergeAttackEffectConfig.bytes",
+  "表名": "ConvergeAttackEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "CounterEffectConfig.bytes",
+  "表名": "CounterEffectConfig",
+  "字节数": 346,
+  "记录数": 2,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "DamageBindingEffectConfig.bytes",
+  "表名": "DamageBindingEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "DamageEffectConfig.bytes",
+  "表名": "DamageEffectConfig",
+  "字节数": 44349,
+  "记录数": 193,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "DamageTearingEffectConfig.bytes",
+  "表名": "DamageTearingEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "DamageTearingLinkEffectConfig.bytes",
+  "表名": "DamageTearingLinkEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "DamageTypeConfig.bytes",
+  "表名": "DamageTypeConfig",
+  "字节数": 126,
+  "记录数": 3,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "DamageValueTansitionEffectConfig.bytes",
+  "表名": "DamageValueTansitionEffectConfig",
+  "字节数": 456,
+  "记录数": 2,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "DeathSplashEffectConfig.bytes",
+  "表名": "DeathSplashEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "DelayEffectConfig.bytes",
+  "表名": "DelayEffectConfig",
+  "字节数": 25442,
+  "记录数": 181,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "DetonateEffectConfig.bytes",
+  "表名": "DetonateEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "DispelEffectConfig.bytes",
+  "表名": "DispelEffectConfig",
+  "字节数": 4257,
+  "记录数": 28,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "DivideEffectConfig.bytes",
+  "表名": "DivideEffectConfig",
+  "字节数": 332,
+  "记录数": 2,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "DuelEffectConfig.bytes",
+  "表名": "DuelEffectConfig",
+  "字节数": 233,
+  "记录数": 2,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "EasyHurtEffectConfig.bytes",
+  "表名": "EasyHurtEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "EffectProbabilityConfig.bytes",
+  "表名": "EffectProbabilityConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "EffectViewConfig.bytes",
+  "表名": "EffectViewConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "EventChangeConditionEffectConfig.bytes",
+  "表名": "EventChangeConditionEffectConfig",
+  "字节数": 507,
+  "记录数": 3,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "EventConditionEffectConfig.bytes",
+  "表名": "EventConditionEffectConfig",
+  "字节数": 150,
+  "记录数": 1,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "ExtendBuffEffectConfig.bytes",
+  "表名": "ExtendBuffEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "FirstAidEffectConfig.bytes",
+  "表名": "FirstAidEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "GetPropertyFromAnotherPropertyEffectConfig.bytes",
+  "表名": "GetPropertyFromAnotherPropertyEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "GhostEffectConfig.bytes",
+  "表名": "GhostEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "GolobalEffectConfig.bytes",
+  "表名": "GolobalEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "HaloEffectConfig.bytes",
+  "表名": "HaloEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "HealEffectConfig.bytes",
+  "表名": "HealEffectConfig",
+  "字节数": 16254,
+  "记录数": 93,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "HeroHaloEffectConfig.bytes",
+  "表名": "HeroHaloEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "IgnoreDefenceEffectConfig.bytes",
+  "表名": "IgnoreDefenceEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "IgnoreFallThroughEffectConfig.bytes",
+  "表名": "IgnoreFallThroughEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "InmunityEffectConfig.bytes",
+  "表名": "InmunityEffectConfig",
+  "字节数": 627,
+  "记录数": 4,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "InputTextConfig.bytes",
+  "表名": "InputTextConfig",
+  "字节数": 71867,
+  "记录数": 5314,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "LockTargetEffectConfig.bytes",
+  "表名": "LockTargetEffectConfig",
+  "字节数": 298,
+  "记录数": 2,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "MountSkillSpropertyEffectConfig.bytes",
+  "表名": "MountSkillSpropertyEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "MountViewConfig.bytes",
+  "表名": "MountViewConfig",
+  "字节数": 345,
+  "记录数": 10,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "MutexSearchEffectConfig.bytes",
+  "表名": "MutexSearchEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "OverHealToDamageConfig.bytes",
+  "表名": "OverHealToDamageConfig",
+  "字节数": 137,
+  "记录数": 1,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "PencentDamageEffectConfig.bytes",
+  "表名": "PencentDamageEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "PreconditionsConfig.bytes",
+  "表名": "PreconditionsConfig",
+  "字节数": 479,
+  "记录数": 6,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "PriorityFilterEffectConfig.bytes",
+  "表名": "PriorityFilterEffectConfig",
+  "字节数": 117,
+  "记录数": 1,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "PriorityLockEffectConfig.bytes",
+  "表名": "PriorityLockEffectConfig",
+  "字节数": 160,
+  "记录数": 1,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "PropertyStealBuffEffectConfig.bytes",
+  "表名": "PropertyStealBuffEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "PropertyStealEffectConfig.bytes",
+  "表名": "PropertyStealEffectConfig",
+  "字节数": 1264,
+  "记录数": 8,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "RageEffectConfig.bytes",
+  "表名": "RageEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "ReduceHpPercentEffectConfig.bytes",
+  "表名": "ReduceHpPercentEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "ReplaceAdditionalEffectConfig.bytes",
+  "表名": "ReplaceAdditionalEffectConfig",
+  "字节数": 2760,
+  "记录数": 23,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "ReplaceSkillEffectConfig.bytes",
+  "表名": "ReplaceSkillEffectConfig",
+  "字节数": 3491,
+  "记录数": 27,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "RepressEffectConfig.bytes",
+  "表名": "RepressEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "RoleAttrConfig.bytes",
+  "表名": "RoleAttrConfig",
+  "字节数": 2544,
+  "记录数": 40,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "RoleCountryChangeEffectConfig.bytes",
+  "表名": "RoleCountryChangeEffectConfig",
+  "字节数": 137,
+  "记录数": 1,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "RoleViewConfig.bytes",
+  "表名": "RoleViewConfig",
+  "字节数": 19858,
+  "记录数": 83,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "SalvoEffectConfig.bytes",
+  "表名": "SalvoEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "SceneEventEffectConfig.bytes",
+  "表名": "SceneEventEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "ShareDamageEffectConfig.bytes",
+  "表名": "ShareDamageEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "ShareDmgEffectVAlueConfig.bytes",
+  "表名": "ShareDmgEffectVAlueConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "ShieldEffectConfig.bytes",
+  "表名": "ShieldEffectConfig",
+  "字节数": 1341,
+  "记录数": 8,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "SkillCastEffectConfig.bytes",
+  "表名": "SkillCastEffectConfig",
+  "字节数": 40162,
+  "记录数": 360,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "SneakEffectConfig.bytes",
+  "表名": "SneakEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "SoliderArmyConfig.bytes",
+  "表名": "SoliderArmyConfig",
+  "字节数": 3656,
+  "记录数": 24,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "SpellComboEffectConfig.bytes",
+  "表名": "SpellComboEffectConfig",
+  "字节数": 147,
+  "记录数": 1,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "SputterEffectConfig.bytes",
+  "表名": "SputterEffectConfig",
+  "字节数": 1157,
+  "记录数": 7,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "StartTreatedHealEffectConfig.bytes",
+  "表名": "StartTreatedHealEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "StatisticsTimesEffectConfig.bytes",
+  "表名": "StatisticsTimesEffectConfig",
+  "字节数": 48405,
+  "记录数": 170,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "StatisticsTimesRefreshEffectConfig.bytes",
+  "表名": "StatisticsTimesRefreshEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "SuppressEffectConfig.bytes",
+  "表名": "SuppressEffectConfig",
+  "字节数": 507,
+  "记录数": 4,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "SwornBrothersEffectConfig.bytes",
+  "表名": "SwornBrothersEffectConfig",
+  "字节数": 158,
+  "记录数": 1,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "TagTargetEffectConfig.bytes",
+  "表名": "TagTargetEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "TalentSystemConfig.bytes",
+  "表名": "TalentSystemConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "TargetsFilterEffectConfig.bytes",
+  "表名": "TargetsFilterEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "TauntEffectConfig.bytes",
+  "表名": "TauntEffectConfig",
+  "字节数": 425,
+  "记录数": 3,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "TimeBombConfig.bytes",
+  "表名": "TimeBombConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "TrackBulletConfig.bytes",
+  "表名": "TrackBulletConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "TransferDamageConfig.bytes",
+  "表名": "TransferDamageConfig",
+  "字节数": 119,
+  "记录数": 1,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "TransferEffectConfig.bytes",
+  "表名": "TransferEffectConfig",
+  "字节数": 298,
+  "记录数": 2,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "TransmitDamageEffectConfig.bytes",
+  "表名": "TransmitDamageEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "TransmitEffectConfig.bytes",
+  "表名": "TransmitEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "UseSuperSkillAgainConfig.bytes",
+  "表名": "UseSuperSkillAgainConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "VampireAddForceEffectConfig.bytes",
+  "表名": "VampireAddForceEffectConfig",
+  "字节数": 9,
+  "记录数": 0,
+  "类别": "空表(9字节哨兵)"
+ },
+ {
+  "file": "army_restrain_cfg.bytes",
+  "表名": "army_restrain_cfg",
+  "字节数": 3516,
+  "记录数": 25,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "audio_cfg.bytes",
+  "表名": "audio_cfg",
+  "字节数": 78975,
+  "记录数": 3034,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "battle_const_cfg.bytes",
+  "表名": "battle_const_cfg",
+  "字节数": 51,
+  "记录数": 1,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "battle_globle_cfg.bytes",
+  "表名": "battle_globle_cfg",
+  "字节数": 613,
+  "记录数": 22,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "battle_pvpfix_cfg.bytes",
+  "表名": "battle_pvpfix_cfg",
+  "字节数": 281,
+  "记录数": 5,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "battle_role_cfg.bytes",
+  "表名": "battle_role_cfg",
+  "字节数": 9113,
+  "记录数": 110,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "battle_text_cfg.bytes",
+  "表名": "battle_text_cfg",
+  "字节数": 17030,
+  "记录数": 159,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "battle_veiw_cfg.bytes",
+  "表名": "battle_veiw_cfg",
+  "字节数": 938,
+  "记录数": 9,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "map.bytes",
+  "表名": "map",
+  "字节数": 120824,
+  "记录数": null,
+  "类别": "非ByteConfig格式(地图数据)"
+ },
+ {
+  "file": "role_attr_cfg.bytes",
+  "表名": "role_attr_cfg",
+  "字节数": 2610,
+  "记录数": 41,
+  "类别": "非空配置表"
+ },
+ {
+  "file": "solider_army_cfg.bytes",
+  "表名": "solider_army_cfg",
+  "字节数": 4114,
+  "记录数": 27,
+  "类别": "非空配置表"
+ }
+]

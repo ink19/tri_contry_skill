@@ -1,0 +1,49 @@
+{
+ "table": "OverHealToDamageConfig",
+ "source_file": "hotall/byteconfig/OverHealToDamageConfig.bytes",
+ "record_count": 1,
+ "raw_bytes_sum_records_including_id": 122,
+ "sha256_source": "2fb41d773e99bed18e10240d6852f549293d8856952934289534f08c301475ca",
+ "decode_level": "generic",
+ "fields_decoded": "describe(prefix)+refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex",
+ "validation": "通用解码：describe 1/1 行有前缀（含空串，不等于都有名字）；typed token 3 个；原始负载逐字节保留",
+ "ref_type_counts": {
+  "BattleSkillConfig": 1,
+  "ConfigLevelVar": 1,
+  "BattleEffectConfig": 1
+ },
+ "records": [
+  {
+   "id": 3304500306,
+   "describe": "",
+   "payload_len": 112,
+   "refs": [
+    {
+     "offset": 58,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3304500112
+    },
+    {
+     "offset": 76,
+     "type": "ConfigLevelVar",
+     "type_hash": "0x87c42685",
+     "id": 33045101
+    },
+    {
+     "offset": 89,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 3304500301
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1,
+    "ConfigLevelVar": 1,
+    "BattleEffectConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000000000000000000000000000000000001fbec06ca90abf6c4000000000101000000018526c4876d3af80100000000012b0510664dacf6c40000000001000000000100000000"
+  }
+ ]
+}

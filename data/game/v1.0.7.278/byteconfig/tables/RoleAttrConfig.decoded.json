@@ -1,0 +1,373 @@
+{
+ "table": "RoleAttrConfig",
+ "source_file": "hotall/byteconfig/RoleAttrConfig.bytes",
+ "record_count": 40,
+ "raw_bytes_sum_records_including_id": 2418,
+ "sha256_source": "cc79920f4fbc00bcf1744d25b2257af90d82af264ebf5b5b5881f38ae7eec85b",
+ "decode_level": "full",
+ "fields_decoded": "u32_a+u32_b+u32_c+attrName+describe",
+ "validation": "40/40 行完整消费；与 role_attr_cfg 同结构（无 Lua 镜像，少 role_attr_cfg 的第 41 行）",
+ "ref_type_counts": {},
+ "records": [
+  {
+   "id": 1,
+   "u32_a": 1,
+   "u32_b": 1,
+   "u32_c": 1,
+   "attrName": "BattleProperty_1",
+   "describe": "Role_Attributes_desc1",
+   "raw_payload_hex": "0115526f6c655f417474726962757465735f64657363310100000001000000010000000110426174746c6550726f70657274795f31"
+  },
+  {
+   "id": 2,
+   "u32_a": 1,
+   "u32_b": 2,
+   "u32_c": 2,
+   "attrName": "BattleProperty_2",
+   "describe": "",
+   "raw_payload_hex": "01000100000002000000020000000110426174746c6550726f70657274795f32"
+  },
+  {
+   "id": 3,
+   "u32_a": 2,
+   "u32_b": 1,
+   "u32_c": 1,
+   "attrName": "BattleProperty_3",
+   "describe": "Role_Attributes_desc3",
+   "raw_payload_hex": "0115526f6c655f417474726962757465735f64657363330200000001000000010000000110426174746c6550726f70657274795f33"
+  },
+  {
+   "id": 4,
+   "u32_a": 2,
+   "u32_b": 2,
+   "u32_c": 2,
+   "attrName": "BattleProperty_4",
+   "describe": "",
+   "raw_payload_hex": "01000200000002000000020000000110426174746c6550726f70657274795f34"
+  },
+  {
+   "id": 5,
+   "u32_a": 3,
+   "u32_b": 1,
+   "u32_c": 1,
+   "attrName": "BattleProperty_5",
+   "describe": "Role_Attributes_desc5",
+   "raw_payload_hex": "0115526f6c655f417474726962757465735f64657363350300000001000000010000000110426174746c6550726f70657274795f35"
+  },
+  {
+   "id": 6,
+   "u32_a": 3,
+   "u32_b": 2,
+   "u32_c": 2,
+   "attrName": "BattleProperty_6",
+   "describe": "",
+   "raw_payload_hex": "01000300000002000000020000000110426174746c6550726f70657274795f36"
+  },
+  {
+   "id": 7,
+   "u32_a": 4,
+   "u32_b": 1,
+   "u32_c": 1,
+   "attrName": "BattleProperty_7",
+   "describe": "Role_Attributes_desc7",
+   "raw_payload_hex": "0115526f6c655f417474726962757465735f64657363370400000001000000010000000110426174746c6550726f70657274795f37"
+  },
+  {
+   "id": 8,
+   "u32_a": 4,
+   "u32_b": 2,
+   "u32_c": 2,
+   "attrName": "BattleProperty_8",
+   "describe": "",
+   "raw_payload_hex": "01000400000002000000020000000110426174746c6550726f70657274795f38"
+  },
+  {
+   "id": 9,
+   "u32_a": 5,
+   "u32_b": 1,
+   "u32_c": 1,
+   "attrName": "BattleProperty_9",
+   "describe": "Role_Attributes_desc9",
+   "raw_payload_hex": "0115526f6c655f417474726962757465735f64657363390500000001000000010000000110426174746c6550726f70657274795f39"
+  },
+  {
+   "id": 10,
+   "u32_a": 6,
+   "u32_b": 1,
+   "u32_c": 1,
+   "attrName": "BattleProperty_10",
+   "describe": "Role_Attributes_desc10",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736331300600000001000000010000000111426174746c6550726f70657274795f3130"
+  },
+  {
+   "id": 11,
+   "u32_a": 7,
+   "u32_b": 1,
+   "u32_c": 1,
+   "attrName": "BattleProperty_11",
+   "describe": "Role_Attributes_desc11",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736331310700000001000000010000000111426174746c6550726f70657274795f3131"
+  },
+  {
+   "id": 12,
+   "u32_a": 8,
+   "u32_b": 1,
+   "u32_c": 1,
+   "attrName": "BattleProperty_12",
+   "describe": "Role_Attributes_desc12",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736331320800000001000000010000000111426174746c6550726f70657274795f3132"
+  },
+  {
+   "id": 13,
+   "u32_a": 9,
+   "u32_b": 1,
+   "u32_c": 1,
+   "attrName": "BattleProperty_13",
+   "describe": "Role_Attributes_desc13",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736331330900000001000000010000000111426174746c6550726f70657274795f3133"
+  },
+  {
+   "id": 14,
+   "u32_a": 10,
+   "u32_b": 1,
+   "u32_c": 1,
+   "attrName": "BattleProperty_14",
+   "describe": "Role_Attributes_desc14",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736331340a00000001000000010000000111426174746c6550726f70657274795f3134"
+  },
+  {
+   "id": 15,
+   "u32_a": 11,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_15",
+   "describe": "Role_Attributes_desc15",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736331350b00000002000000010000000111426174746c6550726f70657274795f3135"
+  },
+  {
+   "id": 16,
+   "u32_a": 12,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_16",
+   "describe": "Role_Attributes_desc16",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736331360c00000002000000010000000111426174746c6550726f70657274795f3136"
+  },
+  {
+   "id": 17,
+   "u32_a": 13,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_17",
+   "describe": "Role_Attributes_desc17",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736331370d00000002000000010000000111426174746c6550726f70657274795f3137"
+  },
+  {
+   "id": 18,
+   "u32_a": 14,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_18",
+   "describe": "Role_Attributes_desc18",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736331380e00000002000000010000000111426174746c6550726f70657274795f3138"
+  },
+  {
+   "id": 19,
+   "u32_a": 15,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_19",
+   "describe": "Role_Attributes_desc19",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736331390f00000002000000010000000111426174746c6550726f70657274795f3139"
+  },
+  {
+   "id": 20,
+   "u32_a": 16,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_20",
+   "describe": "Role_Attributes_desc20",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736332301000000002000000010000000111426174746c6550726f70657274795f3230"
+  },
+  {
+   "id": 21,
+   "u32_a": 17,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_21",
+   "describe": "Role_Attributes_desc21",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736332311100000002000000010000000111426174746c6550726f70657274795f3231"
+  },
+  {
+   "id": 22,
+   "u32_a": 18,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_22",
+   "describe": "Role_Attributes_desc22",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736332321200000002000000010000000111426174746c6550726f70657274795f3232"
+  },
+  {
+   "id": 23,
+   "u32_a": 19,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_23",
+   "describe": "Role_Attributes_desc23",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736332331300000002000000010000000111426174746c6550726f70657274795f3233"
+  },
+  {
+   "id": 24,
+   "u32_a": 20,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_24",
+   "describe": "Role_Attributes_desc24",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736332341400000002000000010000000111426174746c6550726f70657274795f3234"
+  },
+  {
+   "id": 25,
+   "u32_a": 21,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_25",
+   "describe": "Role_Attributes_desc25",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736332351500000002000000010000000111426174746c6550726f70657274795f3235"
+  },
+  {
+   "id": 26,
+   "u32_a": 22,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_26",
+   "describe": "Role_Attributes_desc26",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736332361600000002000000010000000111426174746c6550726f70657274795f3236"
+  },
+  {
+   "id": 27,
+   "u32_a": 23,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_27",
+   "describe": "Role_Attributes_desc27",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736332371700000002000000010000000111426174746c6550726f70657274795f3237"
+  },
+  {
+   "id": 28,
+   "u32_a": 24,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_28",
+   "describe": "Role_Attributes_desc28",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736332381800000002000000010000000111426174746c6550726f70657274795f3238"
+  },
+  {
+   "id": 29,
+   "u32_a": 25,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_29",
+   "describe": "Role_Attributes_desc29",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736332391900000002000000010000000111426174746c6550726f70657274795f3239"
+  },
+  {
+   "id": 30,
+   "u32_a": 26,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_30",
+   "describe": "Role_Attributes_desc30",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736333301a00000002000000010000000111426174746c6550726f70657274795f3330"
+  },
+  {
+   "id": 31,
+   "u32_a": 27,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_31",
+   "describe": "Role_Attributes_desc31",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736333311b00000002000000010000000111426174746c6550726f70657274795f3331"
+  },
+  {
+   "id": 32,
+   "u32_a": 28,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_32",
+   "describe": "Role_Attributes_desc32",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736333321c00000002000000010000000111426174746c6550726f70657274795f3332"
+  },
+  {
+   "id": 33,
+   "u32_a": 29,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_33",
+   "describe": "Role_Attributes_desc33",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736333331d00000002000000010000000111426174746c6550726f70657274795f3333"
+  },
+  {
+   "id": 34,
+   "u32_a": 30,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_34",
+   "describe": "Role_Attributes_desc34",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736333341e00000002000000010000000111426174746c6550726f70657274795f3334"
+  },
+  {
+   "id": 35,
+   "u32_a": 31,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_35",
+   "describe": "Role_Attributes_desc35",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736333351f00000002000000010000000111426174746c6550726f70657274795f3335"
+  },
+  {
+   "id": 36,
+   "u32_a": 32,
+   "u32_b": 0,
+   "u32_c": 1,
+   "attrName": "BattleProperty_36",
+   "describe": "Role_Attributes_desc36",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736333362000000000000000010000000111426174746c6550726f70657274795f3336"
+  },
+  {
+   "id": 37,
+   "u32_a": 33,
+   "u32_b": 0,
+   "u32_c": 1,
+   "attrName": "BattleProperty_37",
+   "describe": "Role_Attributes_desc37",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736333372100000000000000010000000111426174746c6550726f70657274795f3337"
+  },
+  {
+   "id": 38,
+   "u32_a": 34,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_38",
+   "describe": "Role_Attributes_desc38",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736333382200000002000000010000000111426174746c6550726f70657274795f3338"
+  },
+  {
+   "id": 39,
+   "u32_a": 35,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_39",
+   "describe": "Role_Attributes_desc39",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736333392300000002000000010000000111426174746c6550726f70657274795f3339"
+  },
+  {
+   "id": 40,
+   "u32_a": 36,
+   "u32_b": 2,
+   "u32_c": 1,
+   "attrName": "BattleProperty_40",
+   "describe": "Role_Attributes_desc40",
+   "raw_payload_hex": "0116526f6c655f417474726962757465735f6465736334302400000002000000010000000111426174746c6550726f70657274795f3430"
+  }
+ ]
+}

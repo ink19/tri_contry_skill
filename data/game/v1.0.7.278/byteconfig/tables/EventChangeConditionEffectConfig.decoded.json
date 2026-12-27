@@ -1,0 +1,87 @@
+{
+ "table": "EventChangeConditionEffectConfig",
+ "source_file": "hotall/byteconfig/EventChangeConditionEffectConfig.bytes",
+ "record_count": 3,
+ "raw_bytes_sum_records_including_id": 478,
+ "sha256_source": "01e683c5588023ecd2dfb51ae61e3889c59dc8f95cfdd91a628583832dca6ccb",
+ "decode_level": "generic",
+ "fields_decoded": "describe(prefix)+refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex",
+ "validation": "通用解码：describe 3/3 行有前缀（含空串，不等于都有名字）；typed token 4 个；原始负载逐字节保留",
+ "ref_type_counts": {
+  "BattleSkillConfig": 1,
+  "BattleEffectConfig": 3
+ },
+ "records": [
+  {
+   "id": 10007200381,
+   "describe": "",
+   "payload_len": 118,
+   "refs": [
+    {
+     "offset": 70,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10007201112
+    },
+    {
+     "offset": 92,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10007200314
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1,
+    "BattleEffectConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000600000001fbec06ca58c5795402000000ffffffff0101000000012b0510663ac27954020000009a9999999999b93f2300000000"
+  },
+  {
+   "id": 11114100381,
+   "describe": "EventChangeConditionEffectConfig11114100381",
+   "payload_len": 122,
+   "refs": [
+    {
+     "offset": 96,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 11114101315
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 1
+   },
+   "strings": [
+    {
+     "offset": 109,
+     "value": "333333"
+    }
+   ],
+   "raw_payload_hex": "012b4576656e744368616e6765436f6e646974696f6e456666656374436f6e66696731313131343130303338310001000000000000000001000000000100000000010000000000000000000000000000000000000000000101000000df320000000000000101000000343300000000000000000000000000000000000000000600000000e70300000101000000012b05106643ba739602000000333333333333c33f2300000001"
+  },
+  {
+   "id": 1310500381,
+   "describe": "EventChangeConditionEffectConfig11114100381",
+   "payload_len": 122,
+   "refs": [
+    {
+     "offset": 96,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 1310500315
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 1
+   },
+   "strings": [
+    {
+     "offset": 109,
+     "value": "333333"
+    }
+   ],
+   "raw_payload_hex": "012b4576656e744368616e6765436f6e646974696f6e456666656374436f6e66696731313131343130303338310001000000000000000001000000000100000000010000000000000000000000000000000000000000000101000000df320000000000000101000000343300000000000000000000000000000000000000000600000000e70300000101000000012b051066dba51c4e00000000333333333333c33f2300000000"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "table": "DamageTypeConfig",
+ "source_file": "hotall/byteconfig/DamageTypeConfig.bytes",
+ "record_count": 3,
+ "raw_bytes_sum_records_including_id": 108,
+ "sha256_source": "5b92e9917ed37fbd52af2570fd86766308c6b6bd20019c124a7098e4c876f7b0",
+ "decode_level": "full",
+ "fields_decoded": "name+8字节零+u32_after_zero8(1/2/3)+last_byte(2)",
+ "validation": "3/3 行完整消费；name=StrengthSkill/IntellectSkill/SpecialSkill；与 metadata 的 EDamageTypeId=DamageTypeId_801..803 语义相邻（字段名未在二进制中出现）",
+ "ref_type_counts": {},
+ "records": [
+  {
+   "id": 801,
+   "name": "StrengthSkill",
+   "u32_after_zero8": 1,
+   "last_byte": 2,
+   "raw_payload_hex": "010d537472656e677468536b696c6c00000000000000000100000002"
+  },
+  {
+   "id": 802,
+   "name": "IntellectSkill",
+   "u32_after_zero8": 2,
+   "last_byte": 2,
+   "raw_payload_hex": "010e496e74656c6c656374536b696c6c00000000000000000200000002"
+  },
+  {
+   "id": 803,
+   "name": "SpecialSkill",
+   "u32_after_zero8": 3,
+   "last_byte": 2,
+   "raw_payload_hex": "010c5370656369616c536b696c6c00000000000000000300000002"
+  }
+ ]
+}

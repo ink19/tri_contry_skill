@@ -1,0 +1,87 @@
+{
+ "table": "TauntEffectConfig",
+ "source_file": "hotall/byteconfig/TauntEffectConfig.bytes",
+ "record_count": 3,
+ "raw_bytes_sum_records_including_id": 395,
+ "sha256_source": "4aa344397eba815bcf8139ebf1421b146590bdcf725e7b3b168546e806ca175b",
+ "decode_level": "generic",
+ "fields_decoded": "describe(prefix)+refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex",
+ "validation": "通用解码：describe 3/3 行有前缀（含空串，不等于都有名字）；typed token 6 个；原始负载逐字节保留",
+ "ref_type_counts": {
+  "EffectViewConfig": 6
+ },
+ "records": [
+  {
+   "id": 100066100313,
+   "describe": "",
+   "payload_len": 111,
+   "refs": [
+    {
+     "offset": 80,
+     "type": "EffectViewConfig",
+     "type_hash": "0x0f5f32d8",
+     "id": 0
+    },
+    {
+     "offset": 93,
+     "type": "EffectViewConfig",
+     "type_hash": "0x0f5f32d8",
+     "id": 0
+    }
+   ],
+   "ref_counts": {
+    "EffectViewConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "0100010000000001000000000000000001000000000100000000010000000001000000000000000000000000000000000001000000000100000000010000000000000000000000000000000000010000000001d8325f0f000000000000000001d8325f0f00000000000000000100000000"
+  },
+  {
+   "id": 10103200313,
+   "describe": "",
+   "payload_len": 143,
+   "refs": [
+    {
+     "offset": 112,
+     "type": "EffectViewConfig",
+     "type_hash": "0x0f5f32d8",
+     "id": 0
+    },
+    {
+     "offset": 125,
+     "type": "EffectViewConfig",
+     "type_hash": "0x0f5f32d8",
+     "id": 0
+    }
+   ],
+   "ref_counts": {
+    "EffectViewConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "010001010000000100000001000000000000000001010000000000010000000000010100000010000000010000000001000000000000000000000000000000000001000000000101000000f1320000000000000101000000f23200000000000000000000000000000000000000010000000001d8325f0f000000000000000001d8325f0f00000000000000000100000000"
+  },
+  {
+   "id": 10307200313,
+   "describe": "",
+   "payload_len": 111,
+   "refs": [
+    {
+     "offset": 80,
+     "type": "EffectViewConfig",
+     "type_hash": "0x0f5f32d8",
+     "id": 0
+    },
+    {
+     "offset": 93,
+     "type": "EffectViewConfig",
+     "type_hash": "0x0f5f32d8",
+     "id": 0
+    }
+   ],
+   "ref_counts": {
+    "EffectViewConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "0100010000000001000000000000000001000000000100000000010000000001000000000000000000000000000000000001000000000100000000010000000000000000000000000000000000010000000001d8325f0f000000000000000001d8325f0f00000000000000000100000000"
+  }
+ ]
+}

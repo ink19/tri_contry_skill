@@ -1,0 +1,229 @@
+{
+ "table": "ShieldEffectConfig",
+ "source_file": "hotall/byteconfig/ShieldEffectConfig.bytes",
+ "record_count": 8,
+ "raw_bytes_sum_records_including_id": 1278,
+ "sha256_source": "62292cac6c4b6d7165d80b69a7121b202064f6cfdb99be64f6cf8ca6cedcca52",
+ "decode_level": "generic",
+ "fields_decoded": "describe(prefix)+refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex",
+ "validation": "通用解码：describe 8/8 行有前缀（含空串，不等于都有名字）；typed token 18 个；原始负载逐字节保留",
+ "ref_type_counts": {
+  "EffectViewConfig": 8,
+  "const_double": 3,
+  "ConfigLevelVar": 7
+ },
+ "records": [
+  {
+   "id": 90001100312,
+   "describe": "",
+   "payload_len": 172,
+   "refs": [
+    {
+     "offset": 74,
+     "type": "EffectViewConfig",
+     "type_hash": "0x0f5f32d8",
+     "id": 1
+    },
+    {
+     "offset": 100,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 50.0
+    },
+    {
+     "offset": 135,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    },
+    {
+     "offset": 148,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "EffectViewConfig": 1,
+    "const_double": 3
+   },
+   "strings": [],
+   "raw_payload_hex": "0100010000000001000000000000000001000000000100000000010000000000000000000000000000000000000000000101000000e73200000000000000010000000000000000000000000001d8325f0f01000000000000000000000100000000010100000001ffffffff00000000000049400100000001020000000200000003000000010200000001ffffffff000000000000f03f01ffffffff000000000000f03f0100000000000100000000"
+  },
+  {
+   "id": 10301312,
+   "describe": "",
+   "payload_len": 142,
+   "refs": [
+    {
+     "offset": 74,
+     "type": "EffectViewConfig",
+     "type_hash": "0x0f5f32d8",
+     "id": 1
+    },
+    {
+     "offset": 118,
+     "type": "ConfigLevelVar",
+     "type_hash": "0x87c42685",
+     "id": 103101
+    }
+   ],
+   "ref_counts": {
+    "EffectViewConfig": 1,
+    "ConfigLevelVar": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0100010000000001000000000000000001000000000100000000010000000000000000000000000000000000000000000101000000053300000000000000010000000000000000000000000001d8325f0f010000000000000000000001000000000100000000010000000101000000240000000101000000018526c487bd920100000000000100000000000100000000"
+  },
+  {
+   "id": 11300312,
+   "describe": "",
+   "payload_len": 142,
+   "refs": [
+    {
+     "offset": 74,
+     "type": "EffectViewConfig",
+     "type_hash": "0x0f5f32d8",
+     "id": 1
+    },
+    {
+     "offset": 118,
+     "type": "ConfigLevelVar",
+     "type_hash": "0x87c42685",
+     "id": 103102
+    }
+   ],
+   "ref_counts": {
+    "EffectViewConfig": 1,
+    "ConfigLevelVar": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0100010000000001000000000000000001000000000100000000010000000000000000000000000000000000000000000101000000063300000000000000010000000000000000000000000001d8325f0f010000000000000000000001000000000100000000010000000101000000240000000101000000018526c487be920100000000000100000000000100000000"
+  },
+  {
+   "id": 3303700312,
+   "describe": "",
+   "payload_len": 150,
+   "refs": [
+    {
+     "offset": 86,
+     "type": "EffectViewConfig",
+     "type_hash": "0x0f5f32d8",
+     "id": 1
+    },
+    {
+     "offset": 112,
+     "type": "ConfigLevelVar",
+     "type_hash": "0x87c42685",
+     "id": 33037101
+    }
+   ],
+   "ref_counts": {
+    "EffectViewConfig": 1,
+    "ConfigLevelVar": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "010001010000000200000001000000000000000001000000000100000000010000000000000000000000000000000000000000000101000000e732000000000000000101000000ed3200000000000000000000000000000001d8325f0f010000000000000000000001000000000101000000018526c4872d1bf8010000000000000000010000000001000000000100000000000100000000"
+  },
+  {
+   "id": 3304200312,
+   "describe": "",
+   "payload_len": 142,
+   "refs": [
+    {
+     "offset": 74,
+     "type": "EffectViewConfig",
+     "type_hash": "0x0f5f32d8",
+     "id": 1
+    },
+    {
+     "offset": 118,
+     "type": "ConfigLevelVar",
+     "type_hash": "0x87c42685",
+     "id": 33042102
+    }
+   ],
+   "ref_counts": {
+    "EffectViewConfig": 1,
+    "ConfigLevelVar": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0100010000000001000000000000000001000000000100000000010000000000000000000000000000000000000000000101000000e73200000000000000010000000000000000000000000001d8325f0f010000000000000000000001000000000100000000000000000101000000270000000101000000018526c487b62ef801000000000100000000000100000000"
+  },
+  {
+   "id": 10017200312,
+   "describe": "",
+   "payload_len": 146,
+   "refs": [
+    {
+     "offset": 78,
+     "type": "EffectViewConfig",
+     "type_hash": "0x0f5f32d8",
+     "id": 1
+    },
+    {
+     "offset": 122,
+     "type": "ConfigLevelVar",
+     "type_hash": "0x87c42685",
+     "id": 10017202
+    }
+   ],
+   "ref_counts": {
+    "EffectViewConfig": 1,
+    "ConfigLevelVar": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "010001010000000200000001000000000000000001000000000100000000010000000000000000000000000000000000000000000101000000e73200000000000000010000000000000000000000000001d8325f0f010000000000000000000001000000000100000000000000000101000000230000000101000000018526c487b2d99800000000000100000000000100000000"
+  },
+  {
+   "id": 11551100312,
+   "describe": "",
+   "payload_len": 146,
+   "refs": [
+    {
+     "offset": 78,
+     "type": "EffectViewConfig",
+     "type_hash": "0x0f5f32d8",
+     "id": 1
+    },
+    {
+     "offset": 122,
+     "type": "ConfigLevelVar",
+     "type_hash": "0x87c42685",
+     "id": 11551102
+    }
+   ],
+   "ref_counts": {
+    "EffectViewConfig": 1,
+    "ConfigLevelVar": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "010001010000000200000001000000000000000001000000000100000000010000000000000000000000000000000000000000000101000000e73200000000000000010000000000000000000000000001d8325f0f010000000000000000000001000000000100000000000000000101000000280000000101000000018526c4877e41b000000000000100000000000100000000"
+  },
+  {
+   "id": 3302800312,
+   "describe": "",
+   "payload_len": 158,
+   "refs": [
+    {
+     "offset": 86,
+     "type": "EffectViewConfig",
+     "type_hash": "0x0f5f32d8",
+     "id": 1
+    },
+    {
+     "offset": 134,
+     "type": "ConfigLevelVar",
+     "type_hash": "0x87c42685",
+     "id": 33028101
+    }
+   ],
+   "ref_counts": {
+    "EffectViewConfig": 1,
+    "ConfigLevelVar": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "010001010000000200000001000000000000000001000000000100000000010000000000000000000000000000000000000000000101000000e732000000000000000101000000ed3200000000000000000000000000000001d8325f0f010000000000000000000001010000003a0000000100000000010000000101000000230000000101000000018526c48705f8f701000000000100000000000100000000"
+  }
+ ]
+}

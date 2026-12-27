@@ -1,0 +1,41 @@
+{
+ "table": "TransferDamageConfig",
+ "source_file": "hotall/byteconfig/TransferDamageConfig.bytes",
+ "record_count": 1,
+ "raw_bytes_sum_records_including_id": 104,
+ "sha256_source": "2dd4036cd0048ee0ac3694a49c415705cc987e4e9885e5b1e87a1cea4b41ece2",
+ "decode_level": "generic",
+ "fields_decoded": "describe(prefix)+refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex",
+ "validation": "通用解码：describe 1/1 行有前缀（含空串，不等于都有名字）；typed token 2 个；原始负载逐字节保留",
+ "ref_type_counts": {
+  "BattleSkillConfig": 1,
+  "BattleEffectConfig": 1
+ },
+ "records": [
+  {
+   "id": 1211300391,
+   "describe": "",
+   "payload_len": 94,
+   "refs": [
+    {
+     "offset": 58,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1211300112
+    },
+    {
+     "offset": 71,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 1211300301
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1,
+    "BattleEffectConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000000000000000000000000000000000001fbec06ca10f9324800000000012b051066cdf932480000000001000000000100000000"
+  }
+ ]
+}

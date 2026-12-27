@@ -1,0 +1,1955 @@
+{
+ "table": "BattleRoleConfig",
+ "source_file": "hotall/byteconfig/BattleRoleConfig.bytes",
+ "record_count": 100,
+ "raw_bytes_sum_records_including_id": 6103,
+ "sha256_source": "d1e05c95b3e7e44d86042f6a1aca4e9a1e92545e02e36fc351aa5061ddebef03",
+ "decode_level": "generic",
+ "fields_decoded": "refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex（本表无 describe 前缀）",
+ "validation": "通用解码：describe 0/100 行有前缀（含空串，不等于都有名字）；typed token 100 个；原始负载逐字节保留",
+ "ref_type_counts": {
+  "const_double": 100
+ },
+ "records": [
+  {
+   "id": 10001,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e69bb9e6938d0100000001000000010100000001ffffffff000000000000f03f0000000006000000010363616f0100000000"
+  },
+  {
+   "id": 10002,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e983ade598890100000001000000010100000001ffffffff000000000000f03f0000000006000000010367756f0100000000"
+  },
+  {
+   "id": 10003,
+   "payload_len": 56,
+   "refs": [
+    {
+     "offset": 24,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 47,
+     "value": "sima"
+    }
+   ],
+   "raw_payload_hex": "0109e58fb8e9a9ace687bf0100000001000000010100000001ffffffff000000000000f03f0000000006000000010473696d610100000000"
+  },
+  {
+   "id": 10004,
+   "payload_len": 58,
+   "refs": [
+    {
+     "offset": 24,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 47,
+     "value": "xiahou"
+    }
+   ],
+   "raw_payload_hex": "0109e5a48fe4beafe683870100000001000000010100000001ffffffff000000000000f03f00000000050000000106786961686f750100000000"
+  },
+  {
+   "id": 10005,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e88d80e5bda70100000001000000010100000001ffffffff000000000000f03f0000000005000000010378756e0100000000"
+  },
+  {
+   "id": 10006,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e69bb9e4bb810100000001000000010100000001ffffffff000000000000f03f0000000005000000010363616f0100000000"
+  },
+  {
+   "id": 10007,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "dian"
+    }
+   ],
+   "raw_payload_hex": "0106e585b8e99fa60100000001000000010100000001ffffffff000000000000f03f000000000600000001046469616e0100000000"
+  },
+  {
+   "id": 10008,
+   "payload_len": 54,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "zhang"
+    }
+   ],
+   "raw_payload_hex": "0106e5bca0e8bebd0100000001000000010100000001ffffffff000000000000f03f000000000600000001057a68616e670100000000"
+  },
+  {
+   "id": 10009,
+   "payload_len": 58,
+   "refs": [
+    {
+     "offset": 24,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 47,
+     "value": "xiahou"
+    }
+   ],
+   "raw_payload_hex": "0109e5a48fe4beafe6b88a0100000001000000010100000001ffffffff000000000000f03f00000000050000000106786961686f750100000000"
+  },
+  {
+   "id": 10010,
+   "payload_len": 51,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e8aeb8e8a49a0100000001000000010100000001ffffffff000000000000f03f0000000004000000010278750100000000"
+  },
+  {
+   "id": 10011,
+   "payload_len": 51,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e4ba8ee7a6810100000001000000010100000001ffffffff000000000000f03f0000000004000000010279750100000000"
+  },
+  {
+   "id": 10012,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "deng"
+    }
+   ],
+   "raw_payload_hex": "0106e98293e889be0100000001000000010100000001ffffffff000000000000f03f0000000005000000010464656e670100000000"
+  },
+  {
+   "id": 10013,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e5ba9ee5beb70100000001000000010100000001ffffffff000000000000f03f0000000005000000010378756e0100000000"
+  },
+  {
+   "id": 10014,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e88d80e694b80100000001000000010100000001ffffffff000000000000f03f0000000004000000010378756e0100000000"
+  },
+  {
+   "id": 10015,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e5be90e699830100000001000000010100000001ffffffff000000000000f03f000000000400000001037875320100000000"
+  },
+  {
+   "id": 10016,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e69bb9e5bdb00100000001000000010100000001ffffffff000000000000f03f0000000003000000010363616f0100000000"
+  },
+  {
+   "id": 10017,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e69bb9e6b4aa0100000001000000010100000001ffffffff000000000000f03f0000000003000000010363616f0100000000"
+  },
+  {
+   "id": 10018,
+   "payload_len": 51,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e69d8ee585b80100000001000000010100000001ffffffff000000000000f03f000000000200000001026c690100000000"
+  },
+  {
+   "id": 10019,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e4b990e8bf9b0100000001000000010100000001ffffffff000000000000f03f000000000200000001037975650100000000"
+  },
+  {
+   "id": 10020,
+   "payload_len": 57,
+   "refs": [
+    {
+     "offset": 24,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 47,
+     "value": "zhang"
+    }
+   ],
+   "raw_payload_hex": "0109e5bca0e698a5e58d8e0200000001000000010100000001ffffffff000000000000f03f000000000200000001057a68616e670100000000"
+  },
+  {
+   "id": 10021,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e7899be987910100000001000000010100000001ffffffff000000000000f03f000000000100000001036e69750100000000"
+  },
+  {
+   "id": 10101,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e58898e5a4870100000002000000010100000001ffffffff000000000000f03f000000000600000001036c69750100000000"
+  },
+  {
+   "id": 10102,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "guan"
+    }
+   ],
+   "raw_payload_hex": "0106e585b3e7bebd0100000002000000010100000001ffffffff000000000000f03f000000000600000001046775616e0100000000"
+  },
+  {
+   "id": 10103,
+   "payload_len": 54,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "zhang"
+    }
+   ],
+   "raw_payload_hex": "0106e5bca0e9a39e0100000002000000010100000001ffffffff000000000000f03f000000000500000001057a68616e670100000000"
+  },
+  {
+   "id": 10104,
+   "payload_len": 51,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e9a9ace8b6850100000002000000010100000001ffffffff000000000000f03f000000000600000001026d610100000000"
+  },
+  {
+   "id": 10105,
+   "payload_len": 57,
+   "refs": [
+    {
+     "offset": 24,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 47,
+     "value": "zhuge"
+    }
+   ],
+   "raw_payload_hex": "0109e8afb8e8919be4baae0100000002000000010100000001ffffffff000000000000f03f000000000600000001057a687567650100000000"
+  },
+  {
+   "id": 10106,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "zhao"
+    }
+   ],
+   "raw_payload_hex": "0106e8b5b5e4ba910100000002000000010100000001ffffffff000000000000f03f000000000500000001047a68616f0100000000"
+  },
+  {
+   "id": 10107,
+   "payload_len": 54,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "huang"
+    }
+   ],
+   "raw_payload_hex": "0106e9bb84e5bfa00100000002000000010100000001ffffffff000000000000f03f000000000500000001056875616e670100000000"
+  },
+  {
+   "id": 10108,
+   "payload_len": 56,
+   "refs": [
+    {
+     "offset": 24,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 47,
+     "value": "guan"
+    }
+   ],
+   "raw_payload_hex": "0109e585b3e993b6e5b18f0200000002000000010100000001ffffffff000000000000f03f000000000400000001046775616e0100000000"
+  },
+  {
+   "id": 10109,
+   "payload_len": 54,
+   "refs": [
+    {
+     "offset": 24,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0109e9a9ace4ba91e9a8840200000002000000010100000001ffffffff000000000000f03f000000000400000001026d610100000000"
+  },
+  {
+   "id": 10110,
+   "payload_len": 57,
+   "refs": [
+    {
+     "offset": 24,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 47,
+     "value": "huang"
+    }
+   ],
+   "raw_payload_hex": "0109e9bb84e69c88e88bb10200000002000000010100000001ffffffff000000000000f03f000000000400000001056875616e670100000000"
+  },
+  {
+   "id": 10111,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "pang"
+    }
+   ],
+   "raw_payload_hex": "0106e5ba9ee7bb9f0100000002000000010100000001ffffffff000000000000f03f0000000005000000010470616e670100000000"
+  },
+  {
+   "id": 10112,
+   "payload_len": 51,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e6b395e6ada30100000002000000010100000001ffffffff000000000000f03f0000000005000000010266610100000000"
+  },
+  {
+   "id": 10113,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e5be90e5bab60100000002000000010100000001ffffffff000000000000f03f000000000500000001037875320100000000"
+  },
+  {
+   "id": 10114,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e9ad8fe5bbb60100000002000000010100000001ffffffff000000000000f03f000000000500000001037765690100000000"
+  },
+  {
+   "id": 10115,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "chen"
+    }
+   ],
+   "raw_payload_hex": "0106e99988e588b00100000002000000010100000001ffffffff000000000000f03f000000000400000001046368656e0100000000"
+  },
+  {
+   "id": 10116,
+   "payload_len": 51,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e9a9ace8b0a10100000002000000010100000001ffffffff000000000000f03f000000000200000001026d610100000000"
+  },
+  {
+   "id": 10117,
+   "payload_len": 51,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e9a9ace889af0100000002000000010100000001ffffffff000000000000f03f000000000200000001026d610100000000"
+  },
+  {
+   "id": 10118,
+   "payload_len": 51,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e9a9ace5b2b10100000002000000010100000001ffffffff000000000000f03f000000000200000001026d610100000000"
+  },
+  {
+   "id": 10119,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "guan"
+    }
+   ],
+   "raw_payload_hex": "0106e585b3e5b9b30100000002000000010100000001ffffffff000000000000f03f000000000300000001046775616e0100000000"
+  },
+  {
+   "id": 10120,
+   "payload_len": 54,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "zhang"
+    }
+   ],
+   "raw_payload_hex": "0106e5bca0e88b9e0100000002000000010100000001ffffffff000000000000f03f000000000300000001057a68616e670100000000"
+  },
+  {
+   "id": 10121,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "meng"
+    }
+   ],
+   "raw_payload_hex": "0106e5ad9fe8bebe0100000002000000010100000001ffffffff000000000000f03f000000000100000001046d656e670100000000"
+  },
+  {
+   "id": 10201,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "zhou"
+    }
+   ],
+   "raw_payload_hex": "0106e591a8e7919c0100000004000000010100000001ffffffff000000000000f03f000000000600000001047a686f750100000000"
+  },
+  {
+   "id": 10202,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e5ad99e69d830100000004000000010100000001ffffffff000000000000f03f0000000006000000010373756e0100000000"
+  },
+  {
+   "id": 10203,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e5ad99e59d9a0100000004000000010100000001ffffffff000000000000f03f0000000005000000010373756e0100000000"
+  },
+  {
+   "id": 10204,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e5ad99e7ad960100000004000000010100000001ffffffff000000000000f03f0000000005000000010373756e0100000000"
+  },
+  {
+   "id": 10205,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e79498e5ae810100000004000000010100000001ffffffff000000000000f03f0000000006000000010367616e0100000000"
+  },
+  {
+   "id": 10206,
+   "payload_len": 55,
+   "refs": [
+    {
+     "offset": 24,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0109e5a4aae58fb2e685880100000004000000010100000001ffffffff000000000000f03f000000000500000001037461690100000000"
+  },
+  {
+   "id": 10207,
+   "payload_len": 51,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e59095e892990100000004000000010100000001ffffffff000000000000f03f000000000600000001026c760100000000"
+  },
+  {
+   "id": 10208,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "zhou"
+    }
+   ],
+   "raw_payload_hex": "0106e591a8e6b3b00100000004000000010100000001ffffffff000000000000f03f000000000600000001047a686f750100000000"
+  },
+  {
+   "id": 10209,
+   "payload_len": 51,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e9b281e882830100000004000000010100000001ffffffff000000000000f03f000000000500000001026c750100000000"
+  },
+  {
+   "id": 10210,
+   "payload_len": 54,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "huang"
+    }
+   ],
+   "raw_payload_hex": "0106e9bb84e79b960100000004000000010100000001ffffffff000000000000f03f000000000500000001056875616e670100000000"
+  },
+  {
+   "id": 10211,
+   "payload_len": 54,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "cheng"
+    }
+   ],
+   "raw_payload_hex": "0106e7a88be699ae0100000004000000010100000001ffffffff000000000000f03f000000000400000001056368656e670100000000"
+  },
+  {
+   "id": 10212,
+   "payload_len": 54,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "zhang"
+    }
+   ],
+   "raw_payload_hex": "0106e5bca0e698ad0100000004000000010100000001ffffffff000000000000f03f000000000400000001057a68616e670100000000"
+  },
+  {
+   "id": 10213,
+   "payload_len": 55,
+   "refs": [
+    {
+     "offset": 24,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0109e5ad99e5b09ae9a6990200000004000000010100000001ffffffff000000000000f03f0000000005000000010373756e0100000000"
+  },
+  {
+   "id": 10214,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "qiao"
+    }
+   ],
+   "raw_payload_hex": "0106e5b08fe4b9940200000004000000010100000001ffffffff000000000000f03f000000000400000001047169616f0100000000"
+  },
+  {
+   "id": 10215,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "qiao"
+    }
+   ],
+   "raw_payload_hex": "0106e5a4a7e4b9940200000004000000010100000001ffffffff000000000000f03f000000000400000001047169616f0100000000"
+  },
+  {
+   "id": 10216,
+   "payload_len": 54,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "zhang"
+    }
+   ],
+   "raw_payload_hex": "0106e5bca0e7baae0100000004000000010100000001ffffffff000000000000f03f000000000400000001057a68616e670100000000"
+  },
+  {
+   "id": 10217,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "ding"
+    }
+   ],
+   "raw_payload_hex": "0106e4b881e5a5890100000004000000010100000001ffffffff000000000000f03f0000000002000000010464696e670100000000"
+  },
+  {
+   "id": 10218,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e99fa9e5bd930100000004000000010100000001ffffffff000000000000f03f0000000003000000010368616e0100000000"
+  },
+  {
+   "id": 10219,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "ling"
+    }
+   ],
+   "raw_payload_hex": "0106e5878ce6938d0100000004000000010100000001ffffffff000000000000f03f000000000200000001046c696e670100000000"
+  },
+  {
+   "id": 10220,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e5be90e79b9b0100000004000000010100000001ffffffff000000000000f03f000000000300000001037875320100000000"
+  },
+  {
+   "id": 10221,
+   "payload_len": 57,
+   "refs": [
+    {
+     "offset": 24,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 47,
+     "value": "zhuge"
+    }
+   ],
+   "raw_payload_hex": "0109e8afb8e8919be791be0100000004000000010100000001ffffffff000000000000f03f000000000200000001057a687567650100000000"
+  },
+  {
+   "id": 10222,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "pang"
+    }
+   ],
+   "raw_payload_hex": "0106e6bd98e7928b0100000004000000010100000001ffffffff000000000000f03f0000000001000000010470616e670100000000"
+  },
+  {
+   "id": 10301,
+   "payload_len": 54,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "zhang"
+    }
+   ],
+   "raw_payload_hex": "0106e5bca0e8a7920100000008000000010100000001ffffffff000000000000f03f000000000600000001057a68616e670100000000"
+  },
+  {
+   "id": 10302,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "yuan"
+    }
+   ],
+   "raw_payload_hex": "0106e8a281e7bb8d0100000008000000010100000001ffffffff000000000000f03f000000000600000001047975616e0100000000"
+  },
+  {
+   "id": 10303,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e5b7a6e685880100000008000000010100000001ffffffff000000000000f03f000000000500000001037a756f0100000000"
+  },
+  {
+   "id": 10304,
+   "payload_len": 51,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e69d8ee584920100000008000000010100000001ffffffff000000000000f03f000000000400000001026c690100000000"
+  },
+  {
+   "id": 10305,
+   "payload_len": 54,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "zhang"
+    }
+   ],
+   "raw_payload_hex": "0106e5bca0e5ae9d0100000008000000010100000001ffffffff000000000000f03f000000000500000001057a68616e670100000000"
+  },
+  {
+   "id": 10306,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "yuan"
+    }
+   ],
+   "raw_payload_hex": "0106e8a281e69caf0100000008000000010100000001ffffffff000000000000f03f000000000600000001047975616e0100000000"
+  },
+  {
+   "id": 10307,
+   "payload_len": 59,
+   "refs": [
+    {
+     "offset": 24,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 47,
+     "value": "gongsun"
+    }
+   ],
+   "raw_payload_hex": "0109e585ace5ad99e793920100000008000000010100000001ffffffff000000000000f03f00000000050000000107676f6e6773756e0100000000"
+  },
+  {
+   "id": 10308,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e69687e4b8910100000008000000010100000001ffffffff000000000000f03f0000000004000000010377656e0100000000"
+  },
+  {
+   "id": 10309,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e9a29ce889af0100000008000000010100000001ffffffff000000000000f03f0000000004000000010379616e0100000000"
+  },
+  {
+   "id": 10310,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e58d8ee4bd970100000008000000010100000001ffffffff000000000000f03f000000000500000001036875610100000000"
+  },
+  {
+   "id": 10311,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e9ab98e9a1ba0100000008000000010100000001ffffffff000000000000f03f0000000005000000010367616f0100000000"
+  },
+  {
+   "id": 10312,
+   "payload_len": 54,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "zhang"
+    }
+   ],
+   "raw_payload_hex": "0106e5bca0e6a2810100000008000000010100000001ffffffff000000000000f03f000000000500000001057a68616e670100000000"
+  },
+  {
+   "id": 10313,
+   "payload_len": 54,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "zhang"
+    }
+   ],
+   "raw_payload_hex": "0106e5bca0e787950100000008000000010100000001ffffffff000000000000f03f000000000200000001057a68616e670100000000"
+  },
+  {
+   "id": 10314,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "guan"
+    }
+   ],
+   "raw_payload_hex": "0106e7aea1e4baa50100000008000000010100000001ffffffff000000000000f03f000000000200000001046775616e0100000000"
+  },
+  {
+   "id": 10315,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e9ab98e8a7880100000008000000010100000001ffffffff000000000000f03f0000000003000000010367616f0100000000"
+  },
+  {
+   "id": 10316,
+   "payload_len": 54,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "zhang"
+    }
+   ],
+   "raw_payload_hex": "0106e5bca0e9b2810100000008000000010100000001ffffffff000000000000f03f000000000300000001057a68616e670100000000"
+  },
+  {
+   "id": 10317,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "shen"
+    }
+   ],
+   "raw_payload_hex": "0106e5aea1e9858d0100000008000000010100000001ffffffff000000000000f03f000000000200000001047368656e0100000000"
+  },
+  {
+   "id": 10318,
+   "payload_len": 54,
+   "refs": [
+    {
+     "offset": 24,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0109e883a1e8bda6e584bf0100000008000000010100000001ffffffff000000000000f03f0000000001000000010268750100000000"
+  },
+  {
+   "id": 10401,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "dong"
+    }
+   ],
+   "raw_payload_hex": "0106e891a3e58d930100000010000000010100000001ffffffff000000000000f03f00000000060000000104646f6e670100000000"
+  },
+  {
+   "id": 10402,
+   "payload_len": 51,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e59095e5b8830100000010000000010100000001ffffffff000000000000f03f000000000600000001026c760100000000"
+  },
+  {
+   "id": 10403,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "diao"
+    }
+   ],
+   "raw_payload_hex": "0106e8b282e89d890200000010000000010100000001ffffffff000000000000f03f000000000600000001046469616f0100000000"
+  },
+  {
+   "id": 10404,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e781b5e5b89d0100000010000000010100000001ffffffff000000000000f03f000000000500000001036c69750100000000"
+  },
+  {
+   "id": 10405,
+   "payload_len": 51,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e9a9ace885be0100000010000000010100000001ffffffff000000000000f03f000000000500000001026d610100000000"
+  },
+  {
+   "id": 10406,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e69cb1e584810100000010000000010100000001ffffffff000000000000f03f000000000400000001037a68750100000000"
+  },
+  {
+   "id": 10407,
+   "payload_len": 58,
+   "refs": [
+    {
+     "offset": 24,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 47,
+     "value": "huang2"
+    }
+   ],
+   "raw_payload_hex": "0109e79a87e794abe5b5a90100000010000000010100000001ffffffff000000000000f03f000000000500000001066875616e67320100000000"
+  },
+  {
+   "id": 10408,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "chen"
+    }
+   ],
+   "raw_payload_hex": "0106e99988e5aeab0100000010000000010100000001ffffffff000000000000f03f000000000400000001046368656e0100000000"
+  },
+  {
+   "id": 10409,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e78caee5b89d0100000010000000010100000001ffffffff000000000000f03f000000000500000001036c69750100000000"
+  },
+  {
+   "id": 10410,
+   "payload_len": 57,
+   "refs": [
+    {
+     "offset": 24,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 47,
+     "value": "zhang"
+    }
+   ],
+   "raw_payload_hex": "0109e5bca0e4bbb2e699af0100000010000000010100000001ffffffff000000000000f03f000000000500000001057a68616e670100000000"
+  },
+  {
+   "id": 10411,
+   "payload_len": 51,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e58da2e6a48d0100000010000000010100000001ffffffff000000000000f03f000000000400000001026c750100000000"
+  },
+  {
+   "id": 10412,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e894a1e790b00200000010000000010100000001ffffffff000000000000f03f000000000400000001036361690100000000"
+  },
+  {
+   "id": 10413,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e58898e8a1a80100000010000000010100000001ffffffff000000000000f03f000000000300000001036c69750100000000"
+  },
+  {
+   "id": 10414,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "wang"
+    }
+   ],
+   "raw_payload_hex": "0106e78e8be585810100000010000000010100000001ffffffff000000000000f03f0000000003000000010477616e670100000000"
+  },
+  {
+   "id": 10415,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e894a1e982950100000010000000010100000001ffffffff000000000000f03f000000000200000001036361690100000000"
+  },
+  {
+   "id": 10416,
+   "payload_len": 51,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e4bd95e8bf9b0100000010000000010100000001ffffffff000000000000f03f0000000002000000010268650100000000"
+  },
+  {
+   "id": 10417,
+   "payload_len": 52,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0106e58898e784890100000010000000010100000001ffffffff000000000000f03f000000000200000001036c69750100000000"
+  },
+  {
+   "id": 10418,
+   "payload_len": 53,
+   "refs": [
+    {
+     "offset": 21,
+     "type": "const_double",
+     "type_hash": "0xffffffff",
+     "value": 1.0
+    }
+   ],
+   "ref_counts": {
+    "const_double": 1
+   },
+   "strings": [
+    {
+     "offset": 44,
+     "value": "kong"
+    }
+   ],
+   "raw_payload_hex": "0106e5ad94e89e8d0100000010000000010100000001ffffffff000000000000f03f000000000100000001046b6f6e670100000000"
+  }
+ ]
+}

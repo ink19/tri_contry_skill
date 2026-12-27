@@ -1,0 +1,29 @@
+{
+ "table": "battle_const_cfg",
+ "source_file": "hotall/byteconfig/battle_const_cfg.bytes",
+ "record_count": 1,
+ "raw_bytes_sum_records_including_id": 40,
+ "sha256_source": "916626cbd16981fe24b8ad74bcc04748974c3beed88436a4b37324f66f906cf3",
+ "decode_level": "full",
+ "fields_decoded": "values[4] (double)",
+ "validation": "唯一记录 id=1：90.0, 0.025, 0.025, 0.0225（注意与 BattleConstConfig 的 90.0, 0.03, 0.03, 0.03 不同）",
+ "ref_type_counts": {},
+ "records": [
+  {
+   "id": 1,
+   "values": [
+    90.0,
+    0.025,
+    0.025,
+    0.0225
+   ],
+   "value_types": [
+    "double",
+    "double",
+    "double",
+    "double"
+   ],
+   "raw_payload_hex": "00000000008056409a9999999999993f9a9999999999993f0ad7a3703d0a973f"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "table": "DuelEffectConfig",
+ "source_file": "hotall/byteconfig/DuelEffectConfig.bytes",
+ "record_count": 2,
+ "raw_bytes_sum_records_including_id": 212,
+ "sha256_source": "0bd0cc4c330e78a617c765e355a2d6c6e9e1f258fc916fb8f843d1b7bb1d48f8",
+ "decode_level": "generic",
+ "fields_decoded": "describe(prefix)+refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex",
+ "validation": "通用解码：describe 2/2 行有前缀（含空串，不等于都有名字）；typed token 4 个；原始负载逐字节保留",
+ "ref_type_counts": {
+  "BattleSkillConfig": 2,
+  "BattleEffectConfig": 2
+ },
+ "records": [
+  {
+   "id": 10403200386,
+   "describe": "",
+   "payload_len": 96,
+   "refs": [
+    {
+     "offset": 62,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10403201112
+    },
+    {
+     "offset": 75,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10403202387
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1,
+    "BattleEffectConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0100000100000000000000000100000000010000000001000000000000000000000000000000000000000000000100000000000000000000000000000000000001fbec06ca5840146c02000000012b0510665345146c020000000400000001000000"
+  },
+  {
+   "id": 10320200386,
+   "describe": "",
+   "payload_len": 96,
+   "refs": [
+    {
+     "offset": 62,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10320201112
+    },
+    {
+     "offset": 75,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 10320202387
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1,
+    "BattleEffectConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0100000100000000000000000100000000010000000001000000000000000000000000000000000000000000000100000000000000000000000000000000000001fbec06ca98c5216702000000012b05106693ca2167020000000400000001000000"
+  }
+ ]
+}

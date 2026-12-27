@@ -1,0 +1,39 @@
+{
+ "table": "CheckCauseDamageEffectConfig",
+ "source_file": "hotall/byteconfig/CheckCauseDamageEffectConfig.bytes",
+ "record_count": 1,
+ "raw_bytes_sum_records_including_id": 191,
+ "sha256_source": "75c47b680b1cc56245d662e0d6d5ef711d463e4d699ae4b7026c7ba15be9b8dc",
+ "decode_level": "generic",
+ "fields_decoded": "describe(prefix)+refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex",
+ "validation": "通用解码：describe 1/1 行有前缀（含空串，不等于都有名字）；typed token 2 个；原始负载逐字节保留",
+ "ref_type_counts": {
+  "BattleEffectConfig": 2
+ },
+ "records": [
+  {
+   "id": 11513100367,
+   "describe": "BattleBehaviorConfig115131",
+   "payload_len": 155,
+   "refs": [
+    {
+     "offset": 114,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 11513100203
+    },
+    {
+     "offset": 133,
+     "type": "BattleEffectConfig",
+     "type_hash": "0x6610052b",
+     "id": 11513100316
+    }
+   ],
+   "ref_counts": {
+    "BattleEffectConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "011a426174746c654265686176696f72436f6e6669673131353133310100000000010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000001000000000000000000000000000000000001010000000f000000040000009a99193e010000000000000000000101000000012b051066abf73bae02000000000101000000012b0510661cf83bae02000000010000000100000000"
+  }
+ ]
+}

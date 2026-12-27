@@ -1,0 +1,210 @@
+{
+ "table": "battle_globle_cfg",
+ "source_file": "hotall/byteconfig/battle_globle_cfg.bytes",
+ "record_count": 22,
+ "raw_bytes_sum_records_including_id": 543,
+ "sha256_source": "f0a8f05c0de5e7c6f2a7600a8e54d7bb9f7f898c8b538b63e988fd08334f57df",
+ "decode_level": "full",
+ "fields_decoded": "values(ASCII 字符串数组)+trailing_flag(u32)",
+ "validation": "22/22 行完整消费至 EOF；原表无 Lua 镜像",
+ "ref_type_counts": {},
+ "records": [
+  {
+   "id": 1,
+   "values": [
+    "8"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000001380100000000"
+  },
+  {
+   "id": 2,
+   "values": [
+    "4"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000001340100000000"
+  },
+  {
+   "id": 3,
+   "values": [
+    "0.1",
+    "0.1",
+    "0.1",
+    "0.1",
+    "0.1",
+    "0.1",
+    "0.1",
+    "0"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010800000003302e3103302e3103302e3103302e3103302e3103302e3103302e3101300100000000"
+  },
+  {
+   "id": 4,
+   "values": [
+    "15001"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "01010000000531353030310100000000"
+  },
+  {
+   "id": 5,
+   "values": [
+    "1.1",
+    "0.9"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010200000003312e3103302e390100000000"
+  },
+  {
+   "id": 6,
+   "values": [
+    "1"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000001310100000000"
+  },
+  {
+   "id": 7,
+   "values": [
+    "1"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000001310100000000"
+  },
+  {
+   "id": 8,
+   "values": [
+    "0.15"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000004302e31350100000000"
+  },
+  {
+   "id": 10,
+   "values": [
+    "5000"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000004353030300100000000"
+  },
+  {
+   "id": 11,
+   "values": [
+    "1"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000001310100000000"
+  },
+  {
+   "id": 12,
+   "values": [
+    "1"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000001310100000000"
+  },
+  {
+   "id": 13,
+   "values": [
+    "270"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "0101000000033237300100000000"
+  },
+  {
+   "id": 14,
+   "values": [
+    "9"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000001390100000000"
+  },
+  {
+   "id": 15,
+   "values": [
+    "0.2"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000003302e320100000000"
+  },
+  {
+   "id": 16,
+   "values": [
+    "0.2"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000003302e320100000000"
+  },
+  {
+   "id": 17,
+   "values": [
+    "0.4"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000003302e340100000000"
+  },
+  {
+   "id": 18,
+   "values": [
+    "0.5"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000003302e350100000000"
+  },
+  {
+   "id": 19,
+   "values": [
+    "0.05"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000004302e30350100000000"
+  },
+  {
+   "id": 20,
+   "values": [
+    "2",
+    "5",
+    "10",
+    "20",
+    "40",
+    "80"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "0106000000013201350231300232300234300238300100000000"
+  },
+  {
+   "id": 21,
+   "values": [
+    "1",
+    "1.5",
+    "2",
+    "2.5",
+    "3",
+    "3.5"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "0106000000013103312e35013203322e35013303332e350100000000"
+  },
+  {
+   "id": 22,
+   "values": [
+    "80",
+    "160",
+    "320",
+    "500"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "01040000000238300331363003333230033530300100000000"
+  },
+  {
+   "id": 23,
+   "values": [
+    "0.85"
+   ],
+   "trailing_flag": 0,
+   "raw_payload_hex": "010100000004302e38350100000000"
+  }
+ ]
+}

@@ -1,0 +1,6818 @@
+{
+ "table": "SkillCastEffectConfig",
+ "source_file": "hotall/byteconfig/SkillCastEffectConfig.bytes",
+ "record_count": 360,
+ "raw_bytes_sum_records_including_id": 37430,
+ "sha256_source": "ee1fe999ed0c8b8102eb36f4dc7b57d3af52be530a5b75c7099241331cc4046f",
+ "decode_level": "generic",
+ "fields_decoded": "describe(prefix)+refs([01][type4][u64] / [01][ffffffff][double])+strings+raw_payload_hex",
+ "validation": "通用解码：describe 360/360 行有前缀（含空串，不等于都有名字）；typed token 404 个；原始负载逐字节保留",
+ "ref_type_counts": {
+  "BattleSkillConfig": 404
+ },
+ "records": [
+  {
+   "id": 101004100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 101004102112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cae04950841700000000"
+  },
+  {
+   "id": 101005100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 101005100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca50845f841700000000"
+  },
+  {
+   "id": 101007100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 101007101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab80c7e841700000000"
+  },
+  {
+   "id": 101003100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 101003100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000100010100000001fbec06cad0ff40841700000000"
+  },
+  {
+   "id": 10001300203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10001300112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca90ba1f540200000000"
+  },
+  {
+   "id": 10107200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10107200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca70a26f5a0200000000"
+  },
+  {
+   "id": 10004200203,
+   "describe": "",
+   "payload_len": 77,
+   "refs": [],
+   "ref_counts": {},
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010000000000"
+  },
+  {
+   "id": 10201200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10201200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06caf0f509600200000000"
+  },
+  {
+   "id": 10015200203,
+   "describe": "",
+   "payload_len": 77,
+   "refs": [],
+   "ref_counts": {},
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010000000000"
+  },
+  {
+   "id": 10003200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10003203112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca28c43c540200000000"
+  },
+  {
+   "id": 10003202203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10003202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca40c03c540200000000"
+  },
+  {
+   "id": 11015100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11015101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab81a8d900200000000"
+  },
+  {
+   "id": 10407200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10407200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [
+    {
+     "offset": 81,
+     "value": "pEQl"
+    }
+   ],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca7045516c0200000000"
+  },
+  {
+   "id": 10407201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10407201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [
+    {
+     "offset": 81,
+     "value": "XIQl"
+    }
+   ],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000100010100000001fbec06ca5849516c0200000000"
+  },
+  {
+   "id": 10407202203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10407203112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [
+    {
+     "offset": 81,
+     "value": "(QQl"
+    }
+   ],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000101010100000001fbec06ca2851516c0200000000"
+  },
+  {
+   "id": 10001200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10001201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad8371e540200000000"
+  },
+  {
+   "id": 10001201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10001203112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caa83f1e540200000000"
+  },
+  {
+   "id": 10008200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10008200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06cab00389540200000000"
+  },
+  {
+   "id": 10009200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10009200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf04598540200000000"
+  },
+  {
+   "id": 11306100203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11306100112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11306102112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010200000001fbec06ca9065e5a10200000001fbec06ca606de5a10200000000"
+  },
+  {
+   "id": 11306101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11306101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000100010100000001fbec06ca7869e5a10200000000"
+  },
+  {
+   "id": 10310200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10310200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca302b89660200000000"
+  },
+  {
+   "id": 1340500203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1340500112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca9068e64f0000000000"
+  },
+  {
+   "id": 10407203203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10407202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [
+    {
+     "offset": 81,
+     "value": "@MQl"
+    }
+   ],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca404d516c0200000000"
+  },
+  {
+   "id": 10316201203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10316200112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10316201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010200000001fbec06cab0b8e4660200000001fbec06ca98bce4660200000000"
+  },
+  {
+   "id": 10213200203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10213200112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10213203112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010200000001fbec06caf010c1600200000001fbec06caa81cc1600200000000"
+  },
+  {
+   "id": 1500100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1500100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca10b669590000000000"
+  },
+  {
+   "id": 11561100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11561100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca506318b10200000000"
+  },
+  {
+   "id": 11564100203,
+   "describe": "SkillCastEffectConfig11564100203",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11564100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0120536b696c6c43617374456666656374436f6e666967313135363431303032303300010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000000000000000000000000010100000001fbec06ca102a46b10200000000"
+  },
+  {
+   "id": 11564101203,
+   "describe": "SkillCastEffectConfig11564101203",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11564101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0120536b696c6c43617374456666656374436f6e666967313135363431303132303300010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000000000000000000000000010100000001fbec06caf82d46b10200000000"
+  },
+  {
+   "id": 11553100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11553100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca50519eb00200000000"
+  },
+  {
+   "id": 10411200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10411200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca704e8e6c0200000000"
+  },
+  {
+   "id": 1340300203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1340300112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1340301112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010200000001fbec06ca505be34f0000000001fbec06ca385fe34f0000000000"
+  },
+  {
+   "id": 10109200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10109200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf0268e5a0200000000"
+  },
+  {
+   "id": 11018100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11018100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca90ddba900200000000"
+  },
+  {
+   "id": 1210900203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1210900112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca90de2c480000000000"
+  },
+  {
+   "id": 11013100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11013101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca38966e900200000000"
+  },
+  {
+   "id": 10211200203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10211201112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10211200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010200000001fbec06ca5890a2600200000001fbec06ca708ca2600200000000"
+  },
+  {
+   "id": 1201201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1201200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf0db98470000000000"
+  },
+  {
+   "id": 1211001203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10110200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca30699d5a0200000000"
+  },
+  {
+   "id": 11117100203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11117100112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11117101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010200000001fbec06ca507ca1960200000001fbec06ca3880a1960200000000"
+  },
+  {
+   "id": 11201100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11201101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca383da39b0200000000"
+  },
+  {
+   "id": 10006200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10006200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca307f6a540200000000"
+  },
+  {
+   "id": 1200600203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1200600112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca30b48f470000000000"
+  },
+  {
+   "id": 11204100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11204101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06caf803d19b0200000000"
+  },
+  {
+   "id": 11205100203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11205101112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11205102112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010200000001fbec06ca3846e09b0200000001fbec06ca204ae09b0200000000"
+  },
+  {
+   "id": 11209100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11209100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca504b1d9c0200000000"
+  },
+  {
+   "id": 1200200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1200200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab09989470000000000"
+  },
+  {
+   "id": 1400100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1400100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca10d573530000000000"
+  },
+  {
+   "id": 1400200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1400200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab05b75530000000000"
+  },
+  {
+   "id": 1402300203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1402300112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad06695530000000000"
+  },
+  {
+   "id": 1402400203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1402400112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca70ed96530000000000"
+  },
+  {
+   "id": 1403700203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1403700112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca90c3aa530000000000"
+  },
+  {
+   "id": 1404000203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1404000112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca7057af530000000000"
+  },
+  {
+   "id": 1404700203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1404700112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad005ba530000000000"
+  },
+  {
+   "id": 1404799203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1404700112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad005ba530000000000"
+  },
+  {
+   "id": 1404800203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1404800112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca708cbb530000000000"
+  },
+  {
+   "id": 1404900203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1404900112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca1013bd530000000000"
+  },
+  {
+   "id": 11308100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11308100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca10ea03a20200000000"
+  },
+  {
+   "id": 11411101203,
+   "describe": "",
+   "payload_len": 129,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11411102112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11411103112
+    },
+    {
+     "offset": 102,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11411104112
+    },
+    {
+     "offset": 115,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11411105112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 4
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000100010400000001fbec06caa09927a80200000001fbec06ca889d27a80200000001fbec06ca70a127a80200000001fbec06ca58a527a80200000000"
+  },
+  {
+   "id": 1200300203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1200300112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1200302112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010200000001fbec06ca50208b470000000001fbec06ca20288b470000000000"
+  },
+  {
+   "id": 1200301203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1200301112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca38248b470000000000"
+  },
+  {
+   "id": 1405000203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1405000112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab099be530000000000"
+  },
+  {
+   "id": 1405200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1405200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf0a6c1530000000000"
+  },
+  {
+   "id": 1405300203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1405300112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca902dc3530000000000"
+  },
+  {
+   "id": 1405400203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1405400112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca30b4c4530000000000"
+  },
+  {
+   "id": 1405500203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1405500112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad03ac6530000000000"
+  },
+  {
+   "id": 1405600203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1405600112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca70c1c7530000000000"
+  },
+  {
+   "id": 1405700203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1405700112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca1048c9530000000000"
+  },
+  {
+   "id": 1405800203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1405800112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab0ceca530000000000"
+  },
+  {
+   "id": 1406000203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1406000112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf0dbcd530000000000"
+  },
+  {
+   "id": 1406100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1406100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca9062cf530000000000"
+  },
+  {
+   "id": 1406200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1406200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca30e9d0530000000000"
+  },
+  {
+   "id": 1453500203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1453500112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad0a6a2560000000000"
+  },
+  {
+   "id": 1453600203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1453600112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca702da4560000000000"
+  },
+  {
+   "id": 1453700203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1453700112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca10b4a5560000000000"
+  },
+  {
+   "id": 1454000203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1454000112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf047aa560000000000"
+  },
+  {
+   "id": 10020200203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10020202112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10020201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010200000001fbec06ca802640550200000001fbec06ca982240550200000000"
+  },
+  {
+   "id": 31002100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31002100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca9081de370700000000"
+  },
+  {
+   "id": 31002200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31002200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca3008e0370700000000"
+  },
+  {
+   "id": 31002300203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31002300112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad08ee1370700000000"
+  },
+  {
+   "id": 31002400203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31002400112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca7015e3370700000000"
+  },
+  {
+   "id": 31002500203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31002500112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca109ce4370700000000"
+  },
+  {
+   "id": 31002600203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31002600112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab022e6370700000000"
+  },
+  {
+   "id": 31002900203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31002900112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca90b6ea370700000000"
+  },
+  {
+   "id": 31003000203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31003000112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca303dec370700000000"
+  },
+  {
+   "id": 31003100203,
+   "describe": "BattleBehaviorConfig310031",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31003102112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "011a426174746c654265686176696f72436f6e66696733313030333100010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000000000000000000000000010100000001fbec06caa0cbed370700000000"
+  },
+  {
+   "id": 32001900203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32001900112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [
+    {
+     "offset": 81,
+     "value": "P>vs"
+    }
+   ],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca503e76730700000000"
+  },
+  {
+   "id": 32002000203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32002000112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf0c477730700000000"
+  },
+  {
+   "id": 32002100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32002100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca904b79730700000000"
+  },
+  {
+   "id": 11112100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11112101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06caf83455960200000000"
+  },
+  {
+   "id": 1221301203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1221300112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10213203112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010200000001fbec06ca908fcb480000000001fbec06caa81cc1600200000000"
+  },
+  {
+   "id": 1221300203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1221303112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca489bcb480000000000"
+  },
+  {
+   "id": 11212100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11212102112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cae0194b9c0200000000"
+  },
+  {
+   "id": 11216100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11216100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca101b889c0200000000"
+  },
+  {
+   "id": 10410200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10410200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca300c7f6c0200000000"
+  },
+  {
+   "id": 1241000203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1241000112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab028f8490000000000"
+  },
+  {
+   "id": 10406200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10406202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca000b426c0200000000"
+  },
+  {
+   "id": 10115200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10115200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca70b4e95a0200000000"
+  },
+  {
+   "id": 11312100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11312100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca10f340a20200000000"
+  },
+  {
+   "id": 10215201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10215201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca5899df600200000000"
+  },
+  {
+   "id": 1200701203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1200701112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab83e91470000000000"
+  },
+  {
+   "id": 1321500203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1321500112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad07dc44e0000000000"
+  },
+  {
+   "id": 1221600203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1221600112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca7023d0480000000000"
+  },
+  {
+   "id": 1210500203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1210500112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca10c426480000000000"
+  },
+  {
+   "id": 10013201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10013200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf04ed5540200000000"
+  },
+  {
+   "id": 1201302203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1201304112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca30729a470000000000"
+  },
+  {
+   "id": 11213100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11213100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca50545a9c0200000000"
+  },
+  {
+   "id": 11006100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11006101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca78c603900200000000"
+  },
+  {
+   "id": 11008100203,
+   "describe": "BattleBehaviorConfig110081",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11008100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "011a426174746c654265686176696f72436f6e66696731313030383100010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000100000000000000000000010100000001fbec06ca104722900200000000"
+  },
+  {
+   "id": 11010100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11010100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca90cb40900200000000"
+  },
+  {
+   "id": 10317200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10317201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad8fef3660200000000"
+  },
+  {
+   "id": 10317201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10317202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cac002f4660200000000"
+  },
+  {
+   "id": 11017100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11017100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca509bab900200000000"
+  },
+  {
+   "id": 11566100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11566100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca90ae64b10200000000"
+  },
+  {
+   "id": 1340400203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1340400112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1340401112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010200000001fbec06caf0e1e44f0000000001fbec06cad8e5e44f0000000000"
+  },
+  {
+   "id": 10401200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10401200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06caf0b7f56b0200000000"
+  },
+  {
+   "id": 10401201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10401202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000100010100000001fbec06cac0bff56b0200000000"
+  },
+  {
+   "id": 10401202203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10401201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad8bbf56b0200000000"
+  },
+  {
+   "id": 1240199203,
+   "describe": "tactics_config_name12401",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1240199112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0118746163746963735f636f6e6669675f6e616d65313234303100010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000000000000000000000000010100000001fbec06cac8efeb490000000000"
+  },
+  {
+   "id": 1240100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1240100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca106dea490000000000"
+  },
+  {
+   "id": 1340199203,
+   "describe": "tactics_config_name12401",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1340199112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0118746163746963735f636f6e6669675f6e616d65313234303100010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000000000000000000000000010100000001fbec06cac8d0e14f0000000000"
+  },
+  {
+   "id": 1340102203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1340102112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cae055e04f0000000000"
+  },
+  {
+   "id": 1340101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1340101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000100010100000001fbec06caf851e04f0000000000"
+  },
+  {
+   "id": 1340100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1340100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca104ee04f0000000000"
+  },
+  {
+   "id": 10108200203,
+   "describe": "BattleBehaviorConfig101082",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10108200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "011a426174746c654265686176696f72436f6e66696731303130383200010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000100000000000000000000010100000001fbec06cab0e47e5a0200000000"
+  },
+  {
+   "id": 1310800203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1310800112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf038214e0000000000"
+  },
+  {
+   "id": 10312200203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10312201112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10312203112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010200000001fbec06ca98b3a7660200000001fbec06ca68bba7660200000000"
+  },
+  {
+   "id": 10202200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10202201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca183c19600200000000"
+  },
+  {
+   "id": 1311100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1311100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad0cc254e0000000000"
+  },
+  {
+   "id": 1220101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1220101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf843b9480000000000"
+  },
+  {
+   "id": 10019200203,
+   "describe": "BattleBehaviorConfig100192",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10019200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "011a426174746c654265686176696f72436f6e66696731303031393200010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000100000000000000000000010100000001fbec06ca70dc30550200000000"
+  },
+  {
+   "id": 1231200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1231200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca709f62490000000000"
+  },
+  {
+   "id": 1231201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1231201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca58a362490000000000"
+  },
+  {
+   "id": 1220200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1220200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab0c6ba480000000000"
+  },
+  {
+   "id": 1220700203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1220700112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad067c2480000000000"
+  },
+  {
+   "id": 1220100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1220100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca1040b9480000000000"
+  },
+  {
+   "id": 1320100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1320100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca1021af4e0000000000"
+  },
+  {
+   "id": 1240800203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1240800112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca701bf5490000000000"
+  },
+  {
+   "id": 10408200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10408201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca988b606c0200000000"
+  },
+  {
+   "id": 10408201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10408202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca808f606c0200000000"
+  },
+  {
+   "id": 11303100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11303101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000010000010100000001fbec06cab8a2b7a10200000000"
+  },
+  {
+   "id": 1221000203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1221000112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab0fbc6480000000000"
+  },
+  {
+   "id": 1230401203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1230400112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [
+    {
+     "offset": 81,
+     "value": "pjVI"
+    }
+   ],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca706a56490000000000"
+  },
+  {
+   "id": 11203100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11203100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06cad0bdc19b0200000000"
+  },
+  {
+   "id": 11203101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11203101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000010000010100000001fbec06cab8c1c19b0200000000"
+  },
+  {
+   "id": 11412100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11412100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca10d436a80200000000"
+  },
+  {
+   "id": 11215100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11215100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad0d8789c0200000000"
+  },
+  {
+   "id": 11310100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11310100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca906e22a20200000000"
+  },
+  {
+   "id": 11218100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11218100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca909fa69c0200000000"
+  },
+  {
+   "id": 11114100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11114100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca90b573960200000000"
+  },
+  {
+   "id": 11206100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11206107112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cae89fef9b0200000000"
+  },
+  {
+   "id": 11206101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11206108112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad0a3ef9b0200000000"
+  },
+  {
+   "id": 1220800203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1220800112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca70eec3480000000000"
+  },
+  {
+   "id": 11106100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11106100111
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca8fa3f9950200000000"
+  },
+  {
+   "id": 15802600203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 15802600112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab08ae8ad0300000000"
+  },
+  {
+   "id": 15802300203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 15802300112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad0f6e3ad0300000000"
+  },
+  {
+   "id": 15802301203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 15802301112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab8fae3ad0300000000"
+  },
+  {
+   "id": 11022100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11022101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000101010100000001fbec06ca78eaf7900200000000"
+  },
+  {
+   "id": 10404200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10404202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca8086236c0200000000"
+  },
+  {
+   "id": 1230500203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1230500112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca10f157490000000000"
+  },
+  {
+   "id": 1211000203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1211001112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca18692e480000000000"
+  },
+  {
+   "id": 1311001203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1311002112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca004e244e0000000000"
+  },
+  {
+   "id": 1311000203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10110200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca30699d5a0200000000"
+  },
+  {
+   "id": 31001101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31001101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca3843cf370700000000"
+  },
+  {
+   "id": 31001201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31001201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad8c9d0370700000000"
+  },
+  {
+   "id": 31001301203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31001301112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca7850d2370700000000"
+  },
+  {
+   "id": 31001401203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31001401112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca18d7d3370700000000"
+  },
+  {
+   "id": 31051101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31051101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab833ca3a0700000000"
+  },
+  {
+   "id": 31051201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31051201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca58bacb3a0700000000"
+  },
+  {
+   "id": 31051301203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31051301112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf840cd3a0700000000"
+  },
+  {
+   "id": 31051401203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31051401112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca98c7ce3a0700000000"
+  },
+  {
+   "id": 10003203203,
+   "describe": "",
+   "payload_len": 77,
+   "refs": [],
+   "ref_counts": {},
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010000000000"
+  },
+  {
+   "id": 11211100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11211100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06cad0cf3b9c0200000000"
+  },
+  {
+   "id": 10220200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10220200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000001010100000001fbec06cab0e02b610200000000"
+  },
+  {
+   "id": 11120100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11120102112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cae04acf960200000000"
+  },
+  {
+   "id": 11120101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11120101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf846cf960200000000"
+  },
+  {
+   "id": 10112200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10112202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000101010100000001fbec06ca80f5bb5a0200000000"
+  },
+  {
+   "id": 3300500203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3300500112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca90a2b9c40000000000"
+  },
+  {
+   "id": 3300700203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3300700112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000001000000000000000000000000010100000001fbec06cad0afbcc40000000000"
+  },
+  {
+   "id": 10409200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10409200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf0c96f6c0200000000"
+  },
+  {
+   "id": 10409201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10409201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad8cd6f6c0200000000"
+  },
+  {
+   "id": 10416200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10416201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca989dda6c0200000000"
+  },
+  {
+   "id": 3304900203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3304900112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000001000000000000000000000000010100000001fbec06ca10c6fcc40000000000"
+  },
+  {
+   "id": 1460100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1460100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca105c07570000000000"
+  },
+  {
+   "id": 3305400203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3305400112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000001000000000000000000000000010100000001fbec06ca306704c50000000000"
+  },
+  {
+   "id": 32051102203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32051101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab8fd64760700000000"
+  },
+  {
+   "id": 32051204203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32051201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca588466760700000000"
+  },
+  {
+   "id": 32001103203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32001102112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca20116a730700000000"
+  },
+  {
+   "id": 32001104203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32001101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca380d6a730700000000"
+  },
+  {
+   "id": 32001203203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32001202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cac0976b730700000000"
+  },
+  {
+   "id": 32001205203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32001201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad8936b730700000000"
+  },
+  {
+   "id": 32001305203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32001301112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca781a6d730700000000"
+  },
+  {
+   "id": 11306102203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11306103112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000100010100000001fbec06ca4871e5a10200000000"
+  },
+  {
+   "id": 11107100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11107101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06cab8e908960200000000"
+  },
+  {
+   "id": 1200200303,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1200200212
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca149a89470000000000"
+  },
+  {
+   "id": 1220201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1220201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca98caba480000000000"
+  },
+  {
+   "id": 1320700203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1320700112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad048b84e0000000000"
+  },
+  {
+   "id": 10207200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10207201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca588765600200000000"
+  },
+  {
+   "id": 10207201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10207202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca408b65600200000000"
+  },
+  {
+   "id": 1320600203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1320600112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca30c2b64e0000000000"
+  },
+  {
+   "id": 11004100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11004100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca103ee58f0200000000"
+  },
+  {
+   "id": 1202002203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1202004112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10020201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010200000001fbec06ca9020a5470000000001fbec06ca982240550200000000"
+  },
+  {
+   "id": 1202000203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1202000112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10020201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010200000001fbec06caf010a5470000000001fbec06ca982240550200000000"
+  },
+  {
+   "id": 1202001203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1202001112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad814a5470000000000"
+  },
+  {
+   "id": 1460300203,
+   "describe": "BattleBehaviorConfig14603",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1460301112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0119426174746c654265686176696f72436f6e666967313436303300010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000000000000000000000000010100000001fbec06ca386d0a570000000000"
+  },
+  {
+   "id": 11001100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11001101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca387bb78f0200000000"
+  },
+  {
+   "id": 10001202203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10001200112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10001202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010200000001fbec06caf0331e540200000001fbec06cac03b1e540200000000"
+  },
+  {
+   "id": 10012200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10012200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06cab00cc6540200000000"
+  },
+  {
+   "id": 10101200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10101203112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caa820145a0200000000"
+  },
+  {
+   "id": 10105200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10105200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf01d515a0200000000"
+  },
+  {
+   "id": 10110200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10110200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca30699d5a0200000000"
+  },
+  {
+   "id": 10203200203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10203200112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10203201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [
+    {
+     "offset": 81,
+     "value": "pz(`"
+    },
+    {
+     "offset": 94,
+     "value": "X~(`"
+    }
+   ],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010200000001fbec06ca707a28600200000001fbec06ca587e28600200000000"
+  },
+  {
+   "id": 10207202203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10207200112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10207203112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010200000001fbec06ca708365600200000001fbec06ca288f65600200000000"
+  },
+  {
+   "id": 10216200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10216200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab0d7ee600200000000"
+  },
+  {
+   "id": 10406201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10406201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca1807426c0200000000"
+  },
+  {
+   "id": 10408202203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10408200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab087606c0200000000"
+  },
+  {
+   "id": 1330200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1330200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [
+    {
+     "offset": 81,
+     "value": "0>IO"
+    }
+   ],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca303e494f0000000000"
+  },
+  {
+   "id": 11001101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11001100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca5077b78f0200000000"
+  },
+  {
+   "id": 11006101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11006100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca90c203900200000000"
+  },
+  {
+   "id": 11014100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11014100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca90d47d900200000000"
+  },
+  {
+   "id": 11101100203,
+   "describe": "",
+   "payload_len": 116,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11101100112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11101101112
+    },
+    {
+     "offset": 102,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11101102112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 3
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010300000001fbec06ca5058ad950200000001fbec06ca385cad950200000001fbec06ca2060ad950200000000"
+  },
+  {
+   "id": 11109100203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11109101112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11109100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010200000001fbec06ca386e27960200000001fbec06ca506a27960200000000"
+  },
+  {
+   "id": 11116100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11116100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca103a92960200000000"
+  },
+  {
+   "id": 11120102203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11120103112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06cac84ecf960200000000"
+  },
+  {
+   "id": 11207100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11207100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad0c6fe9b0200000000"
+  },
+  {
+   "id": 11210100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11210100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca908d2c9c0200000000"
+  },
+  {
+   "id": 11301100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11301100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca501a99a10200000000"
+  },
+  {
+   "id": 11404100203,
+   "describe": "",
+   "payload_len": 116,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11404100112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11404101112
+    },
+    {
+     "offset": 102,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11404102112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 3
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010300000001fbec06ca10c2bca70200000001fbec06caf8c5bca70200000001fbec06cae0c9bca70200000000"
+  },
+  {
+   "id": 11406100203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11406100112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11406101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010200000001fbec06ca9046dba70200000001fbec06ca784adba70200000000"
+  },
+  {
+   "id": 11410100203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11410100112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11410101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010200000001fbec06ca904f18a80200000001fbec06ca785318a80200000000"
+  },
+  {
+   "id": 11504100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11504100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca10a3b2ad0200000000"
+  },
+  {
+   "id": 10018200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10018200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca309a21550200000000"
+  },
+  {
+   "id": 10220201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10220201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca98e42b610200000000"
+  },
+  {
+   "id": 10413200203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10413200112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10413201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010200000001fbec06caf0d2ac6c0200000001fbec06cad8d6ac6c0200000000"
+  },
+  {
+   "id": 11552100203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11552100112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11552101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010200000001fbec06ca100f8fb00200000001fbec06caf8128fb00200000000"
+  },
+  {
+   "id": 11563100203,
+   "describe": "BattleBehaviorConfig115631",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11563100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "011a426174746c654265686176696f72436f6e66696731313536333100010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000100000000000000000000010100000001fbec06cad0e736b10200000000"
+  },
+  {
+   "id": 15802500203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 15802500112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 15802501112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010200000001fbec06ca1004e7ad0300000001fbec06caf807e7ad0300000000"
+  },
+  {
+   "id": 11023100203,
+   "describe": "",
+   "payload_len": 116,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11023102112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11023100112
+    },
+    {
+     "offset": 102,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11023101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 3
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010300000001fbec06caa03007910200000001fbec06cad02807910200000001fbec06cab82c07910200000000"
+  },
+  {
+   "id": 3303800203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3303800112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000001000000000000000000000000010100000001fbec06ca30fdebc40000000000"
+  },
+  {
+   "id": 3304300203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3304300112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca509ef3c40000000000"
+  },
+  {
+   "id": 3305100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3305100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca50d3ffc40000000000"
+  },
+  {
+   "id": 1201200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1201202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06cac0e398470000000000"
+  },
+  {
+   "id": 1211002203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1211000112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [
+    {
+     "offset": 81,
+     "value": "0e.H"
+    }
+   ],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca30652e480000000000"
+  },
+  {
+   "id": 1311002203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1311000112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [
+    {
+     "offset": 81,
+     "value": "0F$N"
+    }
+   ],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca3046244e0000000000"
+  },
+  {
+   "id": 3302400203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3302400112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca70a0d6c40000000000"
+  },
+  {
+   "id": 400500203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 400500112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca9025df170000000000"
+  },
+  {
+   "id": 100500203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 100500111
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca8f82fd050000000000"
+  },
+  {
+   "id": 1332000203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1332000112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca70b5644f0000000000"
+  },
+  {
+   "id": 10308200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10308200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab0a66a660200000000"
+  },
+  {
+   "id": 10308201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10308201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca98aa6a660200000000"
+  },
+  {
+   "id": 1230800203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1230800112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf0845c490000000000"
+  },
+  {
+   "id": 11512100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11512100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca10b52cae0200000000"
+  },
+  {
+   "id": 11572100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11572100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca103cc0b10200000000"
+  },
+  {
+   "id": 10304201203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10304200112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10304201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010200000001fbec06cab09d2d660200000001fbec06ca98a12d660200000000"
+  },
+  {
+   "id": 11413100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11413100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca501646a80200000000"
+  },
+  {
+   "id": 11413101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11413102112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca201e46a80200000000"
+  },
+  {
+   "id": 10320200203,
+   "describe": "BattleBehaviorConfig103202",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10320202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "011a426174746c654265686176696f72436f6e66696731303332303200010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000100000000000000000000010100000001fbec06ca80c921670200000000"
+  },
+  {
+   "id": 11403100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11403100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad07fada70200000000"
+  },
+  {
+   "id": 101020100203,
+   "describe": "BattleBehaviorConfig1010201",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 101020100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "011b426174746c654265686176696f72436f6e6669673130313032303100010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000100000000000000000000010100000001fbec06ca106644851700000000"
+  },
+  {
+   "id": 10311200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10311200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca706d98660200000000"
+  },
+  {
+   "id": 10311201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10311201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca587198660200000000"
+  },
+  {
+   "id": 1220600203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1220600112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca30e1c0480000000000"
+  },
+  {
+   "id": 10319200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10319200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca707f12670200000000"
+  },
+  {
+   "id": 1231101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1231101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab81c61490000000000"
+  },
+  {
+   "id": 1231102203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1231100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad01861490000000000"
+  },
+  {
+   "id": 10320201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10320203112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000100010100000001fbec06ca68cd21670200000000"
+  },
+  {
+   "id": 1232000203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1232000112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca70d46e490000000000"
+  },
+  {
+   "id": 1231900203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1231900112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad04d6d490000000000"
+  },
+  {
+   "id": 3304099203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3304900112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca10c6fcc40000000000"
+  },
+  {
+   "id": 3304100203,
+   "describe": "BattleBehaviorConfig33041",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3304100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0119426174746c654265686176696f72436f6e666967333330343100010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000001000000000000000000000000010100000001fbec06ca1091f0c40000000000"
+  },
+  {
+   "id": 3304101203,
+   "describe": "BattleBehaviorConfig33041",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3304101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0119426174746c654265686176696f72436f6e666967333330343100010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000001000000000000000000000000010100000001fbec06caf894f0c40000000000"
+  },
+  {
+   "id": 3300800203,
+   "describe": "BattleBehaviorConfig33008",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3300800112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0119426174746c654265686176696f72436f6e66696733333030380001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000001000000000000000000000000010100000001fbec06ca7036bec40000000000"
+  },
+  {
+   "id": 3300801203,
+   "describe": "BattleBehaviorConfig33008",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3300801112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0119426174746c654265686176696f72436f6e66696733333030380001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000001000000000000000000000000010100000001fbec06ca583abec40000000000"
+  },
+  {
+   "id": 10112201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10112203112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000101010100000001fbec06ca68f9bb5a0200000000"
+  },
+  {
+   "id": 10204200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10204200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06cab0bc37600200000000"
+  },
+  {
+   "id": 1210201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1210201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca183422480000000000"
+  },
+  {
+   "id": 10104200203,
+   "describe": "",
+   "payload_len": 129,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10104201112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10104202112
+    },
+    {
+     "offset": 102,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10104203112
+    },
+    {
+     "offset": 115,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10104204112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 4
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010400000001fbec06ca98df415a0200000001fbec06ca80e3415a0200000001fbec06ca68e7415a0200000001fbec06ca50eb415a0200000000"
+  },
+  {
+   "id": 10104201203,
+   "describe": "SkillCastEffectConfigAEDebuff",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10104205112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "011d536b696c6c43617374456666656374436f6e666967414544656275666600010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000100000000000000000000010100000001fbec06ca38ef415a0200000000"
+  },
+  {
+   "id": 10104202203,
+   "describe": "SkillCastEffectConfigAEContrl",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10104205112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "011d536b696c6c43617374456666656374436f6e6669674145436f6e74726c00010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000100000000000000000000010100000001fbec06ca38ef415a0200000000"
+  },
+  {
+   "id": 10104203203,
+   "describe": "SkillCastEffectConfigAEDamage",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10104205112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "011d536b696c6c43617374456666656374436f6e666967414544616d61676500010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000100000000000000000000010100000001fbec06ca38ef415a0200000000"
+  },
+  {
+   "id": 10104204203,
+   "describe": "SkillCastEffectConfigAEOther",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10104205112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "011c536b696c6c43617374456666656374436f6e66696741454f7468657200010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000100000000000000000000010100000001fbec06ca38ef415a0200000000"
+  },
+  {
+   "id": 1210300203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1210300112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad0b623480000000000"
+  },
+  {
+   "id": 1220400203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1220400112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06caf0d3bd480000000000"
+  },
+  {
+   "id": 1460500203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1460500112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca90760d570000000000"
+  },
+  {
+   "id": 1331900203,
+   "describe": "StatisticsTimesEffectConfig1331900201",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1331900112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01255374617469737469637354696d6573456666656374436f6e6669673133333139303032303100010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000000000000000000000000010100000001fbec06cad02e634f0000000000"
+  },
+  {
+   "id": 10205200203,
+   "describe": "",
+   "payload_len": 116,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10205200112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10205205112
+    },
+    {
+     "offset": 102,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10205206112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 3
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010300000001fbec06caf0fe46600200000001fbec06ca781247600200000001fbec06ca601647600200000000"
+  },
+  {
+   "id": 10106200203,
+   "describe": "",
+   "payload_len": 168,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10106200112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10106202112
+    },
+    {
+     "offset": 102,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10106203112
+    },
+    {
+     "offset": 115,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10106204112
+    },
+    {
+     "offset": 128,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10106205112
+    },
+    {
+     "offset": 141,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10106206112
+    },
+    {
+     "offset": 154,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10106207112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 7
+   },
+   "strings": [
+    {
+     "offset": 81,
+     "value": "0``Z"
+    }
+   ],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010700000001fbec06ca3060605a0200000001fbec06ca0068605a0200000001fbec06cae86b605a0200000001fbec06cad06f605a0200000001fbec06cab873605a0200000001fbec06caa077605a0200000001fbec06ca887b605a0200000000"
+  },
+  {
+   "id": 11402100203,
+   "describe": "",
+   "payload_len": 129,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11402101112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11402102112
+    },
+    {
+     "offset": 102,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11402103112
+    },
+    {
+     "offset": 115,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11402100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 4
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010400000001fbec06ca78419ea70200000001fbec06ca60459ea70200000001fbec06ca48499ea70200000001fbec06ca903d9ea70200000000"
+  },
+  {
+   "id": 10108201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10108201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca98e87e5a0200000000"
+  },
+  {
+   "id": 1220300203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1220300112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca504dbc480000000000"
+  },
+  {
+   "id": 32003000203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32003000112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca300787730700000000"
+  },
+  {
+   "id": 32003100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32003100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad08d88730700000000"
+  },
+  {
+   "id": 32003202203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32003204112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca10248a730700000000"
+  },
+  {
+   "id": 32003200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32003202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000101010100000001fbec06ca401c8a730700000000"
+  },
+  {
+   "id": 32003201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32003203112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000101010100000001fbec06ca28208a730700000000"
+  },
+  {
+   "id": 32003302203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32003300112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca109b8b730700000000"
+  },
+  {
+   "id": 32003400203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32003400112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab0218d730700000000"
+  },
+  {
+   "id": 31003500203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 31003500112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca50def3370700000000"
+  },
+  {
+   "id": 32003300203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 32003300112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca109b8b730700000000"
+  },
+  {
+   "id": 3304200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3304201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca981bf2c40000000000"
+  },
+  {
+   "id": 3305600203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3305600112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca707407c50000000000"
+  },
+  {
+   "id": 1320200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1320200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab0a7b04e0000000000"
+  },
+  {
+   "id": 1310100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1310100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca908a164e0000000000"
+  },
+  {
+   "id": 10209200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10209206112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca601f84600200000000"
+  },
+  {
+   "id": 1200501203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1200501112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca78318e470000000000"
+  },
+  {
+   "id": 1300100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1300100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca10f47d4d0000000000"
+  },
+  {
+   "id": 3301200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3301200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf050c4c40000000000"
+  },
+  {
+   "id": 1230200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1230200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [
+    {
+     "offset": 81,
+     "value": "0]SI"
+    }
+   ],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca305d53490000000000"
+  },
+  {
+   "id": 1331000203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1331000112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [
+    {
+     "offset": 81,
+     "value": "0sUO"
+    }
+   ],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca3073554f0000000000"
+  },
+  {
+   "id": 11301101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11301101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca381e99a10200000000"
+  },
+  {
+   "id": 3302200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3302200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000001000000000000000000000000010100000001fbec06ca3093d3c40000000000"
+  },
+  {
+   "id": 3302800203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3302800112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000001000000000000000000000000010100000001fbec06caf0badcc40000000000"
+  },
+  {
+   "id": 3301300203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3301300112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000001000000000000000000000000010100000001fbec06ca90d7c5c40000000000"
+  },
+  {
+   "id": 11557101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11557103112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca0866dbb00200000000"
+  },
+  {
+   "id": 11557100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11557102112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca2062dbb00200000000"
+  },
+  {
+   "id": 1460700203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1460700112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cad08310570000000000"
+  },
+  {
+   "id": 1460801203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1460801112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000101010100000001fbec06ca580e12570000000000"
+  },
+  {
+   "id": 1460800203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1460800112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca700a12570000000000"
+  },
+  {
+   "id": 1460802203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1460802112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca401212570000000000"
+  },
+  {
+   "id": 1461000203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1461000112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab01715570000000000"
+  },
+  {
+   "id": 1200800203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1200800112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca70c192470000000000"
+  },
+  {
+   "id": 10008201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10008201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca980789540200000000"
+  },
+  {
+   "id": 10008202203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10008202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca800b89540200000000"
+  },
+  {
+   "id": 10302200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10302200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca30190f660200000000"
+  },
+  {
+   "id": 10302201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10302201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca181d0f660200000000"
+  },
+  {
+   "id": 1460900203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1460900111
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca0f9113570000000000"
+  },
+  {
+   "id": 10012201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10012201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca9810c6540200000000"
+  },
+  {
+   "id": 1201202203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1201203112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caa8e798470000000000"
+  },
+  {
+   "id": 11109101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11109102112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca207227960200000000"
+  },
+  {
+   "id": 1500800203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1500800112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [
+    {
+     "offset": 81,
+     "value": "pdtY"
+    }
+   ],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca706474590000000000"
+  },
+  {
+   "id": 10312201203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10312202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca80b7a7660200000000"
+  },
+  {
+   "id": 3302801203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3302801112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000001000000000000000000000000010100000001fbec06cad8bedcc40000000000"
+  },
+  {
+   "id": 11026100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11026100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca90ef34910200000000"
+  },
+  {
+   "id": 11026101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11026101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca78f334910200000000"
+  },
+  {
+   "id": 11027100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11027101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000101010100000001fbec06cab83544910200000000"
+  },
+  {
+   "id": 11027101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11027102112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000101010100000001fbec06caa03944910200000000"
+  },
+  {
+   "id": 11028100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11028100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca107453910200000000"
+  },
+  {
+   "id": 11029100203,
+   "describe": "BattleBehaviorConfig110291",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11029100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "011a426174746c654265686176696f72436f6e66696731313032393100010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000000000000000000000000010100000001fbec06ca50b662910200000000"
+  },
+  {
+   "id": 11029101203,
+   "describe": "BattleBehaviorConfig110291",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11029101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "011a426174746c654265686176696f72436f6e66696731313032393100010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000000000000000000000000010100000001fbec06ca38ba62910200000000"
+  },
+  {
+   "id": 3302802203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 3302802112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000001000000000000000100000000010100000001fbec06cac0c2dcc40000000000"
+  },
+  {
+   "id": 10114200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10114201112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000001010100000001fbec06ca1876da5a0200000000"
+  },
+  {
+   "id": 10223200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10223200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000001010100000001fbec06ca70a759610200000000"
+  },
+  {
+   "id": 10223201203,
+   "describe": "BattleBehaviorConfig102232",
+   "payload_len": 85,
+   "refs": [],
+   "ref_counts": {},
+   "strings": [],
+   "raw_payload_hex": "011a426174746c654265686176696f72436f6e66696731303232333200010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000100000000000000000000010000000000"
+  },
+  {
+   "id": 11573100203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11573100112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca507ecfb10200000000"
+  },
+  {
+   "id": 11573101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11573101112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06ca3882cfb10200000000"
+  },
+  {
+   "id": 11513100203,
+   "describe": "",
+   "payload_len": 77,
+   "refs": [],
+   "ref_counts": {},
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010000000000"
+  },
+  {
+   "id": 10022200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10022200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000001010100000001fbec06ca30a35e550200000000"
+  },
+  {
+   "id": 10113200203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10113200112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06caf02fcb5a0200000000"
+  },
+  {
+   "id": 10113202203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 10113202112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000100000000000000000000010100000001fbec06cac037cb5a0200000000"
+  },
+  {
+   "id": 1220900203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1220900112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca1075c5480000000000"
+  },
+  {
+   "id": 1222300203,
+   "describe": "tactics_config_name12223",
+   "payload_len": 98,
+   "refs": [
+    {
+     "offset": 84,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1222300112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "0118746163746963735f636f6e6669675f6e616d65313232323300010000000000000000010000000001000000000100000000000000000000000000000000000000000001000000000101000000343300000000000000000000000000000000000000000000000000010100000001fbec06cad0d1da480000000000"
+  },
+  {
+   "id": 1322300203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1322300112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000001010100000001fbec06cad0b2d04e0000000000"
+  },
+  {
+   "id": 1211400203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1211401112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1211400112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000001010200000001fbec06ca988334480000000001fbec06cab07f34480000000000"
+  },
+  {
+   "id": 1211401203,
+   "describe": "",
+   "payload_len": 103,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1211403112
+    },
+    {
+     "offset": 89,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1211402112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 2
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000001010200000001fbec06ca688b34480000000001fbec06ca808734480000000000"
+  },
+  {
+   "id": 1230300203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1230300112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000001010100000001fbec06cad0e354490000000000"
+  },
+  {
+   "id": 1230301203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1230301112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06cab8e754490000000000"
+  },
+  {
+   "id": 1311300203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1311300112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000001010100000001fbec06ca10da284e0000000000"
+  },
+  {
+   "id": 1311301203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 1311301112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000001010100000001fbec06caf8dd284e0000000000"
+  },
+  {
+   "id": 11014101203,
+   "describe": "",
+   "payload_len": 90,
+   "refs": [
+    {
+     "offset": 76,
+     "type": "BattleSkillConfig",
+     "type_hash": "0xca06ecfb",
+     "id": 11014102112
+    }
+   ],
+   "ref_counts": {
+    "BattleSkillConfig": 1
+   },
+   "strings": [],
+   "raw_payload_hex": "01000001000000000000000001000000000100000000010000000000000000000000000000000000000000000100000000010000000000000000000000000000000000000000000000010100000001fbec06ca60dc7d900200000000"
+  }
+ ]
+}
