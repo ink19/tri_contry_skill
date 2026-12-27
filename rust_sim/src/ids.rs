@@ -19,6 +19,7 @@ impl Faction {
             _ => None,
         }
     }
+    #[allow(dead_code)]
     pub fn as_str(self) -> &'static str {
         match self {
             Self::Wei => "魏",
@@ -154,6 +155,16 @@ pub enum CtrlType {
 
 impl CtrlType {
     pub const COUNT: usize = 5;
+}
+
+/// 庞统【连环】状态模式
+#[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
+#[repr(u8)]
+pub enum LianhuanMode {
+    /// 默认/【西川三计】：受到伤害时向其他连环目标传导 35% 伤害
+    ShareDmg = 0,
+    /// 【雏凤清声】：不传导伤害，改为目标主动概率 -25%、连击率 -50%
+    Suppress = 1,
 }
 
 #[allow(dead_code)]
@@ -312,6 +323,7 @@ macro_rules! define_id_enum {
 
         impl $name {
             pub const COUNT: usize = $count;
+            #[allow(dead_code)]
             pub const ALL: [$name; $count] = [
                 $( $name::$variant, )*
             ];
@@ -323,6 +335,7 @@ macro_rules! define_id_enum {
                 }
             }
 
+            #[allow(dead_code)]
             pub fn name(self) -> &'static str {
                 match self {
                     $( Self::$variant => $zh, )*

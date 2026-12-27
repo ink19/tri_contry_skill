@@ -1,5 +1,7 @@
 use crate::data::{GameData, TAG_GUAN, TAG_SUN, TAG_XIANREN};
-use crate::ids::{BuffKind, CtrlType, DotType, Faction, Gender, HeroId, Pos, TreasureId, Troop};
+use crate::ids::{
+    BuffKind, CtrlType, DotType, Faction, Gender, HeroId, LianhuanMode, Pos, TreasureId, Troop,
+};
 use serde::{Deserialize, Serialize};
 
 pub const MAX_TURNS: i8 = 8;
@@ -144,6 +146,7 @@ impl Pool {
     pub fn as_slice(&self) -> &[URef] {
         &self.items[..self.len]
     }
+    #[allow(dead_code)]
     #[inline]
     pub fn as_mut_slice(&mut self) -> &mut [URef] {
         &mut self.items[..self.len]
@@ -302,7 +305,7 @@ pub struct Unit {
     pub lock_target_idx: i8, // -1 if None
     pub lock_target_turns: i8,
     pub lianhuan_turns: i8,
-    pub lianhuan_mode: i8,
+    pub lianhuan_mode: LianhuanMode,
     pub mafei_turns: i8,
     pub xiuzheng_turns: i8,
     pub xiuzheng_nuke_src: i8, // -1 if None
@@ -312,6 +315,8 @@ pub struct Unit {
     pub xianzhen_hits_turn: i8,
     pub lusu_buff_turns: i8,
     pub lusu_src_idx: i8, // -1 if None
+    pub acted_active_turn: i8,
+    pub dot_ticked_turn: i8,
     pub dealt_dmg: f64,
     pub done_heal: f64,
 }
@@ -554,11 +559,7 @@ impl Unit {
 
     #[inline]
     pub fn atk(&self) -> f64 {
-        let yl = if self.hero == HeroId::ZhaoYun && self.sk == 2 {
-            (self.yunlong_stacks as f64) * 15.0
-        } else {
-            0.0
-        };
+        let yl = super::heroes::hero_stat_bonus_all(self);
         let xz = if self.xianzhen_turns > 0 {
             self.xianzhen_atk_bonus
         } else {
@@ -577,11 +578,7 @@ impl Unit {
 
     #[inline]
     pub fn intel(&self) -> f64 {
-        let yl = if self.hero == HeroId::ZhaoYun && self.sk == 2 {
-            (self.yunlong_stacks as f64) * 15.0
-        } else {
-            0.0
-        };
+        let yl = super::heroes::hero_stat_bonus_all(self);
         let ys = if self.yaoshi_turns > 0 && self.keji_turns <= 0 {
             33.6
         } else {
@@ -600,11 +597,7 @@ impl Unit {
 
     #[inline]
     pub fn defense(&self) -> f64 {
-        let yl = if self.hero == HeroId::ZhaoYun && self.sk == 2 {
-            (self.yunlong_stacks as f64) * 15.0
-        } else {
-            0.0
-        };
+        let yl = super::heroes::hero_stat_bonus_all(self);
         let xz = if self.xianzhen_turns > 0 {
             self.xianzhen_def_bonus
         } else {
@@ -833,7 +826,7 @@ pub fn build_unit(spec: &UnitSpec, data: &GameData, side: usize, idx: usize) -> 
         lock_target_idx: -1,
         lock_target_turns: 0,
         lianhuan_turns: 0,
-        lianhuan_mode: 0,
+        lianhuan_mode: LianhuanMode::ShareDmg,
         mafei_turns: 0,
         xiuzheng_turns: 0,
         xiuzheng_nuke_src: -1,
@@ -843,6 +836,8 @@ pub fn build_unit(spec: &UnitSpec, data: &GameData, side: usize, idx: usize) -> 
         xianzhen_hits_turn: 0,
         lusu_buff_turns: 0,
         lusu_src_idx: -1,
+        acted_active_turn: 0,
+        dot_ticked_turn: 0,
         dealt_dmg: 0.0,
         done_heal: 0.0,
     }

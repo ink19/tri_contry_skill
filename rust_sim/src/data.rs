@@ -50,6 +50,7 @@ impl HeroDef {
         &self.troops[..self.troop_count]
     }
 
+    #[allow(dead_code)]
     #[inline]
     pub fn has_tag(&self, bit: u8) -> bool {
         (self.tags & bit) != 0

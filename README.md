@@ -12,9 +12,18 @@ tri_contry/
 │   ├── Cargo.toml
 │   ├── Cargo.lock
 │   └── src/
+│       ├── data.rs / ids.rs / rng.rs / meta.rs / optimizer.rs / main.rs
+│       └── engine/
+│           ├── mod.rs / unit.rs / effects.rs / damage.rs / phases.rs / skills.rs  # 纯内核（零实体分支）
+│           ├── heroes/          # HeroBehavior trait + 79 名武将 ZST 实现
+│           ├── treasures/       # TreasureBehavior trait + 111 件宝物 ZST 实现
+│           ├── bonds.rs         # BondBehavior trait + 51 条缘分 ZST 实现（含【魏之肱骨】）
+│           ├── tests.rs         # 15 个核心机制/交互/数据校验单元测试
+│           └── INDEX.md         # 武将 / 宝物 / 缘分源码行号索引
 ├── data/
 │   ├── game/                    # 全服通用游戏数据（可公开）
 │   │   ├── full_game_data.json  # 79 将（含 v1.0.7.278 真实 1 级四维与修正兵种）/ 113 宝 / 54 缘分
+│   │   ├── v1.0.7.278/          # 75 份结构化热更配置与 70 张核心解码 ByteConfig 表
 │   │   ├── 全量武将与宝物图鉴汇总（79将+192宝+54缘分）.md
 │   │   └── 新三国荣耀再起_全图鉴汇总表_分享版_20261219.xlsx
 │   └── personal.example.json    # 个人卡池 JSON 模板
@@ -37,9 +46,10 @@ cp data/personal.example.json personal/my_roster_data.json
 # 编辑 personal/my_roster_data.json，填入你已拥有的武将、红度、等级与宝物
 ```
 
-### 2. 编译 Release 二进制
+### 2. 测试与编译 Release 二进制
 
 ```bash
+cargo test --manifest-path rust_sim/Cargo.toml
 cargo build --release --manifest-path rust_sim/Cargo.toml
 ```
 
@@ -71,9 +81,13 @@ cargo build --release --manifest-path rust_sim/Cargo.toml
 - `--enemy-red <N>`：靶场敌方统一红度（默认 `1`）
 - `--threads <N>`：并行线程数（默认 `0` = 自动全部核心）
 
-## 数据说明
+## 数据与校准说明
 
-- `data/game/full_game_data.json` 已合入热更包 `v1.0.7.278` 校验确认的：
+- **引擎架构与机制校准（v4.3+ 解耦重构版）**：
+  - 纯内核零 `HeroId::` / `TreasureId::` / `BondId::` 逻辑分支，零编译告警、生产代码零 `.unwrap()`，内置 15 个单元测试；
+  - 统一 `apply_nonctrl_debuff` / `apply_hard_heal` / `apply_dot` / `apply_ctrl` 路由，孔雀羽扇受**无懈**拦截；
+  - 支持主动阶段跨回合持续时长（`ad()`）及战报校准的智力斜率（昭烈袍/左氏春秋 `/765`、卧龙铛 `/730`、灵枢九针 `/760`、屯田令 `/550`）。
+- **`data/game/full_game_data.json` 已合入热更包 `v1.0.7.278` 校验确认的**：
   - 79 名武将真实 1 级基础四维属性（`基础武力/智力/统率/先攻`）
   - 25 名武将修正后的兵种适性
   - 补全并实装缘分【魏之肱骨】（夏侯惇 + 夏侯渊）
