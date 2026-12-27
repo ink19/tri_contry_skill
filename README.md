@@ -77,4 +77,10 @@ cargo build --release --manifest-path rust_sim/Cargo.toml
   - 79 名武将真实 1 级基础四维属性（`基础武力/智力/统率/先攻`）
   - 25 名武将修正后的兵种适性
   - 补全并实装缘分【魏之肱骨】（夏侯惇 + 夏侯渊）
-- 待补导/核验项（`treasure_up_class_cfg`、`card_skill_cfg`、`BattleBehavior/Effect/BuffConfig`、`global_cfg`、进阶兵种与战术文本、部分概率差异）仍在持续整理中。
+  - 修正 6 件宝物发动概率（`镇泣戟 40%`、`铁脊蛇矛 35%`、`祛疾符水 60%`、`八面汉剑 60%`、`明月珰 38%/升橙59%`、`缚将索 28%/升紫35%/升橙50%`）
+- `data/game/v1.0.7.278/` 收录补充导出的原始结构化数据（均为纯通用游戏配置，不含个人数据）：
+  - `treasure_skills_113.json`：113 件宝物全品质×10 级参数与升阶加成（含原始 `%`）
+  - `treasure_up_class_130.json`：130 条宝物升阶拓片消耗表
+  - `low_quality_heroes_24.json`：24 名紫/蓝起步武将初始与升橙技能渲染
+  - `global_cfg_736.json`：736 项全局常量表
+- 仍待补齐的底层硬缺口：`hotall/byteconfig/` 二进制结算与 Buff 配置（`BuffEffectConfig.bytes` / `BattleBehaviorConfig.bytes` / `BattleConstConfig.bytes`）、210 条战法独立参数与发动概率、兵种进阶/战术语言文本（原包本身缺失）、以及核心伤害/成长公式曲线。

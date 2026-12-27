@@ -1,0 +1,4316 @@
+{
+ "source": "hotall/luascripts/luaconfig/cfg/treasure_up_class_cfg.bytes（130条），已与 .work/pkg_analysis/data_hot/cfg/treasure_up_class_cfg.bytes.json 逐行比对一致",
+ "fields": [
+  "sid",
+  "newTreasurePartSid",
+  "commonPartSid",
+  "upClassConsumeNum",
+  "upQualityConsumeNum"
+ ],
+ "fieldInterpretation": {
+  "sid": "与113件宝物ID交集113",
+  "newTreasurePartSid": "对应道具 goods_cfg，名称如「天人橹拓片」",
+  "commonPartSid": "对应万能拓片，如47614「橙色宝物万能拓片」",
+  "upClassConsumeNum": "原始表中为按品质行的消耗数量数组",
+  "upQualityConsumeNum": "原始表中为数量数组"
+ },
+ "rows": [
+  {
+   "sid": 11001,
+   "newTreasurePartSid": 41001,
+   "commonPartSid": 47615,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "橙色限定宝物万能拓片",
+   "is_open_treasure": false
+  },
+  {
+   "sid": 11002,
+   "newTreasurePartSid": 41002,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "玉杯拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11003,
+   "newTreasurePartSid": 41003,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "孔雀羽扇拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11004,
+   "newTreasurePartSid": 41004,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "巾帼素衣拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11005,
+   "newTreasurePartSid": 41005,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "睚眦枪拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11006,
+   "newTreasurePartSid": 41006,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "龟钮金印拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11007,
+   "newTreasurePartSid": 41007,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "游侠双戟拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11008,
+   "newTreasurePartSid": 41008,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "天人橹拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11009,
+   "newTreasurePartSid": 41009,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "屯田令拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11010,
+   "newTreasurePartSid": 41010,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "截头大刀拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11011,
+   "newTreasurePartSid": 41011,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "火云刀拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11012,
+   "newTreasurePartSid": 41012,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "镇泣戟拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11013,
+   "newTreasurePartSid": 41013,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "虎步弓拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11014,
+   "newTreasurePartSid": 41014,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "镇军印拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11015,
+   "newTreasurePartSid": 41015,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "节钺拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11016,
+   "newTreasurePartSid": 41016,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "宣花斧拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11017,
+   "newTreasurePartSid": 41017,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "奇策集拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11018,
+   "newTreasurePartSid": 41018,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "驱虎策拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11019,
+   "newTreasurePartSid": 41019,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "玉具剑拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11020,
+   "newTreasurePartSid": 41020,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "先登虎符拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11021,
+   "newTreasurePartSid": 41021,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "夜斫铃拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11022,
+   "newTreasurePartSid": 41022,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "燧象带钩拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11023,
+   "newTreasurePartSid": 41023,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": false
+  },
+  {
+   "sid": 11024,
+   "newTreasurePartSid": 41024,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "漆木书帙拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11025,
+   "newTreasurePartSid": 41025,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": false
+  },
+  {
+   "sid": 11026,
+   "newTreasurePartSid": 41026,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": false
+  },
+  {
+   "sid": 11027,
+   "newTreasurePartSid": 41027,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": false
+  },
+  {
+   "sid": 11028,
+   "newTreasurePartSid": 41028,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": false
+  },
+  {
+   "sid": 11029,
+   "newTreasurePartSid": 41029,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": false
+  },
+  {
+   "sid": 11030,
+   "newTreasurePartSid": 41030,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": false
+  },
+  {
+   "sid": 11101,
+   "newTreasurePartSid": 41101,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": false
+  },
+  {
+   "sid": 11102,
+   "newTreasurePartSid": 41102,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "青龙偃月刀拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11103,
+   "newTreasurePartSid": 41103,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "丈八蛇矛拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11104,
+   "newTreasurePartSid": 41104,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "龙胆枪拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11105,
+   "newTreasurePartSid": 41105,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "养由基弓拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11106,
+   "newTreasurePartSid": 41106,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "虎头湛金枪拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11107,
+   "newTreasurePartSid": 41107,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "狮盔兽带拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11108,
+   "newTreasurePartSid": 41108,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "鹦鹉战袍拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11109,
+   "newTreasurePartSid": 41109,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "白毦兵符拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11110,
+   "newTreasurePartSid": 41110,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "双刃狂剑拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11111,
+   "newTreasurePartSid": 41111,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "碧蛟长刀拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11112,
+   "newTreasurePartSid": 41112,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "云尘双枪拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11113,
+   "newTreasurePartSid": 41113,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "卧龙丹拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11114,
+   "newTreasurePartSid": 41114,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "七星灯拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11115,
+   "newTreasurePartSid": 41115,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "鸿鹄羽扇拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11116,
+   "newTreasurePartSid": 41116,
+   "commonPartSid": 47615,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "橙色限定宝物万能拓片",
+   "is_open_treasure": false
+  },
+  {
+   "sid": 11117,
+   "newTreasurePartSid": 41117,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "连环秘策拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11118,
+   "newTreasurePartSid": 41118,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": false
+  },
+  {
+   "sid": 11119,
+   "newTreasurePartSid": 41119,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": false
+  },
+  {
+   "sid": 11120,
+   "newTreasurePartSid": 41120,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "獬豸冠拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11201,
+   "newTreasurePartSid": 41201,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "焚天琴拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11202,
+   "newTreasurePartSid": 41202,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "韩信剑拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11203,
+   "newTreasurePartSid": 41203,
+   "commonPartSid": 47615,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "橙色限定宝物万能拓片",
+   "is_open_treasure": false
+  },
+  {
+   "sid": 11204,
+   "newTreasurePartSid": 41204,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "古锭刀拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11205,
+   "newTreasurePartSid": 41205,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "赤罽帻拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11206,
+   "newTreasurePartSid": 41206,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "霸王枪拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11207,
+   "newTreasurePartSid": 41207,
+   "commonPartSid": 47615,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "橙色限定宝物万能拓片",
+   "is_open_treasure": false
+  },
+  {
+   "sid": 11208,
+   "newTreasurePartSid": 41208,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "锦帆铃拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11209,
+   "newTreasurePartSid": 41209,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "狂歌戟拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11210,
+   "newTreasurePartSid": 41210,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "吴都督印拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11211,
+   "newTreasurePartSid": 41211,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "青罗伞拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11212,
+   "newTreasurePartSid": 41212,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "覆舟铁鞭拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11213,
+   "newTreasurePartSid": 41213,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "苍竹璧拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11214,
+   "newTreasurePartSid": 41214,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "红鸾弓拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11215,
+   "newTreasurePartSid": 41215,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "天香扇拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11216,
+   "newTreasurePartSid": 41216,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "铁脊蛇矛拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11217,
+   "newTreasurePartSid": 41217,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "隐晦白衣拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11218,
+   "newTreasurePartSid": 41218,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "横江刀拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11301,
+   "newTreasurePartSid": 41301,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "太平要术拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11302,
+   "newTreasurePartSid": 41302,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "祛疾符水拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11303,
+   "newTreasurePartSid": 41303,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "纸人草马拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11304,
+   "newTreasurePartSid": 41304,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "九节杖拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11305,
+   "newTreasurePartSid": 41305,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "黄金帅甲拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11306,
+   "newTreasurePartSid": 41306,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "西园校尉印拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11307,
+   "newTreasurePartSid": 41307,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "传国玉玺拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11308,
+   "newTreasurePartSid": 41308,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "义从弓拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11309,
+   "newTreasurePartSid": 41309,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "麻沸散拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11310,
+   "newTreasurePartSid": 41310,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "太清丹经拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11311,
+   "newTreasurePartSid": 41311,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "百辟刀令拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11312,
+   "newTreasurePartSid": 41312,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "定北枪拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11401,
+   "newTreasurePartSid": 41401,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "项羽刀拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11402,
+   "newTreasurePartSid": 41402,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "方天画戟拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11403,
+   "newTreasurePartSid": 41403,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "飞将紫金冠拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11404,
+   "newTreasurePartSid": 41404,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "凤凰步摇拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11405,
+   "newTreasurePartSid": 41405,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "闭月钗拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11406,
+   "newTreasurePartSid": 41406,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "皇羲篇拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11407,
+   "newTreasurePartSid": 41407,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "天子冕拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11408,
+   "newTreasurePartSid": 41408,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "伏波长鞭拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11409,
+   "newTreasurePartSid": 41409,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "碧血佩拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11410,
+   "newTreasurePartSid": 41410,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "郎将印拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11411,
+   "newTreasurePartSid": 41411,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "八面汉剑拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11412,
+   "newTreasurePartSid": 41412,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "伤寒杂病论拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11413,
+   "newTreasurePartSid": 41413,
+   "commonPartSid": 47614,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     3
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "newTreasurePartName": "遁甲天书拓片",
+   "commonPartName": "橙色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11501,
+   "newTreasurePartSid": 41501,
+   "commonPartSid": 47612,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     5,
+     5,
+     10,
+     10
+    ],
+    [
+     50,
+     50,
+     100,
+     100,
+     200
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    5,
+    50
+   ],
+   "newTreasurePartName": "缚将索拓片",
+   "commonPartName": "蓝色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11502,
+   "newTreasurePartSid": 41502,
+   "commonPartSid": 47612,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     5,
+     5,
+     10,
+     10
+    ],
+    [
+     50,
+     50,
+     100,
+     100,
+     200
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    5,
+    50
+   ],
+   "newTreasurePartName": "通天冠拓片",
+   "commonPartName": "蓝色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11503,
+   "newTreasurePartSid": 41503,
+   "commonPartSid": 47612,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     5,
+     5,
+     10,
+     10
+    ],
+    [
+     50,
+     50,
+     100,
+     100,
+     200
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    5,
+    50
+   ],
+   "newTreasurePartName": "檀木弓拓片",
+   "commonPartName": "蓝色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11504,
+   "newTreasurePartSid": 41504,
+   "commonPartSid": 47612,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     5,
+     5,
+     10,
+     10
+    ],
+    [
+     50,
+     50,
+     100,
+     100,
+     200
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    5,
+    50
+   ],
+   "newTreasurePartName": "杂诗拓片",
+   "commonPartName": "蓝色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11505,
+   "newTreasurePartSid": 41505,
+   "commonPartSid": 47612,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     5,
+     5,
+     10,
+     10
+    ],
+    [
+     50,
+     50,
+     100,
+     100,
+     200
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    5,
+    50
+   ],
+   "newTreasurePartName": "青铜爵拓片",
+   "commonPartName": "蓝色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11506,
+   "newTreasurePartSid": 41506,
+   "commonPartSid": 47612,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     5,
+     5,
+     10,
+     10
+    ],
+    [
+     50,
+     50,
+     100,
+     100,
+     200
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    5,
+    50
+   ],
+   "newTreasurePartName": "尚书拓片",
+   "commonPartName": "蓝色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11507,
+   "newTreasurePartSid": 41507,
+   "commonPartSid": 47612,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     5,
+     5,
+     10,
+     10
+    ],
+    [
+     50,
+     50,
+     100,
+     100,
+     200
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    5,
+    50
+   ],
+   "newTreasurePartName": "掩心镜拓片",
+   "commonPartName": "蓝色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11508,
+   "newTreasurePartSid": 41508,
+   "commonPartSid": 47612,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     5,
+     5,
+     10,
+     10
+    ],
+    [
+     50,
+     50,
+     100,
+     100,
+     200
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    5,
+    50
+   ],
+   "newTreasurePartName": "马槊拓片",
+   "commonPartName": "蓝色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11509,
+   "newTreasurePartSid": 41509,
+   "commonPartSid": 47612,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     5,
+     5,
+     10,
+     10
+    ],
+    [
+     50,
+     50,
+     100,
+     100,
+     200
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    5,
+    50
+   ],
+   "newTreasurePartName": "铁胎弓拓片",
+   "commonPartName": "蓝色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11510,
+   "newTreasurePartSid": 41510,
+   "commonPartSid": 47612,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     5,
+     5,
+     10,
+     10
+    ],
+    [
+     50,
+     50,
+     100,
+     100,
+     200
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    5,
+    50
+   ],
+   "newTreasurePartName": "眉尖刀拓片",
+   "commonPartName": "蓝色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11511,
+   "newTreasurePartSid": 41511,
+   "commonPartSid": 47612,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     5,
+     5,
+     10,
+     10
+    ],
+    [
+     50,
+     50,
+     100,
+     100,
+     200
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    5,
+    50
+   ],
+   "newTreasurePartName": "重型长槊拓片",
+   "commonPartName": "蓝色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11512,
+   "newTreasurePartSid": 41512,
+   "commonPartSid": 47612,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     5,
+     5,
+     10,
+     10
+    ],
+    [
+     50,
+     50,
+     100,
+     100,
+     200
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    5,
+    50
+   ],
+   "newTreasurePartName": "钢鞭拓片",
+   "commonPartName": "蓝色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11513,
+   "newTreasurePartSid": 41513,
+   "commonPartSid": 47612,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     5,
+     5,
+     10,
+     10
+    ],
+    [
+     50,
+     50,
+     100,
+     100,
+     200
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    5,
+    50
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "蓝色宝物万能拓片",
+   "is_open_treasure": false
+  },
+  {
+   "sid": 11551,
+   "newTreasurePartSid": 41551,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "大汉宗亲谱拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11552,
+   "newTreasurePartSid": 41552,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "勤王诏拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11553,
+   "newTreasurePartSid": 41553,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "博雅爵拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11554,
+   "newTreasurePartSid": 41554,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "战国策拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11555,
+   "newTreasurePartSid": 41555,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "书法九势拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11556,
+   "newTreasurePartSid": 41556,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "丹心石拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11557,
+   "newTreasurePartSid": 41557,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "新月戟拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11558,
+   "newTreasurePartSid": 41558,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "貔貅罐拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11559,
+   "newTreasurePartSid": 41559,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "左氏春秋拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11560,
+   "newTreasurePartSid": 41560,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "先锋铠拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11561,
+   "newTreasurePartSid": 41561,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "日月双刀拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11562,
+   "newTreasurePartSid": 41562,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "明月珰拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11563,
+   "newTreasurePartSid": 41563,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "孙子残篇拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11564,
+   "newTreasurePartSid": 41564,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "玄白棋子拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11565,
+   "newTreasurePartSid": 41565,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "袖箭拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11566,
+   "newTreasurePartSid": 41566,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "青蟒抹额拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11567,
+   "newTreasurePartSid": 41567,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "双头矛拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11568,
+   "newTreasurePartSid": 41568,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "卅炼环刀拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11569,
+   "newTreasurePartSid": 41569,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "昭武盔拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11570,
+   "newTreasurePartSid": 41570,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "诗经拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11571,
+   "newTreasurePartSid": 41571,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "宝雕弓拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11572,
+   "newTreasurePartSid": 41572,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": "擘张弩拓片",
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": true
+  },
+  {
+   "sid": 11573,
+   "newTreasurePartSid": 41573,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": false
+  },
+  {
+   "sid": 11574,
+   "newTreasurePartSid": 41574,
+   "commonPartSid": 47613,
+   "upClassConsumeNum": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     10,
+     10,
+     20,
+     20,
+     40
+    ]
+   ],
+   "upQualityConsumeNum": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "newTreasurePartName": null,
+   "commonPartName": "紫色宝物万能拓片",
+   "is_open_treasure": false
+  }
+ ]
+}
