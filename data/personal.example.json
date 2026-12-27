@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "source": "请复制本文件为 personal/my_roster_data.json 并填入个人账号卡池",
+    "cost_cap": 18
+  },
+  "owned_heroes": [
+    { "name": "赵云", "red": 0, "level": 41 },
+    { "name": "关羽", "red": 0, "level": 41 },
+    { "name": "张飞", "red": 0, "level": 41 }
+  ],
+  "owned_treasures": [
+    { "name": "古锭刀", "level": 10 },
+    { "name": "青龙偃月刀", "level": 10 },
+    { "name": "方天画戟", "level": 10 }
+  ]
+}

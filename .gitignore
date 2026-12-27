@@ -1,0 +1,18 @@
+# Build artifacts
+rust_sim/target/
+**/target/
+
+# Personal account data, reports, and simulation outputs (never commit!)
+personal/
+**/my_roster*.json
+sim_results*.json
+
+# Temporary / local files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.env
+.env.*
+__pycache__/
+*.pyc
