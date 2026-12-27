@@ -59,12 +59,6 @@ enum Commands {
         /// 最终锁定每队复核场数 (默认 250 = 4500场/队)
         #[arg(long, default_value_t = 250)]
         n_final: usize,
-        /// 搜索全部已拥有武将（默认仅搜索核心候选）
-        #[arg(long)]
-        all_heroes: bool,
-        /// 坐标下降遍历全部剩余已拥有宝物（默认按定位过滤）
-        #[arg(long)]
-        full_treasures: bool,
         /// 输出 JSON 路径
         #[arg(
             short,
@@ -90,10 +84,7 @@ enum Commands {
         n_ver: usize,
         #[arg(long, default_value_t = 250)]
         n_final: usize,
-        #[arg(long)]
-        all_heroes: bool,
-        #[arg(long)]
-        full_treasures: bool,
+        /// 输出 JSON 路径
         #[arg(
             short,
             long,
@@ -148,8 +139,6 @@ fn main() {
             n_opt,
             n_ver,
             n_final,
-            all_heroes,
-            full_treasures,
             output,
         } => {
             let cfg = StrictConfig {
@@ -158,8 +147,6 @@ fn main() {
                 n_opt,
                 n_ver,
                 n_final,
-                all_heroes,
-                full_treasures,
             };
             let out = run_solve_strict(&data, &gauntlet, &cfg);
             let json = serde_json::to_string_pretty(&out).expect("Failed to serialize JSON");
@@ -179,8 +166,6 @@ fn main() {
             n_opt,
             n_ver,
             n_final,
-            all_heroes,
-            full_treasures,
             output,
         } => {
             let cfg = StrictConfig {
@@ -189,8 +174,6 @@ fn main() {
                 n_opt,
                 n_ver,
                 n_final,
-                all_heroes,
-                full_treasures,
             };
             let out = run_solve_global(&data, &gauntlet, &cfg, beam);
             let json = serde_json::to_string_pretty(&out).expect("Failed to serialize JSON");

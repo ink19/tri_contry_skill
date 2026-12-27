@@ -10,52 +10,6 @@ use std::time::Instant;
 use HeroId as H;
 use TreasureId as T;
 
-pub const CANDIDATE_HEROES_38: [HeroId; 38] = [
-    // 6御 (8)
-    H::CaoCao, H::LiuBei, H::ZhuGeLiang, H::ZhouTai, H::LvBu, H::GuanYu, H::SiMaYi, H::MaChao,
-    // 5御 (16)
-    H::ZhaoYun, H::ZhangFei, H::CaoRen, H::XunYu, H::HuaTuo, H::PangTong, H::FaZheng, H::HuangZhong,
-    H::XiaHouDun, H::XiaHouYuan, H::DengAi, H::SunJian, H::GongSunZan, H::GaoShun, H::ZhangBaoQun, H::ZhangLiang,
-    // 4御 (14)
-    H::ZhangChunHua, H::XuChu, H::LiDian, H::YuJin, H::XuHuang,
-    H::GuanYinPing, H::ChenDao, H::MaYunLu, H::MaDai,
-    H::DaQiao, H::XiaoQiao, H::YanLiang, H::WenChou, H::LiRu,
-];
-
-pub const OWNED_TANK_TREASURES: &[TreasureId] = &[
-    T::BaiErBingFu, T::XianFengKai, T::BaMianHanJian, T::HuangJinShuaiJia, T::ChiJiZe, T::QingLuoSan,
-    T::DanXinShi, T::JieYue, T::DaHanZongQinPu, T::PiXiuGuan, T::GuiNiuJinYin, T::LangJiangYin,
-    T::SunZiCanPian, T::QinWangZhao, T::FengHuangBuYao, T::YinHuiBaiYi, T::ZhaoWuKui, T::ChuanGuoYuXi,
-];
-
-pub const OWNED_PHYS_TREASURES: &[TreasureId] = &[
-    T::FangTianHuaJi, T::ShuangRenKuangJian, T::YunChenShuangQiang, T::QingLongYanYueDao, T::ChuanGuoYuXi, T::GuDingDao,
-    T::HuTouZhanJinQiang, T::HengJiangDao, T::LongDanQiang, T::XuanHuaFu, T::BaiPiDaoLing, T::YuJuJian,
-    T::ZhangBaSheMao, T::BiJiaoChangDao, T::HongYuanGong, T::JinFanLing, T::TieJiSheMao, T::PiXiuGuan,
-    T::QingMangMoE, T::SaLianHuanDao, T::ShuangTouMao, T::ZhongXingChangShuo, T::WuDuDuYin, T::XiangYuDao,
-    T::SunZiCanPian, T::TongTianGuan, T::BaoDiaoGong, T::BoZhangNu, T::RiYueShuangDao,
-];
-
-pub const OWNED_INT_TREASURES: &[TreasureId] = &[
-    T::SunZiCanPian, T::KongQueYuShan, T::LianHuanMiCe, T::HanXinJian, T::ShuangRenKuangJian, T::FenTianQin,
-    T::QiCeJi, T::YuBei, T::CangZhuBi, T::FengHuangBuYao, T::LangJiangYin, T::ChuanGuoYuXi,
-    T::PiXiuGuan, T::ShuFaJiuShi, T::ZuoShiChunQiu, T::XuanBaiQiZi, T::JinGuoSuYi, T::HuangXiPian,
-    T::WuDuDuYin, T::TongTianGuan, T::ZhanGuoCe, T::ZaShi,
-];
-
-pub const OWNED_HEAL_SUP_TREASURES: &[TreasureId] = &[
-    T::SunZiCanPian, T::SuiXiangDaiGou, T::BaMianHanJian, T::LangJiangYin, T::TunTianLing, T::CangZhuBi,
-    T::QiMuShuZhi, T::BoYaJue, T::FengHuangBuYao, T::BaiPiDaoLing, T::WuDuDuYin, T::GuiNiuJinYin,
-    T::QinWangZhao, T::ShiJing, T::QiCeJi, T::XuanBaiQiZi, T::ChuanGuoYuXi, T::HuangXiPian,
-    T::QingLuoSan, T::QingTongJue, T::JinGuoSuYi,
-];
-
-const CORE_DIVERSITY_HEROES: &[HeroId] = &[
-    H::CaoCao, H::SiMaYi, H::ZhuGeLiang, H::LvBu, H::PangTong, H::FaZheng,
-    H::GuanYu, H::ZhaoYun, H::MaChao, H::ZhangFei, H::LiuBei, H::HuaTuo,
-    H::SunJian, H::ZhouTai, H::XunYu,
-];
-
 pub fn get_common_troops(data: &GameData, names: [HeroId; 3]) -> Vec<Troop> {
     let mut out = Vec::new();
     for tr in [Troop::Qiang, Troop::Qi, Troop::Gong, Troop::Dun] {
@@ -280,22 +234,6 @@ pub fn choose_default_spec(
                 }
             }
         }
-        for list in [
-            OWNED_PHYS_TREASURES,
-            OWNED_INT_TREASURES,
-            OWNED_TANK_TREASURES,
-            OWNED_HEAL_SUP_TREASURES,
-        ] {
-            for &t in list {
-                if (allowed_mask & t.bit()) != 0 && (used_mask & t.bit()) == 0 {
-                    res.push(t);
-                    used_mask |= t.bit();
-                    if res.len() == k {
-                        return res;
-                    }
-                }
-            }
-        }
         // Fallback: any remaining allowed treasure
         for &t in &data.owned_treasures {
             if (allowed_mask & t.bit()) != 0 && (used_mask & t.bit()) == 0 {
@@ -330,7 +268,6 @@ pub fn choose_default_spec(
         if need == 0 {
             continue;
         }
-        let r = data.hero(n).role_class;
         let pref: &[TreasureId] = match n {
             H::ZhangBaoQun => &[
                 T::SunZiCanPian, T::KongQueYuShan, T::LangJiangYin, T::FenTianQin,
@@ -415,12 +352,7 @@ pub fn choose_default_spec(
                 T::KongQueYuShan, T::BaiErBingFu, T::XianFengKai, T::SuiXiangDaiGou,
                 T::SunZiCanPian, T::CangZhuBi, T::QiCeJi, T::LianHuanMiCe, T::LangJiangYin, T::YuBei,
             ],
-            _ => match r {
-                RoleClass::Phys => OWNED_PHYS_TREASURES,
-                RoleClass::Int => OWNED_INT_TREASURES,
-                RoleClass::Heal => OWNED_HEAL_SUP_TREASURES,
-                _ => OWNED_TANK_TREASURES,
-            },
+            _ => &[],
         };
         let picked = take_best(pref, need);
         t_slots[idx].extend(picked);
@@ -470,7 +402,6 @@ pub fn optimize_single_team(
     gauntlet: &[GauntletOpp],
     n_eval: usize,
     seed: u64,
-    full_treasures: bool,
 ) -> ([UnitSpec; 3], f64) {
     let mut best = init_team;
     let mut best_score = evaluate_team_fast_score(data, &best, gauntlet, n_eval, seed);
@@ -553,49 +484,8 @@ pub fn optimize_single_team(
     for _pass in 0..2 {
         let mut improved = false;
         for i in 0..3 {
-            let u = best[i];
-            let mut cands_t = Vec::with_capacity(48);
-            if full_treasures {
-                push_unique(&mut cands_t, &data.owned_treasures, allowed_mask);
-            } else if u.hero == H::ZhangBaoQun {
-                push_unique(
-                    &mut cands_t,
-                    &[
-                        T::SunZiCanPian, T::KongQueYuShan, T::LangJiangYin, T::FenTianQin,
-                        T::QiCeJi, T::ShuFaJiuShi, T::ZuoShiChunQiu, T::LianHuanMiCe,
-                        T::CangZhuBi, T::GuiNiuJinYin, T::FengHuangBuYao, T::QinWangZhao, T::WuDuDuYin,
-                    ],
-                    allowed_mask,
-                );
-            } else if u.pos == Pos::Front {
-                push_unique(&mut cands_t, OWNED_TANK_TREASURES, allowed_mask);
-                push_unique(&mut cands_t, &OWNED_HEAL_SUP_TREASURES[..8], allowed_mask);
-                push_unique(&mut cands_t, &OWNED_PHYS_TREASURES[..6], allowed_mask);
-            } else {
-                match data.hero(u.hero).role_class {
-                    RoleClass::Phys => {
-                        push_unique(&mut cands_t, &OWNED_PHYS_TREASURES[..20], allowed_mask);
-                        push_unique(
-                            &mut cands_t,
-                            &[T::SunZiCanPian, T::LangJiangYin, T::WuDuDuYin, T::FengHuangBuYao],
-                            allowed_mask,
-                        );
-                    }
-                    RoleClass::Int => {
-                        push_unique(&mut cands_t, &OWNED_INT_TREASURES[..16], allowed_mask);
-                        push_unique(
-                            &mut cands_t,
-                            &[T::FengHuangBuYao, T::CangZhuBi, T::TunTianLing, T::SuiXiangDaiGou],
-                            allowed_mask,
-                        );
-                    }
-                    _ => {
-                        push_unique(&mut cands_t, &OWNED_HEAL_SUP_TREASURES[..16], allowed_mask);
-                        push_unique(&mut cands_t, &OWNED_TANK_TREASURES[..8], allowed_mask);
-                        push_unique(&mut cands_t, &OWNED_INT_TREASURES[..6], allowed_mask);
-                    }
-                }
-            }
+            let mut cands_t = Vec::with_capacity(data.owned_treasures.len());
+            push_unique(&mut cands_t, &data.owned_treasures, allowed_mask);
 
             for slot in 0..2 {
                 let mut used_other = 0u128;
@@ -708,8 +598,6 @@ pub struct StrictConfig {
     pub n_opt: usize,
     pub n_ver: usize,
     pub n_final: usize,
-    pub all_heroes: bool,
-    pub full_treasures: bool,
 }
 
 fn generate_valid_triples(
@@ -757,15 +645,7 @@ pub fn run_solve_strict(
     cfg: &StrictConfig,
 ) -> StrictOutputJson {
     let t0 = Instant::now();
-    let base_heroes: Vec<HeroId> = if cfg.all_heroes {
-        data.owned_heroes.clone()
-    } else {
-        CANDIDATE_HEROES_38
-            .iter()
-            .copied()
-            .filter(|&h| data.hero(h).owned)
-            .collect()
-    };
+    let base_heroes: Vec<HeroId> = data.owned_heroes.clone();
 
     let mut used_h = [false; HeroId::COUNT];
     let mut used_t_mask = 0u128;
@@ -825,24 +705,12 @@ pub fn run_solve_strict(
             break;
         }
 
-        // Select top N + ensure remaining core diversity
-        let mut selected: Vec<([HeroId; 3], [UnitSpec; 3])> = Vec::new();
-        for &(_, comb, spec) in screened.iter().take(n_refine_top) {
-            selected.push((comb, spec));
-        }
-        for &core in CORE_DIVERSITY_HEROES {
-            if used_h[core as usize] {
-                continue;
-            }
-            if !selected.iter().any(|(c, _)| c.contains(&core)) {
-                if let Some(&(_, comb, spec)) = screened
-                    .iter()
-                    .find(|(_, c, _)| c.contains(&core) && !selected.iter().any(|(sc, _)| sc == c))
-                {
-                    selected.push((comb, spec));
-                }
-            }
-        }
+        // Select top N candidates strictly by screening score
+        let selected: Vec<([HeroId; 3], [UnitSpec; 3])> = screened
+            .iter()
+            .take(n_refine_top)
+            .map(|&(_, comb, spec)| (comb, spec))
+            .collect();
 
         println!(
             "  初筛完成 ({:.2}s)，正在并行精调 {} 支最强候选 (精调 n={}, 复核 {}场/队)...",
@@ -863,7 +731,6 @@ pub fn run_solve_strict(
                     gauntlet,
                     cfg.n_opt,
                     base_seed + 5000 + idx as u64,
-                    cfg.full_treasures,
                 );
                 let ver_res = evaluate_team(
                     data,
@@ -1001,15 +868,7 @@ pub fn run_solve_global(
     beam_width: usize,
 ) -> StrictOutputJson {
     let t0 = Instant::now();
-    let base_heroes: Vec<HeroId> = if cfg.all_heroes {
-        data.owned_heroes.clone()
-    } else {
-        CANDIDATE_HEROES_38
-            .iter()
-            .copied()
-            .filter(|&h| data.hero(h).owned)
-            .collect()
-    };
+    let base_heroes: Vec<HeroId> = data.owned_heroes.clone();
 
     let weights = [1.30, 1.15, 1.00, 0.90, 0.80, 0.70];
 
@@ -1107,7 +966,6 @@ pub fn run_solve_global(
                         gauntlet,
                         cfg.n_opt,
                         300000 + (slot_num as u64) * 10000 + (b_idx as u64) * 100 + i as u64,
-                        cfg.full_treasures,
                     );
                     let ver_sc = evaluate_team_fast_score(
                         data,
