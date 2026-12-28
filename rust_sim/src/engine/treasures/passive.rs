@@ -92,18 +92,18 @@ impl TreasureBehavior for ChuanGuoYuXi {
     }
 }
 
-/// 【通天冠】被动 100%: 自身武力、统率、智力+25.1点
+/// 【通天冠】被动 100%: 自身武力、统率、智力+16点
 pub struct TongTianGuan;
 impl TreasureBehavior for TongTianGuan {
     fn prebattle(sim: &mut BattleSim, u: URef) {
         let uu = sim.um(u);
-        uu.perm_atk += 25.1;
-        uu.perm_int += 25.1;
-        uu.perm_def += 25.1;
+        uu.perm_atk += 16.0;
+        uu.perm_int += 16.0;
+        uu.perm_def += 16.0;
     }
 }
 
-/// 【貔貅罐】被动 100%: 最高属性+41点，兵力首次低于67%时获镇定2回合
+/// 【貔貅罐】被动 100%: 最高属性+20点，兵力首次低于50%时获镇定2回合
 pub struct PiXiuGuan;
 impl TreasureBehavior for PiXiuGuan {
     fn prebattle(sim: &mut BattleSim, u: URef) {
@@ -112,15 +112,15 @@ impl TreasureBehavior for PiXiuGuan {
         let d = sim.u(u).defense();
         let uu = sim.um(u);
         if a >= ii && a >= d {
-            uu.perm_atk += 41.0;
+            uu.perm_atk += 20.0;
         } else if ii >= d {
-            uu.perm_int += 41.0;
+            uu.perm_int += 20.0;
         } else {
-            uu.perm_def += 41.0;
+            uu.perm_def += 20.0;
         }
     }
     fn on_hp_threshold(sim: &mut BattleSim, u: URef, r: f64) {
-        if !sim.u(u).pixiu_triggered && r < 0.67 {
+        if !sim.u(u).pixiu_triggered && r < 0.50 {
             {
                 let uu = sim.um(u);
                 uu.pixiu_triggered = true;
@@ -177,16 +177,16 @@ impl TreasureBehavior for XiYuanXiaoWeiYin {
     }
 }
 
-/// 【先锋铠】被动 100%: 处前排时统率+28.5点，每回合开始80%获1-2层抵御1回合
+/// 【先锋铠】被动 100%: 处前排时统率+15点，每回合开始50%获1-2层抵御1回合
 pub struct XianFengKai;
 impl TreasureBehavior for XianFengKai {
     fn prebattle(sim: &mut BattleSim, u: URef) {
         if sim.u(u).pos == Pos::Front {
-            sim.um(u).perm_def += 28.5;
+            sim.um(u).perm_def += 15.0;
         }
     }
     fn start_turn(sim: &mut BattleSim, u: URef, _units: Pool, _turn: i8) {
-        if sim.rng.random() < 0.80 {
+        if sim.rng.random() < 0.50 {
             let add = if sim.rng.gen_range(2) == 0 { 1 } else { 2 };
             let uu = sim.um(u);
             uu.resist_stacks += add;
@@ -248,7 +248,7 @@ impl TreasureBehavior for ZhaoWuKui {
     }
 }
 
-/// 【重型长槊】被动 100%: 普攻系数+15.0%(受队内最高统率)
+/// 【重型长槊】被动 100%: 普攻系数+10%(受队内最高统率)
 pub struct ZhongXingChangShuo;
 impl TreasureBehavior for ZhongXingChangShuo {
     fn prebattle(sim: &mut BattleSim, u: URef) {
@@ -256,7 +256,7 @@ impl TreasureBehavior for ZhongXingChangShuo {
             .iter()
             .map(|a| a.defense())
             .fold(0.0f64, f64::max);
-        sim.um(u).atk_coeff_bonus += 0.15 * (1.0 + top_d / 400.0);
+        sim.um(u).atk_coeff_bonus += 0.10 * (1.0 + top_d / 400.0);
     }
 }
 
@@ -449,14 +449,14 @@ impl TreasureBehavior for YinHuiBaiYi {
     }
 }
 
-/// 【杂诗】指挥 100%: 首回合使2友获9.2%智力增伤(受智力，不可清除)
+/// 【杂诗】指挥 100%: 首回合使2友获6%智力增伤(受智力，不可清除)
 pub struct ZaShi;
 impl TreasureBehavior for ZaShi {
     fn prebattle(sim: &mut BattleSim, u: URef) {
         let all = sim.allies_by_side(u.side);
         let mut dst = [URef { side: 0, idx: 0 }; 2];
         let cnt = sim.rng.sample_copy(all.as_slice(), 2, &mut dst);
-        let add = 0.092 * (1.0 + sim.u(u).intel() / 500.0);
+        let add = 0.06 * (1.0 + sim.u(u).intel() / 500.0);
         for i in 0..cnt {
             sim.um(dst[i]).int_dmg_up_perm += add;
         }
@@ -490,7 +490,7 @@ impl TreasureBehavior for YingWuZhanPao {
     }
 }
 
-/// 【孙子残篇】指挥 100%: 战斗首回合使敌方全体陷入48点智力减少和48点统率减少，均持续2回合
+/// 【孙子残篇】指挥 100%: 战斗首回合使敌方全体陷入30点智力减少和30点统率减少，均持续2回合
 pub struct SunZiCanPian;
 impl TreasureBehavior for SunZiCanPian {
     fn setup_battle(sim: &mut BattleSim, u: URef, opp_side: usize) {
@@ -499,8 +499,8 @@ impl TreasureBehavior for SunZiCanPian {
                 side: opp_side,
                 idx: eidx,
             };
-            sim.apply_nonctrl_debuff(u, e, BuffKind::IntDebuff, 48.0, 2);
-            sim.apply_nonctrl_debuff(u, e, BuffKind::DefDebuff, 48.0, 2);
+            sim.apply_nonctrl_debuff(u, e, BuffKind::IntDebuff, 30.0, 2);
+            sim.apply_nonctrl_debuff(u, e, BuffKind::DefDebuff, 30.0, 2);
         }
     }
 }
@@ -680,12 +680,12 @@ impl TreasureBehavior for ShiKuiShouDai {
     }
 }
 
-/// 【马矟】被动 100%: 冲锋成功后额外武力攻击(96.6%，受武力)并挂失策2回合
+/// 【马矟】被动 100%: 冲锋成功后额外武力攻击(20%，受武力)并挂失策2回合
 pub struct MaShuo;
 impl TreasureBehavior for MaShuo {
     fn on_charge_success(sim: &mut BattleSim, u: URef, t_c: URef) {
         if sim.u(t_c).alive() {
-            sim.deal_damage(u, t_c, 0.966, DmgParams::skill(DmgType::Phys));
+            sim.deal_damage(u, t_c, 0.20, DmgParams::skill(DmgType::Phys));
             sim.apply_ctrl(u, t_c, CtrlType::ShiCe, 2);
         }
     }
@@ -851,12 +851,12 @@ impl TreasureBehavior for JiuJieZhang {
     }
 }
 
-/// 【掩心镜】被动 100%: 受武/智伤害后20%几率恢复兵力(26.8%，受统率)
+/// 【掩心镜】被动 100%: 受武/智伤害后20%几率恢复兵力(18%，受统率)
 pub struct YanXinJing;
 impl TreasureBehavior for YanXinJing {
     fn on_damaged(sim: &mut BattleSim, _src: URef, tgt: URef, p: DmgParams, _actual: f64) {
         if matches!(p.dmg_type, DmgType::Phys | DmgType::Int) && sim.rng.random() < 0.20 {
-            sim.apply_heal(tgt, tgt, 0.268, StatType::Def, false, 0.0);
+            sim.apply_heal(tgt, tgt, 0.18, StatType::Def, false, 0.0);
         }
     }
 }

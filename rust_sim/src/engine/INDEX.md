@@ -126,7 +126,7 @@
 | **火云刀** (`HuoYunDao`) | 稀世(橙) | 主动 50% | [active.rs:200](./treasures/active.rs#L200) |
 | **碧蛟长刀** (`BiJiaoChangDao`) | 稀世(橙) | 主动 50% | [active.rs:86](./treasures/active.rs#L86) |
 | **红鸢弓** (`HongYuanGong`) | 稀世(橙) | 主动 50% | [active.rs:107](./treasures/active.rs#L107) |
-| **镇泣戟** (`ZhenQiJi`) | 稀世(橙) | 主动 50% | [active.rs:223](./treasures/active.rs#L223) |
+| **镇泣戟** (`ZhenQiJi`) | 稀世(橙) | 主动 40% | [active.rs:223](./treasures/active.rs#L223) |
 | **霸王枪** (`BaWangQiang`) | 稀世(橙) | 主动 55% | [active.rs:235](./treasures/active.rs#L235) |
 | **青龙偃月刀** (`QingLongYanYueDao`) | 稀世(橙) | 主动 45% | [active.rs:8](./treasures/active.rs#L8) |
 | **龙胆枪** (`LongDanQiang`) | 稀世(橙) | 主动 40% | [active.rs:163](./treasures/active.rs#L163) |
@@ -136,7 +136,7 @@
 | **横江刀** (`HengJiangDao`) | 稀世(橙) | 追击 30% | [pursuit.rs:8](./treasures/pursuit.rs#L8) |
 | **虎头湛金枪** (`HuTouZhanJinQiang`) | 稀世(橙) | 追击 20% | [pursuit.rs:26](./treasures/pursuit.rs#L26) |
 | **虎步弓** (`HuBuGong`) | 稀世(橙) | 追击 30% | [pursuit.rs:112](./treasures/pursuit.rs#L112) |
-| **铁脊蛇矛** (`TieJiSheMao`) | 稀世(橙) | 追击 30% | [pursuit.rs:41](./treasures/pursuit.rs#L41) |
+| **铁脊蛇矛** (`TieJiSheMao`) | 稀世(橙) | 追击 35% | [pursuit.rs:41](./treasures/pursuit.rs#L41) |
 | **连环秘策** (`LianHuanMiCe`) | 稀世(橙) | 被动 100% | [passive.rs:746](./treasures/passive.rs#L746) |
 | **夜研铃** (`YeYanLing`) | 稀世(橙) | 主动 40% | [active.rs:409](./treasures/active.rs#L409) |
 | **孔雀羽扇** (`KongQueYuShan`) | 稀世(橙) | 主动 50% | [active.rs:351](./treasures/active.rs#L351) |
@@ -153,7 +153,7 @@
 | **天子冕** (`TianZiMian`) | 稀世(橙) | 被动 100% | [passive.rs:136](./treasures/passive.rs#L136) |
 | **赤罽帻** (`ChiJiZe`) | 稀世(橙) | 被动 100% | [passive.rs:601](./treasures/passive.rs#L601) |
 | **闭月钗** (`BiYueChai`) | 稀世(橙) | 被动 100% | [passive.rs:424](./treasures/passive.rs#L424) |
-| **八面汉剑** (`BaMianHanJian`) | 稀世(橙) | 主动 50% | [active.rs:544](./treasures/active.rs#L544) |
+| **八面汉剑** (`BaMianHanJian`) | 稀世(橙) | 主动 60% | [active.rs:544](./treasures/active.rs#L544) |
 | **睚眦枪** (`YaZiQiang`) | 稀世(橙) | 主动 50% | [active.rs:601](./treasures/active.rs#L601) |
 | **节钺** (`JieYue`) | 稀世(橙) | 主动 50% | [active.rs:580](./treasures/active.rs#L580) |
 | **黄金帅甲** (`HuangJinShuaiJia`) | 稀世(橙) | 主动 60% | [active.rs:564](./treasures/active.rs#L564) |
@@ -192,7 +192,7 @@
 | **卧龙丹** (`WoLongDan`) | 稀世(橙) | 主动 50% | [active.rs:845](./treasures/active.rs#L845) |
 | **屯田令** (`TunTianLing`) | 稀世(橙) | 主动 45% | [active.rs:809](./treasures/active.rs#L809) |
 | **漆木书帙** (`QiMuShuZhi`) | 稀世(橙) | 主动 50% | [active.rs:830](./treasures/active.rs#L830) |
-| **祛疾符水** (`QuJiFuShui`) | 稀世(橙) | 主动 50% | [active.rs:861](./treasures/active.rs#L861) |
+| **祛疾符水** (`QuJiFuShui`) | 稀世(橙) | 主动 60% | [active.rs:861](./treasures/active.rs#L861) |
 | **麻沸散** (`MaFeiSan`) | 稀世(橙) | 主动 50% | [active.rs:874](./treasures/active.rs#L874) |
 | **卅炼环刀** (`SaLianHuanDao`) | 珍贵(紫) | 主动 43% | [active.rs:255](./treasures/active.rs#L255) |
 | **双头矛** (`ShuangTouMao`) | 珍贵(紫) | 主动 43% | [active.rs:270](./treasures/active.rs#L270) |
@@ -202,7 +202,7 @@
 | **擘张弩** (`BoZhangNu`) | 珍贵(紫) | 追击 21% | [pursuit.rs:170](./treasures/pursuit.rs#L170) |
 | **书法九势** (`ShuFaJiuShi`) | 珍贵(紫) | 主动 43% | [active.rs:453](./treasures/active.rs#L453) |
 | **左氏春秋** (`ZuoShiChunQiu`) | 珍贵(紫) | 主动 51% | [active.rs:467](./treasures/active.rs#L467) |
-| **战国策** (`ZhanGuoCe`) | 珍贵(紫) | 主动 50% | [active.rs:487](./treasures/active.rs#L487) |
+| **战国策** (`ZhanGuoCe`) | 珍贵(紫) | 主动 43% | [active.rs:487](./treasures/active.rs#L487) |
 | **玄白棋子** (`XuanBaiQiZi`) | 珍贵(紫) | 主动 43% | [active.rs:503](./treasures/active.rs#L503) |
 | **日月双刀** (`RiYueShuangDao`) | 珍贵(紫) | 追击 17% | [pursuit.rs:184](./treasures/pursuit.rs#L184) |
 | **丹心石** (`DanXinShi`) | 珍贵(紫) | 被动 100% | [passive.rs:199](./treasures/passive.rs#L199) |
@@ -213,21 +213,21 @@
 | **大汉宗亲谱** (`DaHanZongQinPu`) | 珍贵(紫) | 被动 100% | [passive.rs:891](./treasures/passive.rs#L891) |
 | **昭武盔** (`ZhaoWuKui`) | 珍贵(紫) | 被动 100% | [passive.rs:231](./treasures/passive.rs#L231) |
 | **青蟒抹额** (`QingMangMoE`) | 珍贵(紫) | 被动 100% | [passive.rs:824](./treasures/passive.rs#L824) |
-| **明月珰** (`MingYueDang`) | 珍贵(紫) | 主动 26.2% | [active.rs:773](./treasures/active.rs#L773) |
+| **明月珰** (`MingYueDang`) | 珍贵(紫) | 主动 38% | [active.rs:773](./treasures/active.rs#L773) |
 | **博雅爵** (`BoYaJue`) | 珍贵(紫) | 被动 100% | [passive.rs:695](./treasures/passive.rs#L695) |
 | **诗经** (`ShiJing`) | 珍贵(紫) | 主动 43% | [active.rs:896](./treasures/active.rs#L896) |
 | **马矟** (`MaShuo`) | 普通(蓝) | 被动 100% | [passive.rs:684](./treasures/passive.rs#L684) |
-| **檀木弓** (`TanMuGong`) | 普通(蓝) | 主动 40% | [active.rs:314](./treasures/active.rs#L314) |
-| **眉尖刀** (`MeiJianDao`) | 普通(蓝) | 主动 32% | [active.rs:326](./treasures/active.rs#L326) |
-| **铁胎弓** (`TieTaiGong`) | 普通(蓝) | 主动 48% | [active.rs:339](./treasures/active.rs#L339) |
-| **钢鞭** (`GangBian`) | 普通(蓝) | 追击 28% | [pursuit.rs:200](./treasures/pursuit.rs#L200) |
-| **尚书** (`ShangShu`) | 普通(蓝) | 主动 40% | [active.rs:524](./treasures/active.rs#L524) |
+| **檀木弓** (`TanMuGong`) | 普通(蓝) | 主动 36% | [active.rs:314](./treasures/active.rs#L314) |
+| **眉尖刀** (`MeiJianDao`) | 普通(蓝) | 主动 29% | [active.rs:326](./treasures/active.rs#L326) |
+| **铁胎弓** (`TieTaiGong`) | 普通(蓝) | 主动 43% | [active.rs:339](./treasures/active.rs#L339) |
+| **钢鞭** (`GangBian`) | 普通(蓝) | 追击 25% | [pursuit.rs:200](./treasures/pursuit.rs#L200) |
+| **尚书** (`ShangShu`) | 普通(蓝) | 主动 36% | [active.rs:524](./treasures/active.rs#L524) |
 | **掩心镜** (`YanXinJing`) | 普通(蓝) | 被动 100% | [passive.rs:855](./treasures/passive.rs#L855) |
 | **杂诗** (`ZaShi`) | 普通(蓝) | 指挥 100% | [passive.rs:453](./treasures/passive.rs#L453) |
 | **通天冠** (`TongTianGuan`) | 普通(蓝) | 被动 100% | [passive.rs:96](./treasures/passive.rs#L96) |
 | **重型长槊** (`ZhongXingChangShuo`) | 普通(蓝) | 被动 100% | [passive.rs:252](./treasures/passive.rs#L252) |
-| **缚将索** (`FuJiangSuo`) | 普通(蓝) | 主动 25.5% | [active.rs:798](./treasures/active.rs#L798) |
-| **青铜爵** (`QingTongJue`) | 普通(蓝) | 主动 36% | [active.rs:909](./treasures/active.rs#L909) |
+| **缚将索** (`FuJiangSuo`) | 普通(蓝) | 主动 28% | [active.rs:798](./treasures/active.rs#L798) |
+| **青铜爵** (`QingTongJue`) | 普通(蓝) | 主动 32.5% | [active.rs:909](./treasures/active.rs#L909) |
 
 ---
 

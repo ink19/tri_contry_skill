@@ -196,7 +196,7 @@ impl TreasureBehavior for RiYueShuangDao {
     }
 }
 
-/// 【钢鞭】追击 28%: 普攻后对随机目标1-2次武力攻击(46.8%，受武力)
+/// 【钢鞭】追击 25%: 普攻后对随机目标1-2次武力攻击(36%，受武力)
 pub struct GangBian;
 impl TreasureBehavior for GangBian {
     fn cast_pursuit(sim: &mut BattleSim, u: URef) {
@@ -205,7 +205,7 @@ impl TreasureBehavior for GangBian {
             let es_now = sim.enemies(u);
             if !es_now.is_empty() {
                 let e = sim.rng.choose(es_now.as_slice());
-                sim.deal_damage(u, e, 0.468, DmgParams::skill(DmgType::Phys));
+                sim.deal_damage(u, e, 0.36, DmgParams::skill(DmgType::Phys));
             }
         }
     }

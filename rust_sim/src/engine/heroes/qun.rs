@@ -704,7 +704,7 @@ impl HeroBehavior for HuCheEr {
         let al = sim.allies(u);
         let dur2 = sim.ad(2);
         let e = sim.rng.choose(es.as_slice());
-        let v = 16.6 * (1.0 + sim.u(u).atk() / 400.0);
+        let v = 8.0 * (1.0 + sim.u(u).atk() / 400.0);
         sim.apply_nonctrl_debuff(u, e, BuffKind::AtkDebuff, v, 2);
         sim.apply_nonctrl_debuff(u, e, BuffKind::IntDebuff, v, 2);
         if let Some(ta) = sim.max_by_key(al, |x| x.atk()) {

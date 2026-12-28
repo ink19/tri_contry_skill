@@ -281,8 +281,8 @@ impl HeroBehavior for LiDian {
         let side = u.side;
         let sc = 1.0 + sim.u(u).defense() / 500.0;
         for a in &mut sim.teams[side] {
-            a.perm_atk += 30.5 * sc;
-            a.lifesteal_phys_perm += 0.152 * sc;
+            a.perm_atk += 16.0 * sc;
+            a.lifesteal_phys_perm += 0.08 * sc;
         }
     }
 }
@@ -710,7 +710,7 @@ impl HeroBehavior for NiuJin {
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 1, true);
         if !ts.is_empty() {
-            sim.deal_damage(u, ts.items[0], 2.75, DmgParams::innate(DmgType::Phys));
+            sim.deal_damage(u, ts.items[0], 1.20, DmgParams::innate(DmgType::Phys));
         }
     }
 }

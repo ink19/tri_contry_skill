@@ -639,7 +639,7 @@ pub struct MengDa;
 impl HeroBehavior for MengDa {
     fn on_normal_phase_start(sim: &mut BattleSim, u: URef) {
         if sim.side_alive_count(u.side) >= sim.side_alive_count(1 - u.side) {
-            sim.um(u).add_temp(BuffKind::PhysDmgUp, 0.385, 1);
+            sim.um(u).add_temp(BuffKind::PhysDmgUp, 0.16, 1);
         }
     }
 }
@@ -657,9 +657,9 @@ impl HeroBehavior for GuanPing {
         let ts = sim.pick_targets(u, es, 2, false);
         for &e in ts.as_slice() {
             let had = sim.u(e).has_debuff();
-            sim.deal_damage(u, e, 1.90, DmgParams::innate(DmgType::Phys));
+            sim.deal_damage(u, e, 0.90, DmgParams::innate(DmgType::Phys));
             if sim.u(e).alive() {
-                sim.apply_nonctrl_debuff(u, e, BuffKind::AtkDebuff, 84.0, 1);
+                sim.apply_nonctrl_debuff(u, e, BuffKind::AtkDebuff, 40.0, 1);
                 if had {
                     sim.apply_dot(u, e, DotType::KuiTao, 1);
                 }
@@ -673,7 +673,7 @@ pub struct MaDai;
 impl HeroBehavior for MaDai {
     #[inline]
     fn innate_active_spec(_sim: &BattleSim, _u: URef) -> Option<(f64, bool)> {
-        Some((0.50, false))
+        Some((0.40, false))
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
@@ -682,8 +682,8 @@ impl HeroBehavior for MaDai {
         for &a in al.as_slice() {
             {
                 let au = sim.um(a);
-                au.add_temp(BuffKind::Combo, 0.35, dur1);
-                au.resist_stacks += 2;
+                au.add_temp(BuffKind::Combo, 0.25, dur1);
+                au.resist_stacks += 1;
                 au.resist_turns = au.resist_turns.max(dur1);
             }
             sim.notify_buff_gained(a);

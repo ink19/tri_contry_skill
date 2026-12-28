@@ -310,40 +310,40 @@ impl TreasureBehavior for XiuJian {
     }
 }
 
-/// 【檀木弓】主动 40%: 对随机2敌武力攻击(103.4%，受武力)
+/// 【檀木弓】主动 36%: 对随机2敌武力攻击(80%，受武力)
 pub struct TanMuGong;
 impl TreasureBehavior for TanMuGong {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, from_jinfan: bool) {
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 2, false);
         for &e in ts.as_slice() {
-            sim.phys_hit_t(u, e, 1.034, 0.0, gj_bonus, from_jinfan);
+            sim.phys_hit_t(u, e, 0.80, 0.0, gj_bonus, from_jinfan);
         }
     }
 }
 
-/// 【眉尖刀】主动 32%: 对随机2敌武力攻击(44.3%，受武力)并挂伤损1回合
+/// 【眉尖刀】主动 29%: 对随机2敌武力攻击(30%，受武力)并挂伤损1回合
 pub struct MeiJianDao;
 impl TreasureBehavior for MeiJianDao {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, from_jinfan: bool) {
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 2, false);
         for &e in ts.as_slice() {
-            sim.phys_hit_t(u, e, 0.443, 0.0, gj_bonus, from_jinfan);
+            sim.phys_hit_t(u, e, 0.30, 0.0, gj_bonus, from_jinfan);
             sim.apply_dot(u, e, DotType::ShangSun, 1);
         }
     }
 }
 
-/// 【铁胎弓】主动 48%: 获14.84%武力增伤1回合，并对随机1敌武力攻击(92.2%，受武力)
+/// 【铁胎弓】主动 43%: 获12%武力增伤1回合，并对随机1敌武力攻击(75%，受武力)
 pub struct TieTaiGong;
 impl TreasureBehavior for TieTaiGong {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, from_jinfan: bool) {
         let dur1 = sim.ad(1);
-        sim.um(u).add_temp(BuffKind::PhysDmgUp, 0.1484, dur1);
+        sim.um(u).add_temp(BuffKind::PhysDmgUp, 0.12, dur1);
         let es = sim.enemies(u);
         let e = sim.rng.choose(es.as_slice());
-        sim.phys_hit_t(u, e, 0.922, 0.0, gj_bonus, from_jinfan);
+        sim.phys_hit_t(u, e, 0.75, 0.0, gj_bonus, from_jinfan);
     }
 }
 
@@ -483,17 +483,17 @@ impl TreasureBehavior for ZuoShiChunQiu {
     }
 }
 
-/// 【战国策】主动 50%: 准备1回合，获13.4先攻2回合，对处控制下敌方智力攻击(335%，受智力)
+/// 【战国策】主动 43%: 准备1回合，获10先攻2回合，对处控制下敌方智力攻击(250%，受智力)
 pub struct ZhanGuoCe;
 impl TreasureBehavior for ZhanGuoCe {
     const IS_PREP: bool = true;
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, _from_jinfan: bool) {
         let dur2 = sim.ad(2);
-        sim.um(u).add_temp(BuffKind::SpdFlat, 13.4, dur2);
+        sim.um(u).add_temp(BuffKind::SpdFlat, 10.0, dur2);
         let es = sim.enemies(u);
         for &e in es.as_slice() {
             if sim.u(e).is_controlled() {
-                sim.int_hit_t(u, e, 3.35, 0.0, gj_bonus);
+                sim.int_hit_t(u, e, 2.50, 0.0, gj_bonus);
             }
         }
     }
@@ -520,7 +520,7 @@ impl TreasureBehavior for XuanBaiQiZi {
     }
 }
 
-/// 【尚书】主动 40%: 对随机2敌智力攻击(59.8%，受智力)并挂12.36%智力增伤减少(受智力)1回合
+/// 【尚书】主动 36%: 对随机2敌智力攻击(50%，受智力)并挂10%智力增伤减少(受智力)1回合
 pub struct ShangShu;
 impl TreasureBehavior for ShangShu {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, _from_jinfan: bool) {
@@ -528,12 +528,12 @@ impl TreasureBehavior for ShangShu {
         let ts = sim.pick_targets(u, es, 2, false);
         let u_int = sim.u(u).intel();
         for &e in ts.as_slice() {
-            sim.int_hit_t(u, e, 0.598, 0.0, gj_bonus);
+            sim.int_hit_t(u, e, 0.50, 0.0, gj_bonus);
             sim.apply_nonctrl_debuff(
                 u,
                 e,
                 BuffKind::IntDmgUpDebuff,
-                0.1236 * (1.0 + u_int / 500.0),
+                0.10 * (1.0 + u_int / 500.0),
                 1,
             );
         }
@@ -794,7 +794,7 @@ impl TreasureBehavior for MingYueDang {
     }
 }
 
-/// 【缚将索】主动 25.5%: 使武力最高敌方陷入怯战1回合
+/// 【缚将索】主动 28%: 使武力最高敌方陷入怯战1回合
 pub struct FuJiangSuo;
 impl TreasureBehavior for FuJiangSuo {
     fn exec_active(sim: &mut BattleSim, u: URef, _gj_bonus: f64, _from_jinfan: bool) {
@@ -905,7 +905,7 @@ impl TreasureBehavior for ShiJing {
     }
 }
 
-/// 【青铜爵】主动 36%: 为随机2友恢复伤兵(119.4%，受智力)
+/// 【青铜爵】主动 32.5%: 为随机2友恢复伤兵(100%，受智力)
 pub struct QingTongJue;
 impl TreasureBehavior for QingTongJue {
     fn exec_active(sim: &mut BattleSim, u: URef, _gj_bonus: f64, _from_jinfan: bool) {
@@ -913,7 +913,7 @@ impl TreasureBehavior for QingTongJue {
         let mut dst = [URef { side: 0, idx: 0 }; 2];
         let cnt = sim.rng.sample_copy(al.as_slice(), 2, &mut dst);
         for i in 0..cnt {
-            sim.apply_heal(u, dst[i], 1.194, StatType::Int, false, 0.0);
+            sim.apply_heal(u, dst[i], 1.00, StatType::Int, false, 0.0);
         }
     }
 }

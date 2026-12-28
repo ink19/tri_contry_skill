@@ -689,10 +689,10 @@ impl HeroBehavior for XuSheng {
     fn on_before_normal_attack_ally(sim: &mut BattleSim, xs: URef, u: URef) {
         let sc = 1.0 + sim.u(xs).atk() / 400.0;
         if sim.rng.random() < 0.50 {
-            sim.um(u).add_temp(BuffKind::AtkFlat, 10.0 * sc, 1);
+            sim.um(u).add_temp(BuffKind::AtkFlat, 5.0 * sc, 1);
         }
         if sim.rng.random() < 0.50 {
-            sim.um(u).add_temp(BuffKind::DmgUp, 0.08 * sc, 1);
+            sim.um(u).add_temp(BuffKind::DmgUp, 0.04 * sc, 1);
         }
     }
 }
@@ -702,8 +702,8 @@ pub struct DingFeng;
 impl HeroBehavior for DingFeng {
     fn prebattle(sim: &mut BattleSim, u: URef) {
         let uu = sim.um(u);
-        uu.combo_perm += 0.40;
-        uu.atk_coeff_bonus += 0.375;
+        uu.combo_perm += 0.20;
+        uu.atk_coeff_bonus += 0.15;
     }
 }
 
@@ -719,9 +719,9 @@ impl HeroBehavior for LingCao {
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 2, false);
         for &e in ts.as_slice() {
-            sim.deal_damage(u, e, 0.94, DmgParams::innate(DmgType::Phys));
+            sim.deal_damage(u, e, 0.40, DmgParams::innate(DmgType::Phys));
             if sim.u(e).alive() {
-                sim.deal_damage(u, e, 0.94, DmgParams::innate(DmgType::Int));
+                sim.deal_damage(u, e, 0.40, DmgParams::innate(DmgType::Int));
             }
             if sim.u(e).alive()
                 && (sim.u(u).atk() > sim.u(e).atk() || sim.u(u).intel() > sim.u(e).intel())
@@ -731,7 +731,7 @@ impl HeroBehavior for LingCao {
                 } else {
                     DmgType::Int
                 };
-                sim.deal_damage(u, e, 0.94, DmgParams::innate(dt));
+                sim.deal_damage(u, e, 0.40, DmgParams::innate(dt));
             }
         }
     }
@@ -769,9 +769,9 @@ impl HeroBehavior for PanZhang {
         let ts = sim.pick_targets(u, es, 1, true);
         if !ts.is_empty() {
             let e = ts.items[0];
-            sim.apply_nonctrl_debuff(u, e, BuffKind::AtkPctDebuff, 0.116, 1);
-            sim.apply_nonctrl_debuff(u, e, BuffKind::DefPctDebuff, 0.116, 1);
-            let r = 0.84 * (1.0 + sim.u(u).defense() / 500.0);
+            sim.apply_nonctrl_debuff(u, e, BuffKind::AtkPctDebuff, 0.05, 1);
+            sim.apply_nonctrl_debuff(u, e, BuffKind::DefPctDebuff, 0.05, 1);
+            let r = 0.35 * (1.0 + sim.u(u).defense() / 500.0);
             sim.deal_damage(u, e, r, DmgParams::innate(DmgType::Phys));
         }
     }
