@@ -37,6 +37,9 @@ pub fn can_have_faction_synergy(data: &GameData, names: [HeroId; 3]) -> (bool, b
         {
             return (true, false);
         }
+        if names.contains(&H::YuanShao) {
+            return (true, false);
+        }
         let core_cnt = names
             .iter()
             .filter(|&&n| {
@@ -178,6 +181,9 @@ pub fn choose_default_spec(
             return 2;
         }
         if n == H::ZhuGeLiang && distinct == 3 {
+            return 1;
+        }
+        if n == H::YuanShao && distinct == 3 {
             return 1;
         }
         if n == H::ZhuGeLiang {
@@ -352,7 +358,43 @@ pub fn choose_default_spec(
                 T::KongQueYuShan, T::BaiErBingFu, T::XianFengKai, T::SuiXiangDaiGou,
                 T::SunZiCanPian, T::CangZhuBi, T::QiCeJi, T::LianHuanMiCe, T::LangJiangYin, T::YuBei,
             ],
-            _ => &[],
+            H::GongSunZan => &[
+                T::HuTouZhanJinQiang, T::RiYueShuangDao, T::YunChenShuangQiang, T::TieJiSheMao,
+                T::ZhongXingChangShuo, T::GuDingDao, T::FangTianHuaJi, T::ChuanGuoYuXi,
+                T::XianFengKai, T::LongDanQiang, T::HongYuanGong, T::YiCongGong, T::HuBuGong,
+            ],
+            H::DiaoChan => &[
+                T::TaiPingYaoShu, T::DunJiaTianShu, T::SuiXiangDaiGou, T::TunTianLing,
+                T::QiXingDeng, T::ShangHanZaBingLun, T::YeYanLing, T::SunZiCanPian,
+                T::CangZhuBi, T::MaFeiSan, T::BoYaJue, T::QuJiFuShui,
+            ],
+            _ => match data.hero(n).role_class {
+                RoleClass::Phys => &[
+                    T::YunChenShuangQiang, T::HuTouZhanJinQiang, T::RiYueShuangDao, T::FangTianHuaJi,
+                    T::GuDingDao, T::QingLongYanYueDao, T::ShuangRenKuangJian, T::TieJiSheMao,
+                    T::ChuanGuoYuXi, T::LongDanQiang, T::HuoYunDao, T::ZhongXingChangShuo,
+                ],
+                RoleClass::Int => &[
+                    T::KongQueYuShan, T::HanXinJian, T::LianHuanMiCe, T::TaiPingYaoShu,
+                    T::YuBei, T::QiCeJi, T::FenTianQin, T::YeYanLing,
+                    T::ShuangRenKuangJian, T::SunZiCanPian, T::ShuFaJiuShi,
+                ],
+                RoleClass::Heal => &[
+                    T::QiXingDeng, T::ShangHanZaBingLun, T::TaiPingYaoShu, T::TunTianLing,
+                    T::SuiXiangDaiGou, T::MaFeiSan, T::SunZiCanPian, T::CangZhuBi,
+                    T::QuJiFuShui, T::BoYaJue, T::YeYanLing,
+                ],
+                RoleClass::Tank => &[
+                    T::XianFengKai, T::BaiErBingFu, T::HuangJinShuaiJia, T::SunZiCanPian,
+                    T::BaMianHanJian, T::LangJiangYin, T::ChiJiZe, T::PiXiuGuan,
+                    T::DaHanZongQinPu, T::TaiQingDanJing,
+                ],
+                RoleClass::Sup => &[
+                    T::TaiPingYaoShu, T::SunZiCanPian, T::TunTianLing, T::SuiXiangDaiGou,
+                    T::CangZhuBi, T::QiCeJi, T::QiMuShuZhi, T::BoYaJue,
+                    T::MaFeiSan, T::LangJiangYin, T::DunJiaTianShu,
+                ],
+            },
         };
         let picked = take_best(pref, need);
         t_slots[idx].extend(picked);
@@ -395,18 +437,18 @@ fn push_unique(vec: &mut Vec<TreasureId>, items: &[TreasureId], allowed_mask: u1
     }
 }
 
-pub fn optimize_single_team(
+pub fn optimize_single_team_with_passes(
     data: &GameData,
     init_team: [UnitSpec; 3],
     allowed_mask: u128,
     gauntlet: &[GauntletOpp],
     n_eval: usize,
     seed: u64,
+    max_passes: usize,
 ) -> ([UnitSpec; 3], f64) {
     let mut best = init_team;
     let mut best_score = evaluate_team_fast_score(data, &best, gauntlet, n_eval, seed);
 
-    // 1. 6 种站位 (1前2后 & 2前1后)
     let pos_patterns = [
         [Pos::Front, Pos::Back, Pos::Back],
         [Pos::Back, Pos::Front, Pos::Back],
@@ -415,89 +457,100 @@ pub fn optimize_single_team(
         [Pos::Front, Pos::Back, Pos::Front],
         [Pos::Back, Pos::Front, Pos::Front],
     ];
-    for pat in pos_patterns {
-        if (0..3).all(|i| best[i].pos == pat[i]) {
-            continue;
-        }
-        let mut cand = best;
-        for i in 0..3 {
-            cand[i].pos = pat[i];
-        }
-        let sc = evaluate_team_fast_score(data, &cand, gauntlet, n_eval, seed);
-        if sc > best_score + 0.006 {
-            best = cand;
-            best_score = sc;
-        }
-    }
 
-    // 2. 全军同兵种 + 单将兵种微调
-    let common_trs = get_common_troops(data, [best[0].hero, best[1].hero, best[2].hero]);
-    for tr in common_trs {
-        if best.iter().all(|u| u.troop == tr) {
-            continue;
-        }
-        let mut cand = best;
-        for u in &mut cand {
-            u.troop = tr;
-        }
-        let sc = evaluate_team_fast_score(data, &cand, gauntlet, n_eval, seed);
-        if sc > best_score + 0.005 {
-            best = cand;
-            best_score = sc;
-        }
-    }
-    for i in 0..3 {
-        let h = data.hero(best[i].hero);
-        if h.troop_count <= 1 {
-            continue;
-        }
-        for &tr in h.troops_slice() {
-            if tr == best[i].troop {
+    let tune_pos_troop_skill = |best: &mut [UnitSpec; 3], best_score: &mut f64, thresh: f64| {
+        // 1. 6 种站位 (1前2后 & 2前1后)
+        for pat in pos_patterns {
+            if (0..3).all(|i| best[i].pos == pat[i]) {
                 continue;
             }
-            let mut cand = best;
-            cand[i].troop = tr;
+            let mut cand = *best;
+            for i in 0..3 {
+                cand[i].pos = pat[i];
+            }
             let sc = evaluate_team_fast_score(data, &cand, gauntlet, n_eval, seed);
-            if sc > best_score + 0.005 {
-                best = cand;
-                best_score = sc;
+            if sc > *best_score + thresh {
+                *best = cand;
+                *best_score = sc;
             }
         }
-    }
 
-    // 3. 橙色专属战法
-    for i in 0..3 {
-        if !data.hero(best[i].hero).has_sk2() {
-            continue;
+        // 2. 全军同兵种 + 单将兵种微调
+        let common_trs = get_common_troops(data, [best[0].hero, best[1].hero, best[2].hero]);
+        for tr in common_trs {
+            if best.iter().all(|u| u.troop == tr) {
+                continue;
+            }
+            let mut cand = *best;
+            for u in &mut cand {
+                u.troop = tr;
+            }
+            let sc = evaluate_team_fast_score(data, &cand, gauntlet, n_eval, seed);
+            if sc > *best_score + thresh {
+                *best = cand;
+                *best_score = sc;
+            }
         }
-        let mut cand = best;
-        cand[i].skill_idx = if best[i].skill_idx == 1 { 2 } else { 1 };
-        let sc = evaluate_team_fast_score(data, &cand, gauntlet, n_eval, seed);
-        if sc > best_score + 0.005 {
-            best = cand;
-            best_score = sc;
+        for i in 0..3 {
+            let h = data.hero(best[i].hero);
+            if h.troop_count <= 1 {
+                continue;
+            }
+            for &tr in h.troops_slice() {
+                if tr == best[i].troop {
+                    continue;
+                }
+                let mut cand = *best;
+                cand[i].troop = tr;
+                let sc = evaluate_team_fast_score(data, &cand, gauntlet, n_eval, seed);
+                if sc > *best_score + thresh {
+                    *best = cand;
+                    *best_score = sc;
+                }
+            }
         }
-    }
 
-    // 4. 宝物两级坐标下降 (2轮)
-    let n_fast = (n_eval / 3).max(6);
-    for _pass in 0..2 {
+        // 3. 橙色专属战法
+        for i in 0..3 {
+            if !data.hero(best[i].hero).has_sk2() {
+                continue;
+            }
+            let mut cand = *best;
+            cand[i].skill_idx = if best[i].skill_idx == 1 { 2 } else { 1 };
+            let sc = evaluate_team_fast_score(data, &cand, gauntlet, n_eval, seed);
+            if sc > *best_score + thresh {
+                *best = cand;
+                *best_score = sc;
+            }
+        }
+    };
+
+    tune_pos_troop_skill(&mut best, &mut best_score, 0.004);
+
+    // 4. 宝物两级坐标下降（粗筛保留 Top-5，避免低样本量噪声误删强联动宝物）
+    let n_fast = (n_eval / 2).max(10);
+    let passes = max_passes.max(1);
+    let mut any_treasure_improved = false;
+    let mut cands_t = Vec::with_capacity(data.owned_treasures.len());
+    push_unique(&mut cands_t, &data.owned_treasures, allowed_mask);
+
+    for _pass in 0..passes {
         let mut improved = false;
         for i in 0..3 {
-            let mut cands_t = Vec::with_capacity(data.owned_treasures.len());
-            push_unique(&mut cands_t, &data.owned_treasures, allowed_mask);
-
-            for slot in 0..2 {
+            let slot_cnt = best[i].treasure_len.min(2) as usize;
+            for slot in 0..slot_cnt {
                 let mut used_other = 0u128;
                 for j in 0..3 {
-                    for s in 0..2 {
+                    let j_len = best[j].treasure_len.min(2) as usize;
+                    for s in 0..j_len {
                         if !(j == i && s == slot) {
                             used_other |= best[j].treasures[s].bit();
                         }
                     }
                 }
-                let mut cur_t = best[i].treasures[slot];
-                let mut fast_base = evaluate_team_fast_score(data, &best, gauntlet, n_fast, seed);
+                let cur_t = best[i].treasures[slot];
+                let fast_base = evaluate_team_fast_score(data, &best, gauntlet, n_fast, seed);
+                let mut shortlist: Vec<(f64, TreasureId)> = Vec::new();
                 for &t in &cands_t {
                     if t == cur_t || (used_other & t.bit()) != 0 {
                         continue;
@@ -505,15 +558,20 @@ pub fn optimize_single_team(
                     let mut cand = best;
                     cand[i].treasures[slot] = t;
                     let rf = evaluate_team_fast_score(data, &cand, gauntlet, n_fast, seed);
-                    if rf > fast_base + 0.006 {
-                        let r = evaluate_team_fast_score(data, &cand, gauntlet, n_eval, seed);
-                        if r > best_score + 0.006 {
-                            best = cand;
-                            best_score = r;
-                            fast_base = rf;
-                            cur_t = t;
-                            improved = true;
-                        }
+                    if rf >= fast_base - 0.002 {
+                        shortlist.push((rf, t));
+                    }
+                }
+                shortlist.sort_by(|a, b| b.0.total_cmp(&a.0));
+                for &(_, t) in shortlist.iter().take(5) {
+                    let mut cand = best;
+                    cand[i].treasures[slot] = t;
+                    let r = evaluate_team_fast_score(data, &cand, gauntlet, n_eval, seed);
+                    if r > best_score + 0.003 {
+                        best = cand;
+                        best_score = r;
+                        improved = true;
+                        any_treasure_improved = true;
                     }
                 }
             }
@@ -523,17 +581,21 @@ pub fn optimize_single_team(
         }
     }
 
-    // 5. 二次战法确认
-    for i in 0..3 {
-        if !data.hero(best[i].hero).has_sk2() {
-            continue;
-        }
-        let mut cand = best;
-        cand[i].skill_idx = if best[i].skill_idx == 1 { 2 } else { 1 };
-        let sc = evaluate_team_fast_score(data, &cand, gauntlet, n_eval, seed);
-        if sc > best_score + 0.005 {
-            best = cand;
-            best_score = sc;
+    // 5. 若宝物有变动，再复核一轮站位/兵种/专属战法
+    if any_treasure_improved {
+        tune_pos_troop_skill(&mut best, &mut best_score, 0.003);
+    } else {
+        for i in 0..3 {
+            if !data.hero(best[i].hero).has_sk2() {
+                continue;
+            }
+            let mut cand = best;
+            cand[i].skill_idx = if best[i].skill_idx == 1 { 2 } else { 1 };
+            let sc = evaluate_team_fast_score(data, &cand, gauntlet, n_eval, seed);
+            if sc > best_score + 0.003 {
+                best = cand;
+                best_score = sc;
+            }
         }
     }
 
@@ -591,6 +653,137 @@ pub struct StrictOutputJson {
     pub runners_up: IndexMap<String, Vec<RunnerUpEntry>>,
 }
 
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+#[repr(usize)]
+pub enum HardRule {
+    /// 御值上限过滤 (cost_cap)
+    CostCap = 0,
+    /// 阵营协同过滤 (含凤凰步摇桥接约束)
+    FactionSynergy = 1,
+    /// 输出位白名单过滤 (is_carry_hero)
+    CarryHero = 2,
+}
+
+impl HardRule {
+    pub const COUNT: usize = 3;
+}
+
+pub struct HardRuleDef {
+    pub id: HardRule,
+    pub key: &'static str,
+    pub desc: &'static str,
+    /// 是否属于默认规则包；新增可选扩展规则设为 false 即可默认关闭、按需开启
+    pub default_on: bool,
+}
+
+pub const HARD_RULE_DEFS: &[HardRuleDef] = &[
+    HardRuleDef {
+        id: HardRule::CostCap,
+        key: "cost-cap",
+        desc: "御值上限过滤 (cost_cap)",
+        default_on: true,
+    },
+    HardRuleDef {
+        id: HardRule::FactionSynergy,
+        key: "faction-synergy",
+        desc: "阵营协同过滤 (含凤凰步摇桥接约束)",
+        default_on: true,
+    },
+    HardRuleDef {
+        id: HardRule::CarryHero,
+        key: "carry-hero",
+        desc: "输出位白名单过滤 (is_carry_hero)",
+        default_on: true,
+    },
+    // 新增默认不开启的扩展规则只需 3 步：
+    // 1. 在 HardRule 中新增变体并更新 COUNT
+    // 2. 在此处新增一条 default_on: false 的记录
+    // 3. 在 generate_valid_triples 等校验点用 rules.is_enabled(HardRule::Xxx) 判定
+];
+
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub struct RuleSet {
+    enabled: [bool; HardRule::COUNT],
+}
+
+impl RuleSet {
+    /// 默认规则包：仅开启 HARD_RULE_DEFS 中 default_on == true 的规则
+    pub fn default_pack() -> Self {
+        let mut enabled = [false; HardRule::COUNT];
+        for def in HARD_RULE_DEFS {
+            enabled[def.id as usize] = def.default_on;
+        }
+        Self { enabled }
+    }
+
+    /// 空规则包：关闭全部可开关硬性规则
+    pub fn empty() -> Self {
+        Self {
+            enabled: [false; HardRule::COUNT],
+        }
+    }
+
+    #[inline]
+    pub fn is_enabled(&self, rule: HardRule) -> bool {
+        self.enabled[rule as usize]
+    }
+
+    #[inline]
+    pub fn set(&mut self, rule: HardRule, on: bool) {
+        self.enabled[rule as usize] = on;
+    }
+
+    pub fn from_key(key: &str) -> Option<HardRule> {
+        let norm = key.trim().to_ascii_lowercase();
+        HARD_RULE_DEFS.iter().find(|d| d.key == norm).map(|d| d.id)
+    }
+
+    pub fn apply_spec(&mut self, key: &str, on: bool) -> Result<(), String> {
+        let norm = key.trim().to_ascii_lowercase();
+        match norm.as_str() {
+            "all" => {
+                self.enabled = [on; HardRule::COUNT];
+                Ok(())
+            }
+            "default" => {
+                for def in HARD_RULE_DEFS {
+                    if def.default_on {
+                        self.enabled[def.id as usize] = on;
+                    }
+                }
+                Ok(())
+            }
+            _ => {
+                let rule = Self::from_key(&norm).ok_or_else(|| {
+                    let keys: Vec<&str> = HARD_RULE_DEFS.iter().map(|d| d.key).collect();
+                    format!("未知规则名 '{}'，可选: {}, all, default", key, keys.join(", "))
+                })?;
+                self.set(rule, on);
+                Ok(())
+            }
+        }
+    }
+}
+
+pub fn print_available_rules() {
+    println!("========== 【可配置硬性筛选规则清单】 ==========");
+    for def in HARD_RULE_DEFS {
+        let pack = if def.default_on {
+            "默认规则包"
+        } else {
+            "扩展(默认关)"
+        };
+        println!("  {:<18} | {:<12} | {}", def.key, pack, def.desc);
+    }
+    println!("\n用法示例:");
+    println!("  默认开启默认规则包     : solve-strict --slots 4");
+    println!("  从空规则包开始按需开启 : solve-strict --no-default-rules --enable-rule cost-cap");
+    println!("  在默认包基础上关闭单条 : solve-strict --disable-rule faction-synergy");
+    println!("  在宽搜索基础上单独重开 : solve-strict --broad --enable-rule faction-synergy");
+    println!("  (也支持 --enable-rule all / default 或 --disable-rule all / default)");
+    println!("================================================");
+}
+
 #[derive(Clone, Debug)]
 pub struct StrictConfig {
     pub slots: usize,
@@ -598,45 +791,134 @@ pub struct StrictConfig {
     pub n_opt: usize,
     pub n_ver: usize,
     pub n_final: usize,
+    /// 可开关硬性筛选规则集合（默认使用 RuleSet::default_pack()）
+    pub rules: RuleSet,
+    /// 是否从默认规则包起步（仅用于运行日志说明）
+    pub use_default_pack: bool,
+    /// 覆盖每槽位初筛后进入精调的候选数（0 = 使用默认宽搜索档位）
+    pub refine_top: usize,
+    /// 单队宝物坐标下降最大轮数（0 = 默认 3）
+    pub opt_passes: usize,
+    /// Beam Search 每层展开候选倍数基准（0 = 默认）
+    pub branch_expand: usize,
+    /// Beam Search 每分支精调候选数（0 = 默认）
+    pub refine_k: usize,
+}
+
+#[derive(Default, Copy, Clone, Debug)]
+struct FilterStats {
+    total: usize,
+    dropped_cost_cap: usize,
+    dropped_faction: usize,
+    dropped_fenghuang: usize,
+    dropped_carry: usize,
+}
+
+fn rule_tag(enabled: bool) -> &'static str {
+    if enabled { "[开启]" } else { "[关闭]" }
+}
+
+fn print_hard_rules_status(data: &GameData, cfg: &StrictConfig) {
+    let has_fh = (data.owned_treasure_mask & T::FengHuangBuYao.bit()) != 0;
+    let pack_desc = if cfg.use_default_pack {
+        "默认规则包 + 命令行覆盖"
+    } else {
+        "空规则包 (--no-default-rules) + 按需开启"
+    };
+    println!("\n========== 【硬性筛选规则状态 ({})】 ==========", pack_desc);
+    for def in HARD_RULE_DEFS {
+        let on = cfg.rules.is_enabled(def.id);
+        let origin = if def.default_on { "默认包" } else { "扩展" };
+        let extra = match def.id {
+            HardRule::CostCap => format!(" (<= {})", data.cost_cap),
+            HardRule::FactionSynergy => format!(" (当前卡池{}凤凰步摇)", if has_fh { "有" } else { "无" }),
+            HardRule::CarryHero => String::new(),
+        };
+        println!(
+            "  {} [{:<3}] {:<16} {}{}",
+            rule_tag(on),
+            origin,
+            def.key,
+            def.desc,
+            extra
+        );
+    }
+    println!("  [固定] 单队内不重复武将 / 不重复宝物 (每件按 1 份计)");
+    println!("  [固定] 跨队武将互斥 / 跨队宝物互斥 (第 2 队起排除前队已占用)");
+    println!(
+        "  [固定] 仅搜索个人卡池内武将与宝物 (将: {} 名, 宝: {} 件)",
+        data.owned_heroes.len(),
+        data.owned_treasures.len()
+    );
+    println!("  提示: 运行 `list-rules` 查看清单；可用 --enable-rule / --disable-rule 调整");
+    println!("================================================");
 }
 
 fn generate_valid_triples(
     data: &GameData,
     heroes: &[HeroId],
     rem_t_mask: u128,
-) -> Vec<([HeroId; 3], bool)> {
+    rules: RuleSet,
+) -> (Vec<([HeroId; 3], bool)>, FilterStats) {
+    let enforce_cost_cap = rules.is_enabled(HardRule::CostCap);
+    let enforce_faction = rules.is_enabled(HardRule::FactionSynergy);
+    let enforce_carry = rules.is_enabled(HardRule::CarryHero);
     let mut triples = Vec::new();
+    let mut stats = FilterStats::default();
     let n = heroes.len();
+    let has_fh = (rem_t_mask & T::FengHuangBuYao.bit()) != 0;
     for i in 0..n {
         let h0 = heroes[i];
         let c0 = data.hero(h0).cost;
         for j in (i + 1)..n {
             let h1 = heroes[j];
             let c01 = c0 + data.hero(h1).cost;
-            if c01 >= data.cost_cap {
+            if enforce_cost_cap && c01 >= data.cost_cap {
+                stats.total += n - j - 1;
+                stats.dropped_cost_cap += n - j - 1;
                 continue;
             }
             for k in (j + 1)..n {
+                stats.total += 1;
                 let h2 = heroes[k];
-                if c01 + data.hero(h2).cost > data.cost_cap {
+                if enforce_cost_cap && c01 + data.hero(h2).cost > data.cost_cap {
+                    stats.dropped_cost_cap += 1;
                     continue;
                 }
                 let comb = [h0, h1, h2];
-                let (ok, need_fh) = can_have_faction_synergy(data, comb);
-                if !ok {
-                    continue;
-                }
-                if need_fh && (rem_t_mask & T::FengHuangBuYao.bit()) == 0 {
-                    continue;
-                }
-                if !comb.iter().any(|&h| is_carry_hero(data, h)) {
+                let (ok, syn_need_fh) = can_have_faction_synergy(data, comb);
+                let need_fh = if !enforce_faction {
+                    let mut cnt = [0u8; 4];
+                    for &h in &comb {
+                        cnt[data.hero(h).faction as usize] += 1;
+                    }
+                    let distinct = cnt.iter().filter(|&&c| c > 0).count();
+                    let hero_3_bonus = (comb.contains(&H::ZhuGeLiang)
+                        && cnt[Faction::Wei as usize] == 1
+                        && cnt[Faction::Qun as usize] == 1
+                        && cnt[Faction::Shu as usize] == 1)
+                        || comb.contains(&H::YuanShao);
+                    distinct == 3 && !hero_3_bonus && has_fh
+                } else {
+                    if !ok {
+                        stats.dropped_faction += 1;
+                        continue;
+                    }
+                    if syn_need_fh && !has_fh {
+                        stats.dropped_fenghuang += 1;
+                        continue;
+                    }
+                    syn_need_fh
+                };
+                if enforce_carry && !comb.iter().any(|&h| is_carry_hero(data, h)) {
+                    stats.dropped_carry += 1;
                     continue;
                 }
                 triples.push((comb, need_fh));
             }
         }
     }
-    triples
+    (triples, stats)
 }
 
 pub fn run_solve_strict(
@@ -646,6 +928,8 @@ pub fn run_solve_strict(
 ) -> StrictOutputJson {
     let t0 = Instant::now();
     let base_heroes: Vec<HeroId> = data.owned_heroes.clone();
+    let opt_passes = if cfg.opt_passes > 0 { cfg.opt_passes } else { 3 };
+    print_hard_rules_status(data, cfg);
 
     let mut used_h = [false; HeroId::COUNT];
     let mut used_t_mask = 0u128;
@@ -653,12 +937,16 @@ pub fn run_solve_strict(
     let mut runners_up = IndexMap::new();
 
     for slot_num in 1..=cfg.slots {
-        let n_refine_top = match slot_num {
-            1 => 28,
-            2 => 24,
-            3 => 20,
-            4 => 16,
-            _ => 14,
+        let n_refine_top = if cfg.refine_top > 0 {
+            cfg.refine_top
+        } else {
+            match slot_num {
+                1 => 60,
+                2 => 50,
+                3 => 40,
+                4 => 32,
+                _ => 28,
+            }
         };
         let base_seed = (slot_num as u64) * 30000;
         let rem_heroes: Vec<HeroId> = base_heroes
@@ -668,7 +956,7 @@ pub fn run_solve_strict(
             .collect();
         let rem_t_mask = data.owned_treasure_mask & !used_t_mask;
         let rem_t_cnt = rem_t_mask.count_ones();
-        let triples = generate_valid_triples(data, &rem_heroes, rem_t_mask);
+        let (triples, fstats) = generate_valid_triples(data, &rem_heroes, rem_t_mask, cfg.rules);
 
         println!(
             "\n==================== 【正在严格求解第 {} 队（不动前 {} 队任何1将1宝）】 ====================",
@@ -676,7 +964,12 @@ pub fn run_solve_strict(
             slot_num - 1
         );
         println!(
-            "  剩余合法候选三人组: {} 组 | 剩余可用宝物: {} 件 | 初筛 n={}/对手 ({}场/队)",
+            "  候选三人组: 总 {} 组 -> 过滤(御值{} / 阵营{} / 凤凰步摇{} / 白名单{}) -> 进入初筛 {} 组 | 剩余宝物: {} 件 | 初筛 n={}/对手 ({}场/队)",
+            fstats.total,
+            fstats.dropped_cost_cap,
+            fstats.dropped_faction,
+            fstats.dropped_fenghuang,
+            fstats.dropped_carry,
             triples.len(),
             rem_t_cnt,
             cfg.n_screen,
@@ -698,7 +991,7 @@ pub fn run_solve_strict(
                 (sc, comb, spec)
             })
             .collect();
-        screened.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
+        screened.sort_by(|a, b| b.0.total_cmp(&a.0));
 
         if screened.is_empty() {
             println!("  剩余卡池已无合法三人组，提前结束！");
@@ -713,10 +1006,11 @@ pub fn run_solve_strict(
             .collect();
 
         println!(
-            "  初筛完成 ({:.2}s)，正在并行精调 {} 支最强候选 (精调 n={}, 复核 {}场/队)...",
+            "  初筛完成 ({:.2}s)，正在并行精调 {} 支最强候选 (精调 n={}, 轮数={}, 复核 {}场/队)...",
             t0.elapsed().as_secs_f64(),
             selected.len(),
             cfg.n_opt,
+            opt_passes,
             cfg.n_ver * gauntlet.len()
         );
 
@@ -724,13 +1018,14 @@ pub fn run_solve_strict(
             .par_iter()
             .enumerate()
             .map(|(idx, &(comb, init_spec))| {
-                let (opt_team, _) = optimize_single_team(
+                let (opt_team, _) = optimize_single_team_with_passes(
                     data,
                     init_spec,
                     rem_t_mask,
                     gauntlet,
                     cfg.n_opt,
                     base_seed + 5000 + idx as u64,
+                    opt_passes,
                 );
                 let ver_res = evaluate_team(
                     data,
@@ -869,15 +1164,23 @@ pub fn run_solve_global(
 ) -> StrictOutputJson {
     let t0 = Instant::now();
     let base_heroes: Vec<HeroId> = data.owned_heroes.clone();
+    let opt_passes = if cfg.opt_passes > 0 { cfg.opt_passes } else { 3 };
+    print_hard_rules_status(data, cfg);
 
     let weights = [1.30, 1.15, 1.00, 0.90, 0.80, 0.70];
 
     // Step 1: Pre-screen all legal triples once with full pool for fast branch candidate ranking
-    let all_triples = generate_valid_triples(data, &base_heroes, data.owned_treasure_mask);
+    let (all_triples, fstats) =
+        generate_valid_triples(data, &base_heroes, data.owned_treasure_mask, cfg.rules);
     println!(
-        "【全局多队联合优化 Beam={} Slots={}】初筛全量 {} 组三人组 (n={}/对手)...",
+        "\n【全局多队联合优化 Beam={} Slots={}】总 {} 组 -> 过滤(御值{} / 阵营{} / 凤凰步摇{} / 白名单{}) -> 初筛全量 {} 组三人组 (n={}/对手)...",
         beam_width,
         cfg.slots,
+        fstats.total,
+        fstats.dropped_cost_cap,
+        fstats.dropped_faction,
+        fstats.dropped_fenghuang,
+        fstats.dropped_carry,
         all_triples.len(),
         cfg.n_screen
     );
@@ -896,7 +1199,7 @@ pub fn run_solve_global(
             (sc, comb, need_fh, spec)
         })
         .collect();
-    base_screened.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
+    base_screened.sort_by(|a, b| b.0.total_cmp(&a.0));
     println!(
         "  全量初筛完成 ({:.2}s)！开始 Beam Search 联合展开...",
         t0.elapsed().as_secs_f64()
@@ -919,20 +1222,34 @@ pub fn run_solve_global(
 
     for slot_num in 1..=cfg.slots {
         let w = weights.get(slot_num - 1).copied().unwrap_or(0.75);
-        let branch_expand = if slot_num == 1 { beam_width * 3 } else { 10 };
-        let refine_k = if slot_num == 1 { beam_width * 2 } else { 4 };
+        let branch_expand = if cfg.branch_expand > 0 {
+            cfg.branch_expand
+        } else if slot_num == 1 {
+            beam_width * 4
+        } else {
+            16
+        };
+        let refine_k = if cfg.refine_k > 0 {
+            cfg.refine_k
+        } else if slot_num == 1 {
+            beam_width * 3
+        } else {
+            8
+        };
 
         let mut next_beam: Vec<BeamState> = Vec::new();
         for (b_idx, st) in beam.iter().enumerate() {
             let rem_t_mask = data.owned_treasure_mask & !st.used_t_mask;
+            let has_fh = (rem_t_mask & T::FengHuangBuYao.bit()) != 0;
+            let enforce_faction = cfg.rules.is_enabled(HardRule::FactionSynergy);
             let cands_raw: Vec<([HeroId; 3], bool)> = base_screened
                 .iter()
                 .filter(|(_, comb, need_fh, _)| {
                     !comb.iter().any(|&h| st.used_h[h as usize])
-                        && (!need_fh || (rem_t_mask & T::FengHuangBuYao.bit()) != 0)
+                        && (!enforce_faction || !need_fh || has_fh)
                 })
                 .take(branch_expand * 3)
-                .map(|&(_, c, nf, _)| (c, nf))
+                .map(|&(_, c, nf, _)| (c, nf && has_fh))
                 .collect();
 
             let mut rescreened: Vec<(f64, [HeroId; 3], [UnitSpec; 3])> = cands_raw
@@ -950,7 +1267,7 @@ pub fn run_solve_global(
                     (sc, comb, spec)
                 })
                 .collect();
-            rescreened.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
+            rescreened.sort_by(|a, b| b.0.total_cmp(&a.0));
 
             let refined_branches: Vec<([UnitSpec; 3], f64)> = rescreened
                 .iter()
@@ -959,13 +1276,14 @@ pub fn run_solve_global(
                 .par_iter()
                 .enumerate()
                 .map(|(i, &&(_, _, spec))| {
-                    let (opt_tm, _) = optimize_single_team(
+                    let (opt_tm, _) = optimize_single_team_with_passes(
                         data,
                         spec,
                         rem_t_mask,
                         gauntlet,
                         cfg.n_opt,
                         300000 + (slot_num as u64) * 10000 + (b_idx as u64) * 100 + i as u64,
+                        opt_passes,
                     );
                     let ver_sc = evaluate_team_fast_score(
                         data,

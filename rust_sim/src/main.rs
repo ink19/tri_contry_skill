@@ -10,7 +10,8 @@ use data::GameData;
 use engine::UnitSpec;
 use meta::{build_official_gauntlet, evaluate_team};
 use optimizer::{
-    format_team, run_solve_global, run_solve_strict, StrictConfig, StrictOutputJson,
+    format_team, print_available_rules, run_solve_global, run_solve_strict, HardRule, RuleSet,
+    StrictConfig, StrictOutputJson,
 };
 use std::fs;
 use std::path::PathBuf;
@@ -40,8 +41,66 @@ struct Cli {
     command: Commands,
 }
 
+#[derive(clap::Args, Clone, Debug)]
+struct RuleArgs {
+    /// 宽搜索一键预设：关闭阵营与输出白名单过滤，并加大候选池与轮数（保留御值上限，除非同时禁用 cost-cap）
+    #[arg(long, default_value_t = false)]
+    broad: bool,
+    /// 不启用默认规则包（从空规则包起步，可配合 --enable-rule 按需开启）
+    #[arg(long, default_value_t = false)]
+    no_default_rules: bool,
+    /// 显式开启指定硬性规则（可重复传参；支持 all / default 或 `list-rules` 中的规则名）
+    #[arg(long = "enable-rule")]
+    enable_rules: Vec<String>,
+    /// 显式关闭指定硬性规则（可重复传参；支持 all / default 或 `list-rules` 中的规则名）
+    #[arg(long = "disable-rule")]
+    disable_rules: Vec<String>,
+    /// 关闭御值上限过滤 (cost-cap)
+    #[arg(long, default_value_t = false)]
+    no_cost_cap: bool,
+    /// 关闭阵营协同过滤（允许无阵营加成的混编队，兼容别名 --allow-mixed）
+    #[arg(long, alias = "allow-mixed", default_value_t = false)]
+    no_faction_filter: bool,
+    /// 关闭输出位白名单过滤（跳过 is_carry_hero 检查，兼容别名 --allow-no-carry）
+    #[arg(long, alias = "allow-no-carry", default_value_t = false)]
+    no_carry_filter: bool,
+}
+
+impl RuleArgs {
+    fn build_rule_set(&self) -> Result<RuleSet, String> {
+        let mut rules = if self.no_default_rules {
+            RuleSet::empty()
+        } else {
+            RuleSet::default_pack()
+        };
+        if self.broad {
+            rules.set(HardRule::FactionSynergy, false);
+            rules.set(HardRule::CarryHero, false);
+        }
+        if self.no_cost_cap {
+            rules.set(HardRule::CostCap, false);
+        }
+        if self.no_faction_filter {
+            rules.set(HardRule::FactionSynergy, false);
+        }
+        if self.no_carry_filter {
+            rules.set(HardRule::CarryHero, false);
+        }
+        for key in &self.disable_rules {
+            rules.apply_spec(key, false)?;
+        }
+        for key in &self.enable_rules {
+            rules.apply_spec(key, true)?;
+        }
+        Ok(rules)
+    }
+}
+
 #[derive(Subcommand)]
 enum Commands {
+    /// 列出全部可配置硬性筛选规则及是否属于默认规则包
+    ListRules,
+
     /// 零妥协逐队封顶求解器（输出标准 JSON）
     SolveStrict {
         /// 求解队数 (默认 4，可设为 5)
@@ -59,6 +118,14 @@ enum Commands {
         /// 最终锁定每队复核场数 (默认 250 = 4500场/队)
         #[arg(long, default_value_t = 250)]
         n_final: usize,
+        #[command(flatten)]
+        rule_args: RuleArgs,
+        /// 覆盖每槽位初筛后进入精调的候选数 (0 = 默认)
+        #[arg(long, default_value_t = 0)]
+        refine_top: usize,
+        /// 单队宝物坐标下降最大轮数 (0 = 默认 3)
+        #[arg(long, default_value_t = 0)]
+        opt_passes: usize,
         /// 输出 JSON 路径
         #[arg(
             short,
@@ -84,6 +151,17 @@ enum Commands {
         n_ver: usize,
         #[arg(long, default_value_t = 250)]
         n_final: usize,
+        #[command(flatten)]
+        rule_args: RuleArgs,
+        /// Beam 每层展开候选数 (0 = 默认)
+        #[arg(long, default_value_t = 0)]
+        branch_expand: usize,
+        /// Beam 每分支进入精调的候选数 (0 = 默认)
+        #[arg(long, default_value_t = 0)]
+        refine_k: usize,
+        /// 单队宝物坐标下降最大轮数 (0 = 默认 3)
+        #[arg(long, default_value_t = 0)]
+        opt_passes: usize,
         /// 输出 JSON 路径
         #[arg(
             short,
@@ -119,6 +197,10 @@ enum Commands {
 
 fn main() {
     let cli = Cli::parse();
+    if matches!(cli.command, Commands::ListRules) {
+        print_available_rules();
+        return;
+    }
     if cli.threads > 0 {
         rayon::ThreadPoolBuilder::new()
             .num_threads(cli.threads)
@@ -133,20 +215,41 @@ fn main() {
     let gauntlet = build_official_gauntlet(cli.enemy_red);
 
     match cli.command {
+        Commands::ListRules => unreachable!(),
+
         Commands::SolveStrict {
             slots,
             n_screen,
             n_opt,
             n_ver,
             n_final,
+            rule_args,
+            refine_top,
+            opt_passes,
             output,
         } => {
+            let rules = rule_args.build_rule_set().unwrap_or_else(|e| {
+                eprintln!("规则参数错误: {}", e);
+                std::process::exit(2);
+            });
             let cfg = StrictConfig {
                 slots,
                 n_screen,
                 n_opt,
                 n_ver,
                 n_final,
+                rules,
+                use_default_pack: !rule_args.no_default_rules,
+                refine_top: if refine_top > 0 {
+                    refine_top
+                } else if rule_args.broad {
+                    120
+                } else {
+                    0
+                },
+                opt_passes: if opt_passes > 0 { opt_passes } else { 3 },
+                branch_expand: 0,
+                refine_k: 0,
             };
             let out = run_solve_strict(&data, &gauntlet, &cfg);
             let json = serde_json::to_string_pretty(&out).expect("Failed to serialize JSON");
@@ -166,14 +269,40 @@ fn main() {
             n_opt,
             n_ver,
             n_final,
+            rule_args,
+            branch_expand,
+            refine_k,
+            opt_passes,
             output,
         } => {
+            let rules = rule_args.build_rule_set().unwrap_or_else(|e| {
+                eprintln!("规则参数错误: {}", e);
+                std::process::exit(2);
+            });
             let cfg = StrictConfig {
                 slots,
                 n_screen,
                 n_opt,
                 n_ver,
                 n_final,
+                rules,
+                use_default_pack: !rule_args.no_default_rules,
+                refine_top: 0,
+                opt_passes: if opt_passes > 0 { opt_passes } else { 3 },
+                branch_expand: if branch_expand > 0 {
+                    branch_expand
+                } else if rule_args.broad {
+                    24
+                } else {
+                    0
+                },
+                refine_k: if refine_k > 0 {
+                    refine_k
+                } else if rule_args.broad {
+                    16
+                } else {
+                    0
+                },
             };
             let out = run_solve_global(&data, &gauntlet, &cfg, beam);
             let json = serde_json::to_string_pretty(&out).expect("Failed to serialize JSON");
