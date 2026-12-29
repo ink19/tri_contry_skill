@@ -1,6 +1,6 @@
 use crate::data::GameData;
 use crate::engine::{UnitSpec, UnitSpecJson};
-use crate::ids::{Faction, HeroId, Pos, RoleClass, TreasureId, Troop};
+use crate::ids::{Faction, Gender, HeroId, Pos, RoleClass, TreasureId, Troop};
 use crate::meta::{evaluate_team, evaluate_team_fast_score, EvalResult, GauntletOpp};
 use indexmap::IndexMap;
 use rayon::prelude::*;
@@ -30,6 +30,7 @@ pub fn can_have_faction_synergy(data: &GameData, names: [HeroId; 3]) -> (bool, b
         return (true, false);
     }
     if distinct == 3 {
+        // 诸葛亮【奇门遁甲】：1魏1蜀1群 -> 10%同阵营加成
         if names.contains(&H::ZhuGeLiang)
             && cnt[Faction::Wei as usize] == 1
             && cnt[Faction::Qun as usize] == 1
@@ -37,32 +38,23 @@ pub fn can_have_faction_synergy(data: &GameData, names: [HeroId; 3]) -> (bool, b
         {
             return (true, false);
         }
+        // 袁绍【布衣之雄】：3阵营各异 -> 8%同阵营加成
         if names.contains(&H::YuanShao) {
             return (true, false);
         }
-        let core_cnt = names
-            .iter()
-            .filter(|&&n| {
-                matches!(
-                    n,
-                    H::CaoCao
-                        | H::LiuBei
-                        | H::ZhuGeLiang
-                        | H::ZhouTai
-                        | H::LvBu
-                        | H::GuanYu
-                        | H::SiMaYi
-                        | H::MaChao
-                        | H::HuaTuo
-                        | H::SunJian
-                )
-            })
-            .count();
-        if core_cnt >= 2 {
+        // 【凤凰步摇】：全女性3阵营队（如妹妹队），或高御3阵营主力组合（>=2名5御以上且总御>=15）
+        let all_female = names.iter().all(|&h| data.hero(h).gender == Gender::F);
+        if all_female {
+            return (true, true);
+        }
+        let high_cost_cnt = names.iter().filter(|&&h| data.hero(h).cost >= 5).count();
+        let total_cost: u8 = names.iter().map(|&h| data.hero(h).cost).sum();
+        if high_cost_cnt >= 2 && total_cost >= 15 {
             return (true, true);
         }
         return (false, false);
     }
+    // distinct == 2：与 engine/heroes/ 全部 faction_bridge_2 保持严格一致
     if names.contains(&H::XunYu) && cnt[Faction::Wei as usize] == 2 {
         return (true, false);
     }
@@ -78,28 +70,310 @@ pub fn can_have_faction_synergy(data: &GameData, names: [HeroId; 3]) -> (bool, b
     if names.contains(&H::HuaTuo) && cnt[Faction::Qun as usize] == 2 {
         return (true, false);
     }
+    if names.contains(&H::SunQuan)
+        && cnt[Faction::Wu as usize] == 2
+        && cnt[Faction::Shu as usize] == 1
+    {
+        return (true, false);
+    }
+    if names.contains(&H::LuSu)
+        && cnt[Faction::Wu as usize] == 2
+        && cnt[Faction::Shu as usize] == 1
+    {
+        return (true, false);
+    }
     (false, false)
 }
 
 fn is_carry_hero(data: &GameData, h: HeroId) -> bool {
-    matches!(data.hero(h).role_class, RoleClass::Phys | RoleClass::Int)
-        || matches!(
-            h,
-            H::ZhuGeLiang
-                | H::MaChao
-                | H::ZhaoYun
-                | H::GuanYu
-                | H::ZhangFei
-                | H::LvBu
-                | H::SiMaYi
-                | H::HuangZhong
-                | H::PangTong
-                | H::YanLiang
-                | H::XuChu
-                | H::XiaHouYuan
-                | H::XiaHouDun
-                | H::XuHuang
-        )
+    let hd = data.hero(h);
+    matches!(hd.role_class, RoleClass::Phys | RoleClass::Int)
+        || hd.role.contains("攻击")
+        || matches!(h, H::ZhuGeLiang | H::LvMeng)
+}
+
+fn role_treasure_prefs(
+    role: RoleClass,
+    is_front: bool,
+    has_phys: bool,
+    is_female: bool,
+) -> (&'static [TreasureId], &'static str) {
+    if is_front && !matches!(role, RoleClass::Phys | RoleClass::Int) {
+        if is_female {
+            return (
+                &[
+                    T::BiYueChai,
+                    T::XiYuanXiaoWeiYin,
+                    T::XianFengKai,
+                    T::BaiErBingFu,
+                    T::QiXingDeng,
+                    T::DunJiaTianShu,
+                    T::TaiPingYaoShu,
+                    T::ZhaoWuKui,
+                    T::TunTianLing,
+                    T::HuangJinShuaiJia,
+                    T::TianZiMian,
+                    T::ZhenJunYin,
+                    T::JiuJieZhang,
+                    T::XieZhiGuan,
+                    T::SunZiCanPian,
+                    T::QingLuoSan,
+                    T::DanXinShi,
+                    T::PiXiuGuan,
+                ],
+                "防御",
+            );
+        }
+        if has_phys {
+            return (
+                &[
+                    T::XiYuanXiaoWeiYin,
+                    T::XianFengKai,
+                    T::BaiErBingFu,
+                    T::WuDuDuYin,
+                    T::ZhaoWuKui,
+                    T::BaMianHanJian,
+                    T::TaiPingYaoShu,
+                    T::HuangJinShuaiJia,
+                    T::TianZiMian,
+                    T::ZhenJunYin,
+                    T::TianRenLu,
+                    T::JiuJieZhang,
+                    T::XieZhiGuan,
+                    T::SunZiCanPian,
+                    T::LangJiangYin,
+                    T::ChiJiZe,
+                    T::GuiNiuJinYin,
+                    T::YaZiQiang,
+                    T::JieYue,
+                    T::QingLuoSan,
+                    T::DanXinShi,
+                    T::QinWangZhao,
+                    T::DaHanZongQinPu,
+                    T::PiXiuGuan,
+                    T::YanXinJing,
+                ],
+                "防御",
+            );
+        }
+        return (
+            &[
+                T::XiYuanXiaoWeiYin,
+                T::XianFengKai,
+                T::BaiErBingFu,
+                T::ZhaoWuKui,
+                T::TaiPingYaoShu,
+                T::WuDuDuYin,
+                T::HuangJinShuaiJia,
+                T::TianZiMian,
+                T::ZhenJunYin,
+                T::TianRenLu,
+                T::JiuJieZhang,
+                T::XieZhiGuan,
+                T::SunZiCanPian,
+                T::LangJiangYin,
+                T::ChiJiZe,
+                T::GuiNiuJinYin,
+                T::ZhiRenCaoMa,
+                T::YaZiQiang,
+                T::JieYue,
+                T::QingLuoSan,
+                T::DanXinShi,
+                T::QinWangZhao,
+                T::PiXiuGuan,
+                T::YanXinJing,
+            ],
+            "防御",
+        );
+    }
+
+    match role {
+        RoleClass::Int => (
+            &[
+                T::KongQueYuShan,
+                T::HanXinJian,
+                T::LianHuanMiCe,
+                T::FenTianQin,
+                T::HongHuYuShan,
+                T::YuBei,
+                T::QiCeJi,
+                T::YeYanLing,
+                T::ZuoShiChunQiu,
+                T::ShuFaJiuShi,
+                T::ZhanGuoCe,
+                T::TaiPingYaoShu,
+                T::ZhiRenCaoMa,
+                T::XuanBaiQiZi,
+                T::SunZiCanPian,
+                T::ShangShu,
+                T::ZaShi,
+                T::ChuanGuoYuXi,
+                T::PiXiuGuan,
+                T::TongTianGuan,
+            ],
+            "智力",
+        ),
+        RoleClass::Phys => (
+            &[
+                T::FangTianHuaJi,
+                T::YunChenShuangQiang,
+                T::YouXiaShuangJi,
+                T::FeiJiangZiJinGuan,
+                T::GuDingDao,
+                T::BaWangQiang,
+                T::YangYouJiGong,
+                T::QingLongYanYueDao,
+                T::HongYuanGong,
+                T::BiJiaoChangDao,
+                T::XuanHuaFu,
+                T::HuTouZhanJinQiang,
+                T::HuBuGong,
+                T::ZhangBaSheMao,
+                T::LongDanQiang,
+                T::ChuanGuoYuXi,
+                T::BaiPiDaoLing,
+                T::YuJuJian,
+                T::DaHanZongQinPu,
+                T::RiYueShuangDao,
+                T::SaLianHuanDao,
+                T::BaoDiaoGong,
+                T::ShuangTouMao,
+                T::QingMangMoE,
+                T::TongTianGuan,
+            ],
+            "武力",
+        ),
+        RoleClass::Tank => (
+            &[
+                T::XiYuanXiaoWeiYin,
+                T::XianFengKai,
+                T::BaiErBingFu,
+                T::ZhaoWuKui,
+                T::WuDuDuYin,
+                T::TaiPingYaoShu,
+                T::HuangJinShuaiJia,
+                T::TianZiMian,
+                T::ZhenJunYin,
+                T::TianRenLu,
+                T::JiuJieZhang,
+                T::XieZhiGuan,
+                T::SunZiCanPian,
+                T::LangJiangYin,
+                T::ChiJiZe,
+                T::GuiNiuJinYin,
+                T::QingLuoSan,
+                T::DanXinShi,
+                T::QinWangZhao,
+                T::PiXiuGuan,
+                T::YanXinJing,
+            ],
+            "防御",
+        ),
+        RoleClass::Heal => {
+            if has_phys {
+                (
+                    &[
+                        T::TaiPingYaoShu,
+                        T::QiXingDeng,
+                        T::DunJiaTianShu,
+                        T::TunTianLing,
+                        T::SuiXiangDaiGou,
+                        T::BaiPiDaoLing,
+                        T::QuJiFuShui,
+                        T::WoLongDan,
+                        T::MaFeiSan,
+                        T::QiMuShuZhi,
+                        T::ShangHanZaBingLun,
+                        T::CangZhuBi,
+                        T::SunZiCanPian,
+                        T::BoYaJue,
+                        T::ShiJing,
+                        T::FuBoChangBian,
+                        T::ZhiRenCaoMa,
+                        T::XuanBaiQiZi,
+                        T::QingTongJue,
+                    ],
+                    "治疗",
+                )
+            } else {
+                (
+                    &[
+                        T::TaiPingYaoShu,
+                        T::QiXingDeng,
+                        T::TunTianLing,
+                        T::QuJiFuShui,
+                        T::WoLongDan,
+                        T::QiMuShuZhi,
+                        T::MaFeiSan,
+                        T::ShangHanZaBingLun,
+                        T::CangZhuBi,
+                        T::DunJiaTianShu,
+                        T::ZhiRenCaoMa,
+                        T::SunZiCanPian,
+                        T::BoYaJue,
+                        T::ShiJing,
+                        T::XuanBaiQiZi,
+                        T::YuBei,
+                        T::HongHuYuShan,
+                        T::ZuoShiChunQiu,
+                        T::QingTongJue,
+                    ],
+                    "治疗",
+                )
+            }
+        }
+        RoleClass::Sup => {
+            if has_phys {
+                (
+                    &[
+                        T::TaiPingYaoShu,
+                        T::XiYuanXiaoWeiYin,
+                        T::WuDuDuYin,
+                        T::SuiXiangDaiGou,
+                        T::BaiPiDaoLing,
+                        T::DunJiaTianShu,
+                        T::SunZiCanPian,
+                        T::QiXingDeng,
+                        T::TunTianLing,
+                        T::BaMianHanJian,
+                        T::HuangXiPian,
+                        T::XieZhiGuan,
+                        T::LangJiangYin,
+                        T::QuJiFuShui,
+                        T::CangZhuBi,
+                        T::QinWangZhao,
+                        T::ZhiRenCaoMa,
+                        T::ChuanGuoYuXi,
+                    ],
+                    "辅助",
+                )
+            } else {
+                (
+                    &[
+                        T::TaiPingYaoShu,
+                        T::XiYuanXiaoWeiYin,
+                        T::QiXingDeng,
+                        T::WuDuDuYin,
+                        T::SunZiCanPian,
+                        T::TunTianLing,
+                        T::QiCeJi,
+                        T::ZhiRenCaoMa,
+                        T::QuJiFuShui,
+                        T::CangZhuBi,
+                        T::DunJiaTianShu,
+                        T::HuangXiPian,
+                        T::XieZhiGuan,
+                        T::LangJiangYin,
+                        T::YuBei,
+                        T::ZuoShiChunQiu,
+                        T::QinWangZhao,
+                        T::ChuanGuoYuXi,
+                    ],
+                    "辅助",
+                )
+            }
+        }
+    }
 }
 
 pub fn choose_default_spec(
@@ -108,6 +382,8 @@ pub fn choose_default_spec(
     need_fenghuang: bool,
     allowed_mask: u128,
 ) -> [UnitSpec; 3] {
+    let all_female = names.iter().all(|&h| data.hero(h).gender == Gender::F);
+
     let front_score = |n: HeroId| -> f64 {
         let h = data.hero(n);
         let mut s = h.g_def * 10.0;
@@ -115,6 +391,13 @@ pub fn choose_default_spec(
             s += 25.0;
         } else if h.role.contains("宜均衡") {
             s += 12.0;
+        }
+        if h.role_class == RoleClass::Tank {
+            s += 12.0;
+        }
+        // 黄月英在全女性队或无坦克队里天然适合前排【机巧慧心】援护
+        if n == H::HuangYueYing && all_female {
+            s += 30.0;
         }
         if matches!(
             n,
@@ -131,6 +414,13 @@ pub fn choose_default_spec(
                 | H::YuJin
                 | H::DaQiao
                 | H::ZhangLiang
+                | H::DianWei
+                | H::ZhangLiao
+                | H::XiaHouDun
+                | H::HuangGai
+                | H::YuanShao
+                | H::XuSheng
+                | H::GongSunZan
         ) {
             s += 15.0;
         }
@@ -148,6 +438,14 @@ pub fn choose_default_spec(
                 | H::LiRu
                 | H::XiaoQiao
                 | H::ZhangBaoQun
+                | H::ZhouYu
+                | H::GuoJia
+                | H::GanNing
+                | H::TaiShiCi
+                | H::SunShangXiang
+                | H::DiaoChan
+                | H::LuSu
+                | H::ZhangJiao
         ) {
             s -= 15.0;
         }
@@ -155,7 +453,7 @@ pub fn choose_default_spec(
     };
 
     let mut ordered = names;
-    ordered.sort_by(|&a, &b| front_score(b).partial_cmp(&front_score(a)).unwrap());
+    ordered.sort_by(|&a, &b| front_score(b).total_cmp(&front_score(a)));
     let front_hero = ordered[0];
 
     let mut cnt = [0u8; 4];
@@ -164,7 +462,60 @@ pub fn choose_default_spec(
     }
     let distinct = cnt.iter().filter(|&&c| c > 0).count();
 
+    let has_phys = names.iter().any(|&n| {
+        data.hero(n).role_class == RoleClass::Phys
+            || matches!(
+                n,
+                H::LvBu
+                    | H::GuanYu
+                    | H::ZhangFei
+                    | H::MaChao
+                    | H::ZhaoYun
+                    | H::HuangZhong
+                    | H::XiaHouYuan
+                    | H::YanLiang
+                    | H::GanNing
+                    | H::TaiShiCi
+                    | H::SunShangXiang
+                    | H::SunCe
+                    | H::GongSunZan
+                    | H::ZhangLiao
+                    | H::XuChu
+            )
+    });
+
+    let common_tr = get_common_troops(data, names);
+    let def_tr = if common_tr.len() <= 1 {
+        common_tr.first().copied()
+    } else if !has_phys && common_tr.contains(&Troop::Dun) {
+        Some(Troop::Dun)
+    } else if names.iter().any(|&h| {
+        matches!(
+            h,
+            H::HuangZhong | H::SunShangXiang | H::TaiShiCi | H::GanNing
+        )
+    }) && common_tr.contains(&Troop::Gong)
+    {
+        Some(Troop::Gong)
+    } else if names.iter().any(|&h| {
+        matches!(
+            h,
+            H::GongSunZan | H::MaChao | H::ZhangLiao | H::LvBu | H::SunCe
+        )
+    }) && common_tr.contains(&Troop::Qi)
+    {
+        Some(Troop::Qi)
+    } else {
+        common_tr.first().copied()
+    };
+
+    let has_male = names.iter().any(|&h| data.hero(h).gender == Gender::M);
+    let has_yaoshu_ally = names
+        .iter()
+        .any(|&h| matches!(h, H::ZhangJiao | H::ZhangBaoQun));
+
     let pick_skill = |n: HeroId| -> u8 {
+        // 1. 跨阵营桥梁刚性战法
         if n == H::XunYu && cnt[Faction::Wei as usize] == 2 && distinct == 2 {
             return 1;
         }
@@ -180,7 +531,24 @@ pub fn choose_default_spec(
         if n == H::HuaTuo && cnt[Faction::Qun as usize] == 2 && distinct == 2 {
             return 2;
         }
-        if n == H::ZhuGeLiang && distinct == 3 {
+        if n == H::SunQuan
+            && cnt[Faction::Wu as usize] == 2
+            && cnt[Faction::Shu as usize] == 1
+        {
+            return 2;
+        }
+        if n == H::LuSu
+            && cnt[Faction::Wu as usize] == 2
+            && cnt[Faction::Shu as usize] == 1
+        {
+            return 2;
+        }
+        if n == H::ZhuGeLiang
+            && distinct == 3
+            && cnt[Faction::Wei as usize] == 1
+            && cnt[Faction::Qun as usize] == 1
+            && cnt[Faction::Shu as usize] == 1
+        {
             return 1;
         }
         if n == H::YuanShao && distinct == 3 {
@@ -189,29 +557,37 @@ pub fn choose_default_spec(
         if n == H::ZhuGeLiang {
             return 2;
         }
+        if n == H::YuanShao && distinct == 3 && !need_fenghuang {
+            return 1;
+        }
+        // 2. 强机制耦合默认战法
         if n == H::SiMaYi && need_fenghuang {
             return 2;
         }
+        if n == H::HuangYueYing && n == front_hero {
+            return 2;
+        }
+        if n == H::DiaoChan && !has_male {
+            return 2;
+        }
+        if n == H::ZhangLiang && !has_yaoshu_ally {
+            return 2;
+        }
+        if n == H::GongSunZan {
+            let tr = def_tr.unwrap_or_else(|| data.hero(n).troops[0]);
+            return if tr == Troop::Qi { 2 } else { 1 };
+        }
         match n {
-            H::ZhangBaoQun | H::ZhaoYun | H::PangTong | H::LvBu | H::SunJian => 2,
+            H::ZhouYu
+            | H::ZhangBaoQun
+            | H::ZhaoYun
+            | H::PangTong
+            | H::LvBu
+            | H::SunJian
+            | H::HuangZhong => 2,
             _ => 1,
         }
     };
-
-    let has_phys = names.iter().any(|&n| {
-        data.hero(n).role_class == RoleClass::Phys
-            || matches!(
-                n,
-                H::LvBu
-                    | H::GuanYu
-                    | H::ZhangFei
-                    | H::MaChao
-                    | H::ZhaoYun
-                    | H::HuangZhong
-                    | H::XiaHouYuan
-                    | H::YanLiang
-            )
-    });
 
     let mut used_mask = 0u128;
     let mut t_slots: [Vec<TreasureId>; 3] = [Vec::new(), Vec::new(), Vec::new()];
@@ -229,18 +605,36 @@ pub fn choose_default_spec(
         used_mask |= T::FengHuangBuYao.bit();
     }
 
-    let mut take_best = |cands: &[TreasureId], k: usize| -> Vec<TreasureId> {
+    let mut take_best = |hero_pref: &[TreasureId],
+                         role_pref: &[TreasureId],
+                         cat_hint: &str,
+                         k: usize|
+     -> Vec<TreasureId> {
         let mut res = Vec::with_capacity(k);
-        for &t in cands {
-            if (allowed_mask & t.bit()) != 0 && (used_mask & t.bit()) == 0 {
-                res.push(t);
-                used_mask |= t.bit();
-                if res.len() == k {
-                    return res;
+        for list in [hero_pref, role_pref] {
+            for &t in list {
+                if (allowed_mask & t.bit()) != 0 && (used_mask & t.bit()) == 0 {
+                    res.push(t);
+                    used_mask |= t.bit();
+                    if res.len() == k {
+                        return res;
+                    }
                 }
             }
         }
-        // Fallback: any remaining allowed treasure
+        // Category-matched fallback before arbitrary fallback
+        for &t in &data.owned_treasures {
+            if (allowed_mask & t.bit()) != 0 && (used_mask & t.bit()) == 0 {
+                let cat = data.treasure(t).category.as_str();
+                if cat == cat_hint || (matches!(cat_hint, "防御" | "治疗") && cat == "辅助") {
+                    res.push(t);
+                    used_mask |= t.bit();
+                    if res.len() == k {
+                        return res;
+                    }
+                }
+            }
+        }
         for &t in &data.owned_treasures {
             if (allowed_mask & t.bit()) != 0 && (used_mask & t.bit()) == 0 {
                 res.push(t);
@@ -257,7 +651,7 @@ pub fn choose_default_spec(
     assign_idx.sort_by_key(|&i| {
         let n = ordered[i];
         let r = data.hero(n).role_class;
-        if n == H::ZhangBaoQun {
+        if matches!(n, H::ZhangBaoQun | H::ZhouYu | H::SiMaYi) {
             0
         } else if matches!(r, RoleClass::Phys | RoleClass::Int) && n != front_hero {
             1
@@ -274,89 +668,235 @@ pub fn choose_default_spec(
         if need == 0 {
             continue;
         }
-        let pref: &[TreasureId] = match n {
-            H::ZhangBaoQun => &[
-                T::SunZiCanPian, T::KongQueYuShan, T::LangJiangYin, T::FenTianQin,
-                T::QiCeJi, T::ShuFaJiuShi, T::ZuoShiChunQiu, T::LianHuanMiCe,
+        let hd = data.hero(n);
+        let is_front = n == front_hero;
+        let hero_pref: &[TreasureId] = match n {
+            H::ZhouYu => &[
+                T::FenTianQin,
+                T::HanXinJian,
+                T::KongQueYuShan,
+                T::HongHuYuShan,
+                T::YuBei,
+                T::QiCeJi,
+                T::ZuoShiChunQiu,
+                T::ShuFaJiuShi,
+                T::YeYanLing,
+                T::LianHuanMiCe,
             ],
-            H::LvBu => &[
-                T::FangTianHuaJi, T::ShuangRenKuangJian, T::YunChenShuangQiang, T::HuTouZhanJinQiang,
-                T::GuDingDao, T::BiJiaoChangDao, T::XuanHuaFu, T::ChuanGuoYuXi, T::BaiPiDaoLing, T::LongDanQiang,
-            ],
-            H::MaChao => &[
-                T::YunChenShuangQiang, T::XianFengKai, T::GuDingDao, T::HuTouZhanJinQiang,
-                T::HengJiangDao, T::FangTianHuaJi, T::ChuanGuoYuXi, T::ZhongXingChangShuo, T::LongDanQiang,
-            ],
-            H::GuanYu => &[
-                T::QingLongYanYueDao, T::ChuanGuoYuXi, T::FangTianHuaJi, T::XuanHuaFu,
-                T::LongDanQiang, T::ZhangBaSheMao, T::BaiPiDaoLing, T::PiXiuGuan, T::YuJuJian,
-            ],
-            H::LiRu => &[
-                T::HanXinJian, T::ShuangRenKuangJian, T::LianHuanMiCe, T::KongQueYuShan,
-                T::YuBei, T::ShuFaJiuShi, T::QiCeJi, T::SunZiCanPian,
-            ],
-            H::ZhaoYun if n == front_hero => &[
-                T::XianFengKai, T::BaiErBingFu, T::DaHanZongQinPu, T::LongDanQiang,
-                T::FangTianHuaJi, T::GuDingDao, T::BaMianHanJian, T::ChuanGuoYuXi,
-            ],
-            H::ZhaoYun => &[
-                T::FangTianHuaJi, T::GuDingDao, T::LongDanQiang, T::YunChenShuangQiang,
-                T::ChuanGuoYuXi, T::YuJuJian,
-            ],
-            H::ZhangFei => &[
-                T::BaiPiDaoLing, T::FangTianHuaJi, T::XuanHuaFu, T::ZhangBaSheMao,
-                T::LongDanQiang, T::ChuanGuoYuXi, T::YuJuJian, T::QingLongYanYueDao, T::PiXiuGuan,
+            H::GuoJia => &[
+                T::QiCeJi,
+                T::HanXinJian,
+                T::KongQueYuShan,
+                T::ZhanGuoCe,
+                T::YuBei,
+                T::ZuoShiChunQiu,
+                T::ShuFaJiuShi,
+                T::LianHuanMiCe,
+                T::HongHuYuShan,
+                T::YeYanLing,
             ],
             H::SiMaYi => &[
-                T::LianHuanMiCe, T::KongQueYuShan, T::QiCeJi, T::FenTianQin,
-                T::HanXinJian, T::YuBei, T::JinGuoSuYi, T::PiXiuGuan, T::ChuanGuoYuXi,
+                T::LianHuanMiCe,
+                T::KongQueYuShan,
+                T::QiCeJi,
+                T::HanXinJian,
+                T::FenTianQin,
+                T::YuBei,
+                T::JinGuoSuYi,
+                T::ZuoShiChunQiu,
+                T::ShuFaJiuShi,
+                T::PiXiuGuan,
             ],
             H::PangTong => &[
-                T::KongQueYuShan, T::HanXinJian, T::LianHuanMiCe, T::QiCeJi,
-                T::YuBei, T::FenTianQin, T::SunZiCanPian, T::ShuFaJiuShi,
+                T::KongQueYuShan,
+                T::HanXinJian,
+                T::LianHuanMiCe,
+                T::YuBei,
+                T::QiCeJi,
+                T::FenTianQin,
+                T::HongHuYuShan,
+                T::ZuoShiChunQiu,
+                T::ShuFaJiuShi,
+                T::SunZiCanPian,
             ],
-            H::ZhouTai | H::CaoRen | H::ChenDao | H::SunJian | H::GaoShun | H::YuJin | H::DaQiao | H::ZhangLiang => {
-                if has_phys {
-                    &[
-                        T::BaMianHanJian, T::XianFengKai, T::SunZiCanPian, T::BaiErBingFu,
-                        T::HuangJinShuaiJia, T::LangJiangYin, T::ChiJiZe, T::GuiNiuJinYin, T::QingLuoSan, T::DaHanZongQinPu,
-                    ]
-                } else {
-                    &[
-                        T::XianFengKai, T::BaiErBingFu, T::HuangJinShuaiJia, T::SunZiCanPian,
-                        T::LangJiangYin, T::ChiJiZe, T::GuiNiuJinYin, T::QingLuoSan, T::DanXinShi, T::JieYue,
-                    ]
-                }
-            }
+            H::ZhangBaoQun => &[
+                T::SunZiCanPian,
+                T::TaiPingYaoShu,
+                T::ZhiRenCaoMa,
+                T::QiCeJi,
+                T::KongQueYuShan,
+                T::FenTianQin,
+                T::ZuoShiChunQiu,
+                T::ShuFaJiuShi,
+                T::LianHuanMiCe,
+                T::LangJiangYin,
+            ],
+            H::ZhangJiao | H::LiRu => &[
+                T::TaiPingYaoShu,
+                T::ZhiRenCaoMa,
+                T::HanXinJian,
+                T::KongQueYuShan,
+                T::QiCeJi,
+                T::LianHuanMiCe,
+                T::FenTianQin,
+                T::YuBei,
+                T::ZuoShiChunQiu,
+                T::ShuFaJiuShi,
+            ],
+            H::LvBu => &[
+                T::FangTianHuaJi,
+                T::HuTouZhanJinQiang,
+                T::ShuangRenKuangJian,
+                T::YunChenShuangQiang,
+                T::FeiJiangZiJinGuan,
+                T::GuDingDao,
+                T::YouXiaShuangJi,
+                T::BiJiaoChangDao,
+                T::XuanHuaFu,
+                T::ChuanGuoYuXi,
+                T::BaiPiDaoLing,
+                T::LongDanQiang,
+            ],
+            H::MaChao | H::TaiShiCi | H::SunShangXiang | H::XiaHouYuan => &[
+                T::YunChenShuangQiang,
+                T::YouXiaShuangJi,
+                T::FeiJiangZiJinGuan,
+                T::GuDingDao,
+                T::HongYuanGong,
+                T::HuTouZhanJinQiang,
+                T::HuBuGong,
+                T::YiCongGong,
+                T::KuangGeJi,
+                T::RiYueShuangDao,
+                T::TieJiSheMao,
+                T::HengJiangDao,
+                T::ChuanGuoYuXi,
+                T::FangTianHuaJi,
+            ],
+            H::GuanYu => &[
+                T::QingLongYanYueDao,
+                T::ChuanGuoYuXi,
+                T::FangTianHuaJi,
+                T::BaWangQiang,
+                T::XuanHuaFu,
+                T::LongDanQiang,
+                T::ZhangBaSheMao,
+                T::BaiPiDaoLing,
+                T::PiXiuGuan,
+                T::YuJuJian,
+            ],
+            H::HuangZhong | H::GanNing | H::SunCe | H::XuChu => &[
+                T::FangTianHuaJi,
+                T::YangYouJiGong,
+                T::BaWangQiang,
+                T::QingLongYanYueDao,
+                T::BiJiaoChangDao,
+                T::XuanHuaFu,
+                T::DaHanZongQinPu,
+                T::ChuanGuoYuXi,
+                T::YuJuJian,
+                T::JinFanLing,
+                T::BaiPiDaoLing,
+                T::ZhangBaSheMao,
+            ],
+            H::ZhangFei => &[
+                T::BaiPiDaoLing,
+                T::FangTianHuaJi,
+                T::BaWangQiang,
+                T::XuanHuaFu,
+                T::ZhangBaSheMao,
+                T::LongDanQiang,
+                T::ChuanGuoYuXi,
+                T::YuJuJian,
+                T::QingLongYanYueDao,
+                T::PiXiuGuan,
+            ],
+            H::ZhaoYun | H::ZhangLiao | H::GongSunZan if is_front => &[
+                T::XianFengKai,
+                T::XianDengHuFu,
+                T::BaiErBingFu,
+                T::DaHanZongQinPu,
+                T::YaZiQiang,
+                T::ZhaoWuKui,
+                T::FangTianHuaJi,
+                T::GuDingDao,
+                T::LongDanQiang,
+                T::ChuanGuoYuXi,
+            ],
+            H::ZhuGeLiang => &[
+                T::XiYuanXiaoWeiYin,
+                T::XianFengKai,
+                T::KongQueYuShan,
+                T::TaiPingYaoShu,
+                T::QiXingDeng,
+                T::BaiErBingFu,
+                T::SunZiCanPian,
+                T::TunTianLing,
+                T::CangZhuBi,
+                T::QiCeJi,
+                T::LianHuanMiCe,
+                T::YuBei,
+            ],
             H::CaoCao => {
                 if has_phys {
                     &[
-                        T::BaMianHanJian, T::SunZiCanPian, T::XianFengKai, T::LangJiangYin,
-                        T::BaiErBingFu, T::HuangJinShuaiJia, T::GuiNiuJinYin, T::ChiJiZe, T::TunTianLing,
+                        T::TaiPingYaoShu,
+                        T::QiXingDeng,
+                        T::BaMianHanJian,
+                        T::SunZiCanPian,
+                        T::XianFengKai,
+                        T::XiYuanXiaoWeiYin,
+                        T::BaiErBingFu,
+                        T::TunTianLing,
+                        T::HuangJinShuaiJia,
+                        T::LangJiangYin,
                     ]
                 } else {
                     &[
-                        T::SunZiCanPian, T::XianFengKai, T::LangJiangYin, T::BaiErBingFu,
-                        T::HuangJinShuaiJia, T::ChiJiZe, T::CangZhuBi, T::TunTianLing, T::QiCeJi,
+                        T::TaiPingYaoShu,
+                        T::QiXingDeng,
+                        T::SunZiCanPian,
+                        T::XianFengKai,
+                        T::XiYuanXiaoWeiYin,
+                        T::BaiErBingFu,
+                        T::TunTianLing,
+                        T::CangZhuBi,
+                        T::QiCeJi,
+                        T::HuangJinShuaiJia,
                     ]
                 }
             }
-            H::LiuBei | H::HuaTuo | H::XunYu | H::FaZheng | H::ZhangChunHua | H::MaDai | H::LiDian => {
-                if has_phys {
-                    &[
-                        T::SuiXiangDaiGou, T::SunZiCanPian, T::TunTianLing, T::CangZhuBi,
-                        T::BaMianHanJian, T::QiMuShuZhi, T::BoYaJue, T::BaiPiDaoLing, T::LangJiangYin, T::ShiJing,
-                    ]
-                } else {
-                    &[
-                        T::TunTianLing, T::CangZhuBi, T::SunZiCanPian, T::LangJiangYin,
-                        T::QiMuShuZhi, T::BoYaJue, T::QiCeJi, T::ShiJing, T::XuanBaiQiZi,
-                    ]
-                }
-            }
-            H::ZhuGeLiang => &[
-                T::KongQueYuShan, T::BaiErBingFu, T::XianFengKai, T::SuiXiangDaiGou,
-                T::SunZiCanPian, T::CangZhuBi, T::QiCeJi, T::LianHuanMiCe, T::LangJiangYin, T::YuBei,
+            H::SunJian => &[
+                T::XiYuanXiaoWeiYin,
+                T::ZhaoWuKui,
+                T::WuDuDuYin,
+                T::XianFengKai,
+                T::BaiErBingFu,
+                T::HuangJinShuaiJia,
+                T::SunZiCanPian,
+                T::ChiJiZe,
+                T::JiuJieZhang,
+                T::XieZhiGuan,
+            ],
+            H::HuangGai => &[
+                T::TaiPingYaoShu,
+                T::QiCeJi,
+                T::ZhiRenCaoMa,
+                T::XianFengKai,
+                T::BaiErBingFu,
+                T::ZhaoWuKui,
+                T::XiYuanXiaoWeiYin,
+                T::SunZiCanPian,
+            ],
+            H::HuangYueYing if is_front => &[
+                T::BiYueChai,
+                T::XianFengKai,
+                T::BaiErBingFu,
+                T::QiXingDeng,
+                T::DunJiaTianShu,
+                T::XiYuanXiaoWeiYin,
+                T::TunTianLing,
+                T::ZhaoWuKui,
             ],
             H::GongSunZan => &[
                 T::HuTouZhanJinQiang, T::RiYueShuangDao, T::YunChenShuangQiang, T::TieJiSheMao,
@@ -396,12 +936,11 @@ pub fn choose_default_spec(
                 ],
             },
         };
-        let picked = take_best(pref, need);
+        let (role_pref, cat_hint) =
+            role_treasure_prefs(hd.role_class, is_front, has_phys, hd.gender == Gender::F);
+        let picked = take_best(hero_pref, role_pref, cat_hint, need);
         t_slots[idx].extend(picked);
     }
-
-    let common_tr = get_common_troops(data, names);
-    let def_tr = common_tr.first().copied();
 
     let mut out = [UnitSpec::new(
         ordered[0],
@@ -509,7 +1048,6 @@ pub fn optimize_single_team_with_passes(
                 }
             }
         }
-
         // 3. 橙色专属战法
         for i in 0..3 {
             if !data.hero(best[i].hero).has_sk2() {
@@ -574,6 +1112,20 @@ pub fn optimize_single_team_with_passes(
                         any_treasure_improved = true;
                     }
                 }
+            }
+        }
+        // 每轮宝物调整后复核专属战法（例如周瑜补到焚天琴后可评估火舞横江 vs 拒吞万军）
+        for i in 0..3 {
+            if !data.hero(best[i].hero).has_sk2() {
+                continue;
+            }
+            let mut cand = best;
+            cand[i].skill_idx = if best[i].skill_idx == 1 { 2 } else { 1 };
+            let sc = evaluate_team_fast_score(data, &cand, gauntlet, n_eval, seed);
+            if sc > best_score + 0.004 {
+                best = cand;
+                best_score = sc;
+                improved = true;
             }
         }
         if !improved {
@@ -1379,8 +1931,125 @@ pub fn run_solve_global(
     }
 
     StrictOutputJson {
-        version: "v4.2_global_beam_official18_rust".to_string(),
+        version: "v4.3_global_beam_official18_rust".to_string(),
         locked_teams,
         runners_up,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::path::PathBuf;
+
+    fn load_full_data() -> GameData {
+        let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+        let data_dir = manifest_dir.join("..").join("data");
+        let full_game = data_dir.join("game").join("full_game_data.json");
+        let my_roster = data_dir.join("personal.example.json");
+        GameData::load(&full_game, &my_roster).expect("failed to load game data")
+    }
+
+    #[test]
+    fn faction_synergy_matches_all_engine_bridges_and_female_team() {
+        let data = load_full_data();
+        // 鲁肃 / 孙权 2吴+1蜀
+        assert_eq!(
+            can_have_faction_synergy(&data, [H::ZhouYu, H::LuSu, H::PangTong]),
+            (true, false)
+        );
+        assert_eq!(
+            can_have_faction_synergy(&data, [H::ZhouYu, H::SunQuan, H::ZhuGeLiang]),
+            (true, false)
+        );
+        // 袁绍 3阵营不需凤凰步摇
+        assert_eq!(
+            can_have_faction_synergy(&data, [H::YuanShao, H::ZhouYu, H::CaoCao]),
+            (true, false)
+        );
+        // 妹妹队（全女性3阵营）需凤凰步摇
+        assert_eq!(
+            can_have_faction_synergy(&data, [H::HuangYueYing, H::SunShangXiang, H::DiaoChan]),
+            (true, true)
+        );
+        // 诸葛亮 1魏1蜀1群 不需凤凰步摇
+        assert_eq!(
+            can_have_faction_synergy(&data, [H::ZhuGeLiang, H::CaoCao, H::LvBu]),
+            (true, false)
+        );
+    }
+
+    #[test]
+    fn default_spec_equips_wu_shield_and_female_team_sensibly() {
+        let data = load_full_data();
+        let all_t_mask = (1u128 << TreasureId::COUNT) - 1;
+
+        // 孙坚+周瑜+鲁肃：全盾，周瑜默认战法2【拒吞万军】且不带物理普攻宝
+        let wu = choose_default_spec(&data, [H::SunJian, H::ZhouYu, H::LuSu], false, all_t_mask);
+        assert!(wu.iter().all(|u| u.troop == Troop::Dun));
+        let zy = wu.iter().find(|u| u.hero == H::ZhouYu).expect("ZhouYu missing");
+        assert_eq!(zy.skill_idx, 2);
+        for k in 0..zy.treasure_len as usize {
+            assert_ne!(
+                data.treasure(zy.treasures[k]).category,
+                "武力",
+                "ZhouYu should not get physical treasure: {:?}",
+                zy.treasures[k]
+            );
+        }
+        let ls = wu.iter().find(|u| u.hero == H::LuSu).expect("LuSu missing");
+        for k in 0..ls.treasure_len as usize {
+            assert_ne!(
+                data.treasure(ls.treasures[k]).category,
+                "武力",
+                "LuSu should not get physical treasure: {:?}",
+                ls.treasures[k]
+            );
+        }
+
+        // 妹妹队：黄月英前排 sk2，且必带凤凰步摇
+        let mm = choose_default_spec(
+            &data,
+            [H::HuangYueYing, H::SunShangXiang, H::DiaoChan],
+            true,
+            all_t_mask,
+        );
+        let hyy = mm
+            .iter()
+            .find(|u| u.hero == H::HuangYueYing)
+            .expect("HuangYueYing missing");
+        assert_eq!(hyy.pos, Pos::Front);
+        assert_eq!(hyy.skill_idx, 2);
+        let has_fh = mm.iter().any(|u| {
+            (0..u.treasure_len as usize).any(|k| u.treasures[k] == T::FengHuangBuYao)
+        });
+        assert!(has_fh, "3-faction female team must equip FengHuangBuYao");
+    }
+
+    #[test]
+    fn no_int_or_heal_hero_gets_phys_treasure_with_full_pool() {
+        let data = load_full_data();
+        let all_t_mask = (1u128 << TreasureId::COUNT) - 1;
+        for h in &data.heroes {
+            if matches!(h.role_class, RoleClass::Int | RoleClass::Heal) {
+                let spec = choose_default_spec(
+                    &data,
+                    [H::CaoRen, h.id, H::SunJian],
+                    false,
+                    all_t_mask,
+                );
+                let u = spec.iter().find(|x| x.hero == h.id).expect("hero missing");
+                for k in 0..u.treasure_len as usize {
+                    assert_ne!(
+                        data.treasure(u.treasures[k]).category,
+                        "武力",
+                        "Hero {} ({:?}) got phys treasure {}",
+                        h.name,
+                        h.role_class,
+                        data.treasure(u.treasures[k]).name
+                    );
+                }
+            }
+        }
     }
 }
