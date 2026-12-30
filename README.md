@@ -12,7 +12,7 @@ tri_contry/
 │   ├── Cargo.toml
 │   ├── Cargo.lock
 │   └── src/
-│       ├── data.rs / ids.rs / rng.rs / meta.rs / optimizer.rs / main.rs
+│       ├── data.rs / ids.rs / rng.rs / meta.rs / optimizer.rs / main.rs  # optimizer.rs 含 3 个配装/协同单元测试
 │       └── engine/
 │           ├── mod.rs / unit.rs / effects.rs / damage.rs / phases.rs / skills.rs  # 纯内核（零实体分支）
 │           ├── heroes/          # HeroBehavior trait + 79 名武将 ZST 实现
@@ -81,10 +81,60 @@ cargo build --release --manifest-path rust_sim/Cargo.toml
 - `--enemy-red <N>`：靶场敌方统一红度（默认 `1`）
 - `--threads <N>`：并行线程数（默认 `0` = 自动全部核心）
 
+## 优化器筛选规则与搜索边界
+
+可用 `./rust_sim/target/release/tri_contry_sim list-rules` 查看全部可开关硬性规则。
+
+### 1. 可开关硬性过滤（默认全部开启）
+
+| 规则名 (`key`) | 默认行为与约束 |
+| :--- | :--- |
+| `cost-cap` | 3 人总御 `<= data.cost_cap` |
+| `faction-synergy` | 仅保留有阵营协同的三人组：同阵营；2 阵营跨阵营桥梁（荀彧 2 魏、刘备 2 蜀+1 群、曹操/华佗 2 群、孙权/鲁肃 2 吴+1 蜀）；3 阵营各异时保留诸葛亮（1 魏 1 蜀 1 群）、袁绍（免凤凰步摇），以及满足 **全女性** 或 **高御主力（≥2 名 5 御及以上且总御 ≥15）** 且残池含【凤凰步摇】的队伍（注：引擎里凤凰步摇的 10% 阵营加成不限性别，全女性额外触发武/统/智最高 `+17%` 效果；低御非全女 3 阵营队为初筛剪枝而非引擎限制） |
+| `carry-hero` | 队内至少 1 名 `is_carry_hero` 认定的输出核心（`RoleClass` 为 `Phys`/`Int`、`role` 含 `"攻击"`，或 `诸葛亮` / `吕蒙`）；纯肉/辅/奶反伤或异常流默认会被过滤 |
+
+**固定资源约束（不可通过 CLI 关闭）**：仅搜索个人卡池内的武将与宝物；每件宝物按 1 份计；单队内与跨队间武将、宝物均互斥。
+
+### 2. 规则开关与搜索规模参数
+
+- `--broad`：宽搜索一键预设，自动关闭 `faction-synergy` 与 `carry-hero`（保留 `cost-cap`）；在未显式指定时，将 `solve-strict` 的 `--refine-top` 设为 `120`，将 `solve-global` 的 `--branch-expand` 设为 `24`、`--refine-k` 设为 `16`（`--opt-passes` 仍默认 `3`，如需更多轮次请显式传入）。
+- `--no-default-rules`：从空规则包起步，可配合 `--enable-rule` 按需开启。
+- `--enable-rule <KEY>` / `--disable-rule <KEY>`：显式开/关指定规则，支持重复传参及 `all` / `default`。
+- 快捷开关：`--no-cost-cap`、`--no-faction-filter`（别名 `--allow-mixed`）、`--no-carry-filter`（别名 `--allow-no-carry`）。
+- 搜索规模参数：
+  - `solve-strict`：`--refine-top <N>`（`0` = 按槽位默认 `60 / 50 / 40 / 32 / 28`）、`--opt-passes <N>`（`0` = 默认 `3`）。
+  - `solve-global`：`--beam <N>`（默认 `6`）、`--branch-expand <N>`（`0` = 第 1 队 `beam * 4` / 后续队 `16`）、`--refine-k <N>`（`0` = 第 1 队 `beam * 3` / 后续队 `8`）、`--opt-passes <N>`（`0` = 默认 `3`）。
+
+```bash
+# 查看规则清单
+./rust_sim/target/release/tri_contry_sim list-rules
+
+# 宽搜索（放开阵营协同与输出白名单，保留御值上限）
+./rust_sim/target/release/tri_contry_sim solve-strict --slots 4 --broad --opt-passes 4
+
+# 仅放开阵营混编并加大 Beam 展开规模
+./rust_sim/target/release/tri_contry_sim solve-global \
+  --slots 4 --beam 8 --disable-rule faction-synergy --branch-expand 24 --refine-k 16
+```
+
+### 3. 代码固化的启发式剪枝边界（无 CLI 开关）
+
+即便关闭上述硬性规则并加大参数，以下内置启发式仍会收窄搜索空间（位于 `rust_sim/src/optimizer.rs`）：
+
+- **初筛单模板评估**（`choose_default_spec`）：每个三人组在初筛时仅评估 **1 套**默认站位/兵种/战法/贪心宝物组合。多共有兵种未命中纯法盾或预设弓/骑名单时直接取 `common_tr.first()`；宝物分配固定优先 `张宝(群)` / `周瑜` / `司马懿`，【凤凰步摇】固定优先塞给队内首个 `Heal` / `Tank` / `Sup`。
+- **单队精调为单步坐标下降**（`optimize_single_team_with_passes`）：
+  - 逐项微调站位（6 种）、兵种、专属战法与单个宝物槽，不做多维联合切换；
+  - 换宝时排除队友已占用的宝物，无法在同队两人之间直接对调宝物；
+  - 宝物粗筛用低样本 `n_fast = max(n_eval / 2, 10)`，仅保留 `rf >= fast_base - 0.002` 的 **Top-5** 进入精评，且采纳阈值固定为 `+0.004` / `+0.003`，高波动或小幅正收益搭配可能被跳过。
+- **跨队截断与偏置**：
+  - `solve-strict` 锁定前队后永不回溯；
+  - `solve-global` 每层仅从**满宝物池**预初筛结果 `base_screened` 按顺序取前 `branch_expand * 3` 组进行残池重筛，依赖冷门低配宝物的阵容可能进不了重筛；
+  - `solve-global` 按无序武将集合 `used_h` 去重（同组武将不同分队/配宝仅留加权分最高者），且多队权重写死为 `[1.30, 1.15, 1.00, 0.90, 0.80, 0.70]`（偏向保证前排队伍强度）。
+
 ## 数据与校准说明
 
 - **引擎架构与机制校准（v4.3+ 解耦重构版）**：
-  - 纯内核零 `HeroId::` / `TreasureId::` / `BondId::` 逻辑分支，零编译告警、生产代码零 `.unwrap()`，内置 15 个单元测试；
+  - 纯内核零 `HeroId::` / `TreasureId::` / `BondId::` 逻辑分支，零编译告警、生产代码零 `.unwrap()`，内置 18 个单元测试（引擎 15 个 + 优化器 3 个）；
   - 统一 `apply_nonctrl_debuff` / `apply_hard_heal` / `apply_dot` / `apply_ctrl` 路由，孔雀羽扇受**无懈**拦截；
   - 支持主动阶段跨回合持续时长（`ad()`）及战报校准的智力斜率（昭烈袍/左氏春秋 `/765`、卧龙铛 `/730`、灵枢九针 `/760`、屯田令 `/550`）。
 - **`data/game/full_game_data.json` 已合入热更包 `v1.0.7.278` 校验确认的**：
