@@ -600,6 +600,69 @@ fn zhangbao_extends_debuff_adds_yaoshi_and_blocks_nondot() {
 }
 
 #[test]
+fn zhangbao_heifeng_only_boosts_self_and_yaoshi_has_no_extra_dot_vuln() {
+    let data = load_game_data();
+    let t0 = [
+        plain_spec(HeroId::ZhangBaoQun, Pos::Back, 2, Troop::Gong),
+        plain_spec(HeroId::YuJin, Pos::Back, 1, Troop::Qiang),
+        plain_spec(HeroId::CaoRen, Pos::Front, 1, Troop::Qi),
+    ];
+    let t1 = [
+        plain_spec(HeroId::GuanPing, Pos::Front, 1, Troop::Qiang),
+        plain_spec(HeroId::MaDai, Pos::Back, 1, Troop::Qi),
+        plain_spec(HeroId::MaLiang, Pos::Back, 1, Troop::Gong),
+    ];
+
+    let ally = URef { side: 0, idx: 1 };
+    let tgt = URef { side: 1, idx: 0 };
+    let mut order = Pool::new();
+    order.push(tgt);
+
+    // 1. Even with ZhangBao sk=2 alive in team 0, ally's DOT tick must stay at 1.00x (0.65),
+    //    NOT inherit ZhangBao's 2.20x multiplier (matches game_rules_doc: Li Ru poison / 0.60 hit == 1.0833).
+    let mut rng_tick = FastRng::seed_from_u64(314);
+    let mut rng_ref = FastRng::seed_from_u64(314);
+    let mut sim_tick = BattleSim::new(&data, &t0, &t1, &mut rng_tick);
+    let mut sim_ref = BattleSim::new(&data, &t0, &t1, &mut rng_ref);
+    for sim in [&mut sim_tick, &mut sim_ref] {
+        sim.turn = 2;
+        sim.um(ally).crit_rate_perm = -1.0;
+        sim.um(tgt).dodge_perm = -1.0;
+        sim.um(tgt).hp = 9000.0;
+        sim.um(tgt).yaoshi_turns = 2;
+        sim.um(tgt).keji_turns = 0;
+        sim.um(tgt).set_ctrl(CtrlType::QieZhan, 2);
+        sim.um(tgt).clear_dots();
+    }
+    sim_tick.um(tgt).set_dot(DotType::ZhongDu, 2, 0, 1);
+    sim_tick.run_normal_phase(order);
+    let ally_dot_dmg = 9000.0 - sim_tick.u(tgt).hp;
+
+    // 2. With yaoshi_turns > 0 and keji_turns == 0, DOT must match 0.65/0.60 vs a non-DOT int hit
+    //    on the same target (no extra +25% DOT vulnerability).
+    let ref_dot_065 = sim_ref.deal_damage(ally, tgt, 0.65, DmgParams::dot(DmgType::Int));
+    assert!(
+        (ally_dot_dmg - ref_dot_065).abs() < 1e-6,
+        "Ally DOT with ZhangBao alive must stay at 0.65x: tick={ally_dot_dmg}, ref={ref_dot_065}"
+    );
+    let mut rng_sk = FastRng::seed_from_u64(314);
+    let mut sim_sk = BattleSim::new(&data, &t0, &t1, &mut rng_sk);
+    sim_sk.turn = 2;
+    sim_sk.um(ally).crit_rate_perm = -1.0;
+    sim_sk.um(tgt).dodge_perm = -1.0;
+    sim_sk.um(tgt).hp = 9000.0;
+    sim_sk.um(tgt).yaoshi_turns = 2;
+    sim_sk.um(tgt).keji_turns = 0;
+    let skill_060 = sim_sk.deal_damage(ally, tgt, 0.60, DmgParams::skill(DmgType::Int));
+    let ratio = ally_dot_dmg / skill_060;
+    assert!(
+        (ratio - 0.65 / 0.60).abs() < 1e-6,
+        "Yaoshi must not add extra +25% DOT vuln: ratio={ratio}, expected={}",
+        0.65 / 0.60
+    );
+}
+
+#[test]
 fn kongque_yushan_respects_wuxie_and_stacks() {
     let data = load_game_data();
     let t0 = [

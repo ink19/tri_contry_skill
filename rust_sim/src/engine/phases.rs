@@ -183,7 +183,8 @@ impl<'a> BattleSim<'a> {
                         };
                         // DamageEffectConfig.bytes 官方常量（灼烧/中毒/溃逃/伤损均为 0.65）
                         // 实机战报 game_rules_doc 交叉验证：溃逃/普攻 1.6209 vs 0.65/0.40=1.625；溃逃/碧蛟长刀 0.9270~0.9294 vs 0.65/0.70=0.9286
-                        let rate = 0.65 * self._hero_dot_tick_rate_mult(s_side as usize);
+                        // 张宝【黑风妖术】仅加成自身施加的 DOT（实机战报中张宝在队时李儒中毒/双刃狂剑智伤 = 1.0833 == 0.65/0.60）
+                        let rate = 0.65 * self._hero_dot_tick_rate_mult(src_u);
                         let dmg_t = if d.is_phys() {
                             DmgType::Phys
                         } else {

@@ -59,7 +59,7 @@ pub trait HeroBehavior {
         false
     }
 
-    /// 持续伤害结算倍率修正（张宝 sk2）。
+    /// 持续伤害结算倍率修正（仅作用于施加者自身施加的持续伤害，例如张宝 sk2【黑风妖术】）。
     #[inline]
     fn dot_tick_rate_mult(_u: &Unit) -> f64 {
         1.0

@@ -133,9 +133,7 @@ impl<'a> BattleSim<'a> {
         }
         if p.is_dot {
             dmg_down += self.u(tgt).dot_dmg_down_perm;
-            if self.u(tgt).yaoshi_turns > 0 && self.u(tgt).keji_turns <= 0 {
-                dmg_up += 0.25;
-            }
+            // 实机战报 game_rules_doc 验证：第3回合无克己且带【妖蚀】的吕布/华佗，李儒中毒与双刃狂剑智伤比值仍为 1.0837/1.0827 == 0.65/0.60，【妖蚀】不额外提供 +25% DOT 易伤（仅减智/统 33.6）
         }
         if self.u(tgt).bihuo_turns > 0 {
             dmg_down += 0.35;

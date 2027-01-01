@@ -185,17 +185,13 @@ impl<'a> BattleSim<'a> {
     }
 
     #[inline]
-    pub(super) fn _hero_dot_tick_rate_mult(&self, src_side: usize) -> f64 {
-        for idx in 0..3 {
-            let x = &self.teams[src_side][idx];
-            if x.alive() {
-                let m = dispatch_hero!(x.hero, dot_tick_rate_mult(x), default = 1.0);
-                if m != 1.0 {
-                    return m;
-                }
-            }
+    pub(super) fn _hero_dot_tick_rate_mult(&self, src_u: URef) -> f64 {
+        let x = &self.teams[src_u.side][src_u.idx];
+        if x.alive() {
+            dispatch_hero!(x.hero, dot_tick_rate_mult(x), default = 1.0)
+        } else {
+            1.0
         }
-        1.0
     }
 
     #[inline]
