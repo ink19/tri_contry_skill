@@ -1,8 +1,9 @@
 //! 主动类宝物实现（49 件），每件宝物为一个零大小结构体并实现 [`TreasureBehavior`]。
 
 use super::behavior::TreasureBehavior;
+use super::tq;
 use crate::engine::{BattleSim, DmgParams, Pool, URef};
-use crate::ids::{BuffKind, CtrlType, DmgType, DotType, Gender, Pos, StatType};
+use crate::ids::{BuffKind, CtrlType, DmgType, DotType, Gender, Pos, Quality, StatType, TreasureId};
 
 /// 【青龙偃月刀】主动 45%: 准备1回合，对敌方全体施加溃逃2回合，并发动武力攻击(136%，受武力)；若目标已处溃逃则额外发动1次武力攻击(100%，受武力)
 pub struct QingLongYanYueDao;
@@ -251,40 +252,55 @@ impl TreasureBehavior for BaWangQiang {
     }
 }
 
-/// 【卅炼环刀】主动 43%: 对优先前排随机1敌武力攻击(179.2%，受武力)，获39.2%连击1回合
+/// 【卅炼环刀】主动 43%/升橙50%: 对优先前排随机1敌武力攻击(179.2%/升橙225%，受武力)，获39.2%/升橙49%连击1回合
 pub struct SaLianHuanDao;
 impl TreasureBehavior for SaLianHuanDao {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, from_jinfan: bool) {
+        let (rate, combo) = if tq(sim, TreasureId::SaLianHuanDao) == Quality::Orange {
+            (2.25, 0.49)
+        } else {
+            (1.792, 0.392)
+        };
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 1, true);
         if !ts.is_empty() {
-            sim.phys_hit_t(u, ts.items[0], 1.792, 0.0, gj_bonus, from_jinfan);
+            sim.phys_hit_t(u, ts.items[0], rate, 0.0, gj_bonus, from_jinfan);
         }
         let dur1 = sim.ad(1);
-        sim.um(u).add_temp(BuffKind::Combo, 0.392, dur1);
+        sim.um(u).add_temp(BuffKind::Combo, combo, dur1);
         sim.notify_buff_gained(u);
     }
 }
 
-/// 【双头矛】主动 43%: 获22.2武力1回合，对持续伤害敌方武力攻击(110.8%，受武力)
+/// 【双头矛】主动 43%/升橙50%: 获22.2/升橙27.5武力1回合，对持续伤害敌方武力攻击(110.8%/升橙138%，受武力)
 pub struct ShuangTouMao;
 impl TreasureBehavior for ShuangTouMao {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, from_jinfan: bool) {
+        let (atk_b, rate) = if tq(sim, TreasureId::ShuangTouMao) == Quality::Orange {
+            (27.5, 1.38)
+        } else {
+            (22.2, 1.108)
+        };
         let dur1 = sim.ad(1);
-        sim.um(u).add_temp(BuffKind::AtkFlat, 22.2, dur1);
+        sim.um(u).add_temp(BuffKind::AtkFlat, atk_b, dur1);
         let es = sim.enemies(u);
         for &e in es.as_slice() {
             if sim.u(e).has_dot() {
-                sim.phys_hit_t(u, e, 1.108, 0.0, gj_bonus, from_jinfan);
+                sim.phys_hit_t(u, e, rate, 0.0, gj_bonus, from_jinfan);
             }
         }
     }
 }
 
-/// 【宝雕弓】主动 43%: 对优先前排武力攻击(168%，受武力)
+/// 【宝雕弓】主动 43%/升橙50%: 对优先前排武力攻击(168%/升橙205%，受武力)
 pub struct BaoDiaoGong;
 impl TreasureBehavior for BaoDiaoGong {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, from_jinfan: bool) {
+        let rate = if tq(sim, TreasureId::BaoDiaoGong) == Quality::Orange {
+            2.05
+        } else {
+            1.68
+        };
         let es = sim.enemies(u);
         let mut fs = Pool::new();
         for &e in es.as_slice() {
@@ -294,56 +310,76 @@ impl TreasureBehavior for BaoDiaoGong {
         }
         let pool = if fs.is_empty() { es } else { fs };
         for &e in pool.as_slice() {
-            sim.phys_hit_t(u, e, 1.68, 0.0, gj_bonus, from_jinfan);
+            sim.phys_hit_t(u, e, rate, 0.0, gj_bonus, from_jinfan);
         }
     }
 }
 
-/// 【袖箭】主动 51%: 对随机1敌武力攻击(60.6%，受武力)并挂怯战1回合
+/// 【袖箭】主动 51%/升橙60%: 对随机1敌武力攻击(60.6%/升橙110%，受武力)并挂怯战1回合
 pub struct XiuJian;
 impl TreasureBehavior for XiuJian {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, from_jinfan: bool) {
+        let rate = if tq(sim, TreasureId::XiuJian) == Quality::Orange {
+            1.10
+        } else {
+            0.606
+        };
         let es = sim.enemies(u);
         let e = sim.rng.choose(es.as_slice());
-        sim.phys_hit_t(u, e, 0.606, 0.0, gj_bonus, from_jinfan);
+        sim.phys_hit_t(u, e, rate, 0.0, gj_bonus, from_jinfan);
         sim.apply_ctrl(u, e, CtrlType::QieZhan, 1);
     }
 }
 
-/// 【檀木弓】主动 36%: 对随机2敌武力攻击(80%，受武力)
+/// 【檀木弓】主动 36%/升紫40%/升橙50%: 对随机2敌武力攻击(80%/93%/112%，受武力)
 pub struct TanMuGong;
 impl TreasureBehavior for TanMuGong {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, from_jinfan: bool) {
+        let rate = match tq(sim, TreasureId::TanMuGong) {
+            Quality::Orange => 1.12,
+            Quality::Purple => 0.93,
+            Quality::Blue => 0.80,
+        };
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 2, false);
         for &e in ts.as_slice() {
-            sim.phys_hit_t(u, e, 0.80, 0.0, gj_bonus, from_jinfan);
+            sim.phys_hit_t(u, e, rate, 0.0, gj_bonus, from_jinfan);
         }
     }
 }
 
-/// 【眉尖刀】主动 29%: 对随机2敌武力攻击(30%，受武力)并挂伤损1回合
+/// 【眉尖刀】主动 29%/升紫32%/升橙40%: 对随机2敌武力攻击(30%/38.5%/51%，受武力)并挂伤损1回合
 pub struct MeiJianDao;
 impl TreasureBehavior for MeiJianDao {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, from_jinfan: bool) {
+        let rate = match tq(sim, TreasureId::MeiJianDao) {
+            Quality::Orange => 0.51,
+            Quality::Purple => 0.385,
+            Quality::Blue => 0.30,
+        };
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 2, false);
         for &e in ts.as_slice() {
-            sim.phys_hit_t(u, e, 0.30, 0.0, gj_bonus, from_jinfan);
+            sim.phys_hit_t(u, e, rate, 0.0, gj_bonus, from_jinfan);
             sim.apply_dot(u, e, DotType::ShangSun, 1);
         }
     }
 }
 
-/// 【铁胎弓】主动 43%: 获12%武力增伤1回合，并对随机1敌武力攻击(75%，受武力)
+/// 【铁胎弓】主动 43%/升紫48%/升橙60%: 获12%/14%/16.8%武力增伤1回合，并对随机1敌武力攻击(75%/87%/106%，受武力)
 pub struct TieTaiGong;
 impl TreasureBehavior for TieTaiGong {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, from_jinfan: bool) {
+        let (buff, rate) = match tq(sim, TreasureId::TieTaiGong) {
+            Quality::Orange => (0.168, 1.06),
+            Quality::Purple => (0.14, 0.87),
+            Quality::Blue => (0.12, 0.75),
+        };
         let dur1 = sim.ad(1);
-        sim.um(u).add_temp(BuffKind::PhysDmgUp, 0.12, dur1);
+        sim.um(u).add_temp(BuffKind::PhysDmgUp, buff, dur1);
         let es = sim.enemies(u);
         let e = sim.rng.choose(es.as_slice());
-        sim.phys_hit_t(u, e, 0.75, 0.0, gj_bonus, from_jinfan);
+        sim.phys_hit_t(u, e, rate, 0.0, gj_bonus, from_jinfan);
     }
 }
 
@@ -449,24 +485,34 @@ impl TreasureBehavior for ShuangRenKuangJian {
     }
 }
 
-/// 【书法九势】主动 43%: 对敌全体智力攻击(78.4%，受智力)，40%挂28%承疗减少1回合
+/// 【书法九势】主动 43%/升橙50%: 对敌全体智力攻击(78.4%/升橙93%，受智力)，40%挂28%/升橙33.5%承疗减少1回合
 pub struct ShuFaJiuShi;
 impl TreasureBehavior for ShuFaJiuShi {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, _from_jinfan: bool) {
+        let (rate, deb) = if tq(sim, TreasureId::ShuFaJiuShi) == Quality::Orange {
+            (0.93, 0.335)
+        } else {
+            (0.784, 0.28)
+        };
         let es = sim.enemies(u);
         for &e in es.as_slice() {
-            sim.int_hit_t(u, e, 0.784, 0.0, gj_bonus);
+            sim.int_hit_t(u, e, rate, 0.0, gj_bonus);
             if sim.u(e).alive() && sim.rng.random() < 0.40 {
-                sim.apply_nonctrl_debuff(u, e, BuffKind::HealInDebuff, 0.28, 1);
+                sim.apply_nonctrl_debuff(u, e, BuffKind::HealInDebuff, deb, 1);
             }
         }
     }
 }
 
-/// 【左氏春秋】主动 51%: 随机2敌8.96%免伤减少(受智力)1回合，并智力攻击(56%，受智力)
+/// 【左氏春秋】主动 51%/升橙60%: 随机2敌8.96%/升橙11.2%免伤减少(受智力)1回合，并智力攻击(56%/升橙70%，受智力)
 pub struct ZuoShiChunQiu;
 impl TreasureBehavior for ZuoShiChunQiu {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, _from_jinfan: bool) {
+        let (deb_base, rate) = if tq(sim, TreasureId::ZuoShiChunQiu) == Quality::Orange {
+            (0.112, 0.70)
+        } else {
+            (0.0896, 0.56)
+        };
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 2, false);
         let u_int = sim.u(u).intel();
@@ -475,65 +521,80 @@ impl TreasureBehavior for ZuoShiChunQiu {
                 u,
                 e,
                 BuffKind::DmgDownDebuff,
-                0.0896 * (1.0 + u_int / 765.0),
+                deb_base * (1.0 + u_int / 765.0),
                 1,
             );
-            sim.int_hit_t(u, e, 0.56, 0.0, gj_bonus);
+            sim.int_hit_t(u, e, rate, 0.0, gj_bonus);
         }
     }
 }
 
-/// 【战国策】主动 43%: 准备1回合，获10先攻2回合，对处控制下敌方智力攻击(250%，受智力)
+/// 【战国策】主动 43%/升橙50%: 准备1回合，获10/升橙13.4先攻2回合，对处控制下敌方智力攻击(250%/升橙335%，受智力)
 pub struct ZhanGuoCe;
 impl TreasureBehavior for ZhanGuoCe {
     const IS_PREP: bool = true;
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, _from_jinfan: bool) {
+        let (spd, rate) = if tq(sim, TreasureId::ZhanGuoCe) == Quality::Orange {
+            (13.4, 3.35)
+        } else {
+            (10.0, 2.50)
+        };
         let dur2 = sim.ad(2);
-        sim.um(u).add_temp(BuffKind::SpdFlat, 10.0, dur2);
+        sim.um(u).add_temp(BuffKind::SpdFlat, spd, dur2);
         let es = sim.enemies(u);
         for &e in es.as_slice() {
             if sim.u(e).is_controlled() {
-                sim.int_hit_t(u, e, 2.50, 0.0, gj_bonus);
+                sim.int_hit_t(u, e, rate, 0.0, gj_bonus);
             }
         }
     }
 }
 
-/// 【玄白棋子】主动 43%: 50%对随机2敌智力攻击(133%，受智力)；50%为随机2友恢复伤兵(166.2%，受智力)
+/// 【玄白棋子】主动 43%/升橙50%: 50%对随机2敌智力攻击(133%/升橙162%，受智力)；50%为随机2友恢复伤兵(166.2%/升橙205%，受智力)
 pub struct XuanBaiQiZi;
 impl TreasureBehavior for XuanBaiQiZi {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, _from_jinfan: bool) {
+        let (dmg_r, heal_r) = if tq(sim, TreasureId::XuanBaiQiZi) == Quality::Orange {
+            (1.62, 2.05)
+        } else {
+            (1.33, 1.662)
+        };
         if sim.rng.random() < 0.50 {
             let es = sim.enemies(u);
             let ts = sim.pick_targets(u, es, 2, false);
             for &e in ts.as_slice() {
-                sim.int_hit_t(u, e, 1.33, 0.0, gj_bonus);
+                sim.int_hit_t(u, e, dmg_r, 0.0, gj_bonus);
             }
         } else {
             let al = sim.allies(u);
             let mut dst = [URef { side: 0, idx: 0 }; 2];
             let cnt = sim.rng.sample_copy(al.as_slice(), 2, &mut dst);
             for i in 0..cnt {
-                sim.apply_heal(u, dst[i], 1.662, StatType::Int, false, 0.0);
+                sim.apply_heal(u, dst[i], heal_r, StatType::Int, false, 0.0);
             }
         }
     }
 }
 
-/// 【尚书】主动 36%: 对随机2敌智力攻击(50%，受智力)并挂10%智力增伤减少(受智力)1回合
+/// 【尚书】主动 36%/升紫40%/升橙50%: 对随机2敌智力攻击(50%/58%/70%，受智力)并挂10%/12%/15%智力增伤减少(受智力)1回合
 pub struct ShangShu;
 impl TreasureBehavior for ShangShu {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, _from_jinfan: bool) {
+        let (rate, deb_base) = match tq(sim, TreasureId::ShangShu) {
+            Quality::Orange => (0.70, 0.15),
+            Quality::Purple => (0.58, 0.12),
+            Quality::Blue => (0.50, 0.10),
+        };
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 2, false);
         let u_int = sim.u(u).intel();
         for &e in ts.as_slice() {
-            sim.int_hit_t(u, e, 0.50, 0.0, gj_bonus);
+            sim.int_hit_t(u, e, rate, 0.0, gj_bonus);
             sim.apply_nonctrl_debuff(
                 u,
                 e,
                 BuffKind::IntDmgUpDebuff,
-                0.10 * (1.0 + u_int / 500.0),
+                deb_base * (1.0 + u_int / 500.0),
                 1,
             );
         }
@@ -769,7 +830,7 @@ impl TreasureBehavior for ZhiRenCaoMa {
     }
 }
 
-/// 【明月珰】主动 26.2%: 分别使敌方1男1女陷入失策1回合
+/// 【明月珰】主动 38%/升橙59%: 分别使敌方1男1女陷入失策1回合
 pub struct MingYueDang;
 impl TreasureBehavior for MingYueDang {
     fn exec_active(sim: &mut BattleSim, u: URef, _gj_bonus: f64, _from_jinfan: bool) {
@@ -794,7 +855,7 @@ impl TreasureBehavior for MingYueDang {
     }
 }
 
-/// 【缚将索】主动 28%: 使武力最高敌方陷入怯战1回合
+/// 【缚将索】主动 28%/升紫35%/升橙50%: 使武力最高敌方陷入怯战1回合
 pub struct FuJiangSuo;
 impl TreasureBehavior for FuJiangSuo {
     fn exec_active(sim: &mut BattleSim, u: URef, _gj_bonus: f64, _from_jinfan: bool) {
@@ -892,28 +953,38 @@ impl TreasureBehavior for MaFeiSan {
     }
 }
 
-/// 【诗经】主动 43%: 为伤兵最多2友恢复伤兵(121.8%，受智力)
+/// 【诗经】主动 43%/升橙50%: 为伤兵最多2友恢复伤兵(121.8%/升橙148%，受智力)
 pub struct ShiJing;
 impl TreasureBehavior for ShiJing {
     fn exec_active(sim: &mut BattleSim, u: URef, _gj_bonus: f64, _from_jinfan: bool) {
+        let hr = if tq(sim, TreasureId::ShiJing) == Quality::Orange {
+            1.48
+        } else {
+            1.218
+        };
         let al = sim.allies(u);
         let mut al_s = al;
         sim.sort_pool_desc(&mut al_s, |x| x.wounded);
         for &a in al_s.as_slice().iter().take(2) {
-            sim.apply_heal(u, a, 1.218, StatType::Int, false, 0.0);
+            sim.apply_heal(u, a, hr, StatType::Int, false, 0.0);
         }
     }
 }
 
-/// 【青铜爵】主动 32.5%: 为随机2友恢复伤兵(100%，受智力)
+/// 【青铜爵】主动 32.5%/升紫36%/升橙45%: 为随机2友恢复伤兵(100%/116%/140%，受智力)
 pub struct QingTongJue;
 impl TreasureBehavior for QingTongJue {
     fn exec_active(sim: &mut BattleSim, u: URef, _gj_bonus: f64, _from_jinfan: bool) {
+        let hr = match tq(sim, TreasureId::QingTongJue) {
+            Quality::Orange => 1.40,
+            Quality::Purple => 1.16,
+            Quality::Blue => 1.00,
+        };
         let al = sim.allies(u);
         let mut dst = [URef { side: 0, idx: 0 }; 2];
         let cnt = sim.rng.sample_copy(al.as_slice(), 2, &mut dst);
         for i in 0..cnt {
-            sim.apply_heal(u, dst[i], 1.00, StatType::Int, false, 0.0);
+            sim.apply_heal(u, dst[i], hr, StatType::Int, false, 0.0);
         }
     }
 }

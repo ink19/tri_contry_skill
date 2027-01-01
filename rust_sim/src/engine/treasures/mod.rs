@@ -11,8 +11,13 @@ pub mod passive;
 pub mod pursuit;
 
 use crate::engine::{BattleSim, DmgParams, Pool, URef, Unit};
-use crate::ids::TreasureId;
+use crate::ids::{Quality, TreasureId};
 use behavior::TreasureBehavior;
+
+#[inline]
+pub(super) fn tq(sim: &BattleSim, tid: TreasureId) -> Quality {
+    sim.data.treasure(tid).cur_quality
+}
 
 macro_rules! dispatch_treasure {
     ($tid:expr, $method:ident ( $($arg:expr),* ), default = $def:expr) => {

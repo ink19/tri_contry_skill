@@ -2,7 +2,9 @@
 
 use super::behavior::HeroBehavior;
 use crate::engine::{BattleSim, DmgParams, Pool, URef, Unit};
-use crate::ids::{BuffKind, CtrlType, DmgType, DotType, Faction, Gender, HeroId, Pos, StatType, Troop};
+use crate::ids::{
+    BuffKind, CtrlType, DmgType, DotType, Faction, Gender, HeroId, Pos, Quality, StatType, Troop,
+};
 
 /// 【吕布】自带:红锦百花袍 (sk1=辕门射戟, sk2=虎牢神威)
 pub struct LvBu;
@@ -607,43 +609,57 @@ impl HeroBehavior for YanLiang {
     }
 }
 
-/// 【张鲁】自带:天师冠 (sk1=)
+/// 【张鲁】自带:天师冠 (sk1=) 紫/升橙: 施疗+5%/8%, 恢复率100%/160%
 pub struct ZhangLu;
 impl HeroBehavior for ZhangLu {
     fn on_pursuit_innate(sim: &mut BattleSim, u: URef, p_mod: f64, _force_pursuit: bool) {
         if sim.rng.random() < (0.20 + p_mod).max(0.05) {
-            sim.um(u).heal_out_perm += 0.05;
+            let is_org = sim.u(u).quality == Quality::Orange;
+            let (ho, hr) = if is_org { (0.08, 1.60) } else { (0.05, 1.00) };
+            sim.um(u).heal_out_perm += ho;
             let mut al_now = sim.allies(u);
             sim.sort_pool_asc(&mut al_now, |x| x.hp_ratio());
             for &a in al_now.as_slice().iter().take(2) {
-                sim.apply_heal(u, a, 1.00, StatType::Int, false, 0.0);
+                sim.apply_heal(u, a, hr, StatType::Int, false, 0.0);
             }
         }
     }
 }
 
-/// 【管亥】自带:棘皮铠 (sk1=)
+/// 【管亥】自带:棘皮铠 (sk1=) 紫/升橙: 连击+25%/50%, 兵力招降+20%/40%
 pub struct GuanHai;
 impl HeroBehavior for GuanHai {
     fn prebattle(sim: &mut BattleSim, u: URef) {
+        let is_org = sim.u(u).quality == Quality::Orange;
         let uu = sim.um(u);
-        uu.combo_perm += 0.25;
-        uu.lifesteal_phys_perm += 0.20;
+        if is_org {
+            uu.combo_perm += 0.50;
+            uu.lifesteal_phys_perm += 0.40;
+        } else {
+            uu.combo_perm += 0.25;
+            uu.lifesteal_phys_perm += 0.20;
+        }
     }
 }
 
-/// 【高览】自带:裂胆槊 (sk1=)
+/// 【高览】自带:裂胆槊 (sk1=) 紫/升橙: 武力+15%/25.5%, 武力增伤+20%/34%, 智力免伤-15%
 pub struct GaoLan;
 impl HeroBehavior for GaoLan {
     fn prebattle(sim: &mut BattleSim, u: URef) {
+        let is_org = sim.u(u).quality == Quality::Orange;
         let uu = sim.um(u);
-        uu.base_atk *= 1.15;
-        uu.phys_dmg_up_perm += 0.20;
+        if is_org {
+            uu.base_atk *= 1.255;
+            uu.phys_dmg_up_perm += 0.34;
+        } else {
+            uu.base_atk *= 1.15;
+            uu.phys_dmg_up_perm += 0.20;
+        }
         uu.int_dmg_down_perm -= 0.15;
     }
 }
 
-/// 【审配】自带:蝶形佩 (sk1=)
+/// 【审配】自带:蝶形佩 (sk1=) 紫/升橙: 武力免伤30%/75%(受统率), 援护20%/26.5%
 pub struct ShenPei;
 impl HeroBehavior for ShenPei {
     #[inline]
@@ -652,9 +668,11 @@ impl HeroBehavior for ShenPei {
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
+        let is_org = sim.u(u).quality == Quality::Orange;
+        let (dr_base, aid_per) = if is_org { (0.75, 0.265) } else { (0.30, 0.20) };
         let es = sim.enemies(u);
         let dur1 = sim.ad(1);
-        let dr = 0.30 * (1.0 + sim.u(u).defense() / 500.0);
+        let dr = dr_base * (1.0 + sim.u(u).defense() / 500.0);
         sim.um(u).add_temp(BuffKind::PhysDmgDown, dr, dur1);
         let ur = sim.u(u).hp_ratio();
         let cnt = es
@@ -664,12 +682,12 @@ impl HeroBehavior for ShenPei {
             .count();
         if cnt > 0 {
             sim.um(u)
-                .add_temp(BuffKind::AidChance, 0.20 * (cnt as f64), dur1);
+                .add_temp(BuffKind::AidChance, aid_per * (cnt as f64), dur1);
         }
     }
 }
 
-/// 【张燕】自带:飞燕刀 (sk1=)
+/// 【张燕】自带:飞燕刀 (sk1=) 紫/升橙: 伤害率100%/220%(控制或妖术+50%)
 pub struct ZhangYan;
 impl HeroBehavior for ZhangYan {
     #[inline]
@@ -678,20 +696,25 @@ impl HeroBehavior for ZhangYan {
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
+        let base_r = if sim.u(u).quality == Quality::Orange {
+            2.20
+        } else {
+            1.00
+        };
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 2, false);
         for &e in ts.as_slice() {
             let r = if sim.u(e).is_controlled() || sim.u(e).has_dot_type(DotType::YaoShu) {
-                1.50
+                base_r * 1.50
             } else {
-                1.00
+                base_r
             };
             sim.deal_damage(u, e, r, DmgParams::innate(DmgType::Phys));
         }
     }
 }
 
-/// 【胡车儿】自带:双环流星锤 (sk1=)
+/// 【胡车儿】自带:双环流星锤 (sk1=) 蓝/升橙: 夺取武智8/29.5(受武力)
 pub struct HuCheEr;
 impl HeroBehavior for HuCheEr {
     #[inline]
@@ -700,11 +723,16 @@ impl HeroBehavior for HuCheEr {
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
+        let base_v = if sim.u(u).quality == Quality::Orange {
+            29.5
+        } else {
+            8.0
+        };
         let es = sim.enemies(u);
         let al = sim.allies(u);
         let dur2 = sim.ad(2);
         let e = sim.rng.choose(es.as_slice());
-        let v = 8.0 * (1.0 + sim.u(u).atk() / 400.0);
+        let v = base_v * (1.0 + sim.u(u).atk() / 400.0);
         sim.apply_nonctrl_debuff(u, e, BuffKind::AtkDebuff, v, 2);
         sim.apply_nonctrl_debuff(u, e, BuffKind::IntDebuff, v, 2);
         if let Some(ta) = sim.max_by_key(al, |x| x.atk()) {

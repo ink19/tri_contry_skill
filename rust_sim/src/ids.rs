@@ -95,6 +95,43 @@ pub enum Gender {
     F = 1,
 }
 
+#[derive(Copy, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[repr(u8)]
+pub enum Quality {
+    Blue = 2,   // 良将(蓝) / 普通(蓝)
+    Purple = 3, // 上将(紫) / 珍贵(紫)
+    Orange = 4, // 名将(橙) / 稀世(橙)
+}
+
+impl Quality {
+    pub fn from_str(s: &str) -> Option<Self> {
+        match s.trim() {
+            "蓝" | "良将(蓝)" | "普通(蓝)" | "blue" | "Blue" => Some(Self::Blue),
+            "紫" | "上将(紫)" | "珍贵(紫)" | "purple" | "Purple" => Some(Self::Purple),
+            "橙" | "金" | "名将(橙)" | "稀世(橙)" | "orange" | "Orange" | "gold" | "Gold" => {
+                Some(Self::Orange)
+            }
+            _ => None,
+        }
+    }
+
+    #[allow(dead_code)]
+    #[inline]
+    pub fn as_zh(self) -> &'static str {
+        match self {
+            Self::Blue => "蓝",
+            Self::Purple => "紫",
+            Self::Orange => "橙",
+        }
+    }
+
+    #[allow(dead_code)]
+    #[inline]
+    pub fn is_orange(self) -> bool {
+        self == Self::Orange
+    }
+}
+
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum TreasureType {

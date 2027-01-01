@@ -2,7 +2,9 @@
 
 use super::behavior::HeroBehavior;
 use crate::engine::{BattleSim, DmgParams, Pool, URef, Unit};
-use crate::ids::{BuffKind, CtrlType, DmgType, DotType, Faction, HeroId, Pos, StatType, TreasureId};
+use crate::ids::{
+    BuffKind, CtrlType, DmgType, DotType, Faction, HeroId, Pos, Quality, StatType, TreasureId,
+};
 
 /// 【曹操】自带:青衿氅 (sk1=横槊赋诗, sk2=奉天令臣)
 pub struct CaoCao;
@@ -274,15 +276,17 @@ impl HeroBehavior for DengAi {
     }
 }
 
-/// 【李典】自带:愍侯剑 (sk1=)
+/// 【李典】自带:愍侯剑 (sk1=) 紫/升橙: 武力+16/30.5(受统率), 兵力招降+8%/15.2%(受统率)
 pub struct LiDian;
 impl HeroBehavior for LiDian {
     fn prebattle(sim: &mut BattleSim, u: URef) {
         let side = u.side;
+        let is_org = sim.u(u).quality == Quality::Orange;
         let sc = 1.0 + sim.u(u).defense() / 500.0;
+        let (atk_b, ls_b) = if is_org { (30.5, 0.152) } else { (16.0, 0.08) };
         for a in &mut sim.teams[side] {
-            a.perm_atk += 16.0 * sc;
-            a.lifesteal_phys_perm += 0.08 * sc;
+            a.perm_atk += atk_b * sc;
+            a.lifesteal_phys_perm += ls_b * sc;
         }
     }
 }
@@ -641,18 +645,20 @@ impl HeroBehavior for ZhangChunHua {
     }
 }
 
-/// 【乐进】自带:贯石枪 (sk1=)
+/// 【乐进】自带:贯石枪 (sk1=) 紫/升橙: 伤害率85%/240%, 失策概率75%/100%
 pub struct LeJin;
 impl HeroBehavior for LeJin {
     fn on_start_turn(sim: &mut BattleSim, u: URef, _units: Pool, turn: i8) {
         if turn <= 4 {
+            let is_org = sim.u(u).quality == Quality::Orange;
+            let (rate, ctrl_p) = if is_org { (2.40, 1.00) } else { (0.85, 0.75) };
             let es = sim.enemies(u);
             if !es.is_empty() {
                 let ts = sim.pick_targets(u, es, 1, true);
                 if !ts.is_empty() {
                     let e = ts.items[0];
-                    sim.deal_damage(u, e, 0.85, DmgParams::innate(DmgType::Phys));
-                    if sim.u(e).alive() && sim.rng.random() < 0.75 {
+                    sim.deal_damage(u, e, rate, DmgParams::innate(DmgType::Phys));
+                    if sim.u(e).alive() && sim.rng.random() < ctrl_p {
                         sim.apply_ctrl(u, e, CtrlType::ShiCe, 1);
                     }
                 }
@@ -661,7 +667,7 @@ impl HeroBehavior for LeJin {
     }
 }
 
-/// 【曹洪】自带:赎龙盔 (sk1=)
+/// 【曹洪】自带:赎龙盔 (sk1=) 紫/升橙: 援护65%/98%, 盾甲80%/144%
 pub struct CaoHong;
 impl HeroBehavior for CaoHong {
     #[inline]
@@ -670,15 +676,17 @@ impl HeroBehavior for CaoHong {
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
+        let is_org = sim.u(u).quality == Quality::Orange;
+        let (aid, sh) = if is_org { (0.98, 1.44) } else { (0.65, 0.80) };
         let dur2 = sim.ad(2);
         let uu = sim.um(u);
-        uu.add_temp(BuffKind::AidChance, 0.65, dur2);
-        uu.shield += uu.max_hp * 0.80;
+        uu.add_temp(BuffKind::AidChance, aid, dur2);
+        uu.shield += uu.max_hp * sh;
         uu.shield_turns = uu.shield_turns.max(dur2);
     }
 }
 
-/// 【曹彰】自带:朔风烈弓 (sk1=)
+/// 【曹彰】自带:朔风烈弓 (sk1=) 紫/升橙: 伤害率90%/205%, 怯战概率65%/100%
 pub struct CaoZhang;
 impl HeroBehavior for CaoZhang {
     #[inline]
@@ -687,18 +695,20 @@ impl HeroBehavior for CaoZhang {
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
+        let is_org = sim.u(u).quality == Quality::Orange;
+        let (rate, ctrl_p) = if is_org { (2.05, 1.00) } else { (0.90, 0.65) };
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 2, false);
         for &e in ts.as_slice() {
-            sim.deal_damage(u, e, 0.90, DmgParams::innate(DmgType::Phys));
-            if sim.u(e).alive() && sim.rng.random() < 0.65 {
+            sim.deal_damage(u, e, rate, DmgParams::innate(DmgType::Phys));
+            if sim.u(e).alive() && sim.rng.random() < ctrl_p {
                 sim.apply_ctrl(u, e, CtrlType::QieZhan, 1);
             }
         }
     }
 }
 
-/// 【牛金】自带:断马刀 (sk1=)
+/// 【牛金】自带:断马刀 (sk1=) 蓝/升橙: 伤害率120%/500%
 pub struct NiuJin;
 impl HeroBehavior for NiuJin {
     #[inline]
@@ -707,15 +717,20 @@ impl HeroBehavior for NiuJin {
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
+        let rate = if sim.u(u).quality == Quality::Orange {
+            5.00
+        } else {
+            1.20
+        };
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 1, true);
         if !ts.is_empty() {
-            sim.deal_damage(u, ts.items[0], 1.20, DmgParams::innate(DmgType::Phys));
+            sim.deal_damage(u, ts.items[0], rate, DmgParams::innate(DmgType::Phys));
         }
     }
 }
 
-/// 【陈群】自带:魏律 (sk1=)
+/// 【陈群】自带:魏律 (sk1=) 紫/升橙: 恢复率60%/114%, 抵御1/2层
 pub struct ChenQun;
 impl HeroBehavior for ChenQun {
     #[inline]
@@ -724,14 +739,16 @@ impl HeroBehavior for ChenQun {
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
+        let is_org = sim.u(u).quality == Quality::Orange;
+        let (heal_rate, stacks) = if is_org { (1.14, 2) } else { (0.60, 1) };
         let al = sim.allies(u);
         let dur1 = sim.ad(1);
         let mut dst = [URef { side: 0, idx: 0 }; 2];
         let cnt = sim.rng.sample_copy(al.as_slice(), 2, &mut dst);
         for i in 0..cnt {
-            sim.apply_heal(u, dst[i], 0.60, StatType::Int, false, 0.0);
+            sim.apply_heal(u, dst[i], heal_rate, StatType::Int, false, 0.0);
             let au = sim.um(dst[i]);
-            au.resist_stacks += 1;
+            au.resist_stacks += stacks;
             au.resist_turns = au.resist_turns.max(dur1);
         }
     }

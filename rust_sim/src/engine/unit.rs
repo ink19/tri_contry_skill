@@ -1,6 +1,7 @@
 use crate::data::{GameData, TAG_GUAN, TAG_SUN, TAG_XIANREN};
 use crate::ids::{
-    BuffKind, CtrlType, DotType, Faction, Gender, HeroId, LianhuanMode, Pos, TreasureId, Troop,
+    BuffKind, CtrlType, DotType, Faction, Gender, HeroId, LianhuanMode, Pos, Quality, TreasureId,
+    Troop,
 };
 use serde::{Deserialize, Serialize};
 
@@ -20,6 +21,7 @@ pub struct UnitSpec {
     pub red_override: Option<u8>,
     pub level_override: Option<u8>,
     pub troops_override: Option<f64>,
+    pub quality_override: Option<Quality>,
 }
 
 impl UnitSpec {
@@ -42,12 +44,20 @@ impl UnitSpec {
             red_override: None,
             level_override: None,
             troops_override: None,
+            quality_override: None,
         }
     }
 
     #[inline]
     pub fn with_red(mut self, red: u8) -> Self {
         self.red_override = Some(red);
+        self
+    }
+
+    #[allow(dead_code)]
+    #[inline]
+    pub fn with_quality(mut self, q: Quality) -> Self {
+        self.quality_override = Some(q);
         self
     }
 
@@ -64,6 +74,7 @@ impl UnitSpec {
             red_override: self.red_override,
             level_override: self.level_override,
             troops_override: self.troops_override,
+            quality_override: self.quality_override,
         }
     }
 
@@ -96,6 +107,7 @@ impl UnitSpec {
             red_override: j.red_override,
             level_override: j.level_override,
             troops_override: j.troops_override,
+            quality_override: j.quality_override,
         })
     }
 }
@@ -110,6 +122,8 @@ pub struct UnitSpecJson {
     pub red_override: Option<u8>,
     pub level_override: Option<u8>,
     pub troops_override: Option<f64>,
+    #[serde(default)]
+    pub quality_override: Option<Quality>,
 }
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
@@ -186,6 +200,7 @@ pub struct Unit {
     pub idx: usize,
     pub pos: Pos,
     pub troop: Troop,
+    pub quality: Quality,
     /// Effective skill index: 0 = no orange skill, 1 = sk1, 2 = sk2
     pub sk: u8,
     pub treasures: [TreasureId; 2],
@@ -642,6 +657,11 @@ pub fn build_unit(spec: &UnitSpec, data: &GameData, side: usize, idx: usize) -> 
     let h = data.hero(spec.hero);
     let lvl = spec.level_override.unwrap_or(h.sim_level) as f64;
     let red = spec.red_override.unwrap_or(h.red) as f64;
+    let quality = spec
+        .quality_override
+        .unwrap_or(h.cur_quality)
+        .max(h.initial_quality);
+    let panel = h.panel_for_quality(quality);
     let troop = if h.has_troop(spec.troop) {
         spec.troop
     } else {
@@ -658,19 +678,19 @@ pub fn build_unit(spec: &UnitSpec, data: &GameData, side: usize, idx: usize) -> 
     // 热更包 v1.0.7.278 真实1级基础四维 + 科技/城建/爵位平值拟合（对齐战报4&5非主属性+40与原伤害公式均值尺度）
     let tech = 40.0;
     let tech_spd = 30.0;
-    let (mut b_atk, mut b_int, mut b_def, b_spd) = if h.b_atk > 0.0 {
+    let (mut b_atk, mut b_int, mut b_def, b_spd) = if panel.b_atk > 0.0 {
         (
-            h.b_atk + (lvl - 1.0) * h.g_atk + tech,
-            h.b_int + (lvl - 1.0) * h.g_int + tech,
-            h.b_def + (lvl - 1.0) * h.g_def + tech,
-            h.b_spd + (lvl - 1.0) * h.g_spd + tech_spd,
+            panel.b_atk + (lvl - 1.0) * panel.g_atk + tech,
+            panel.b_int + (lvl - 1.0) * panel.g_int + tech,
+            panel.b_def + (lvl - 1.0) * panel.g_def + tech,
+            panel.b_spd + (lvl - 1.0) * panel.g_spd + tech_spd,
         )
     } else {
         (
-            58.0 + 22.0 * h.g_atk + (lvl - 1.0) * h.g_atk + 20.0,
-            58.0 + 22.0 * h.g_int + (lvl - 1.0) * h.g_int + 20.0,
-            58.0 + 22.0 * h.g_def + (lvl - 1.0) * h.g_def + 20.0,
-            42.0 + 18.0 * h.g_spd + (lvl - 1.0) * h.g_spd + 20.0,
+            58.0 + 22.0 * panel.g_atk + (lvl - 1.0) * panel.g_atk + 20.0,
+            58.0 + 22.0 * panel.g_int + (lvl - 1.0) * panel.g_int + 20.0,
+            58.0 + 22.0 * panel.g_def + (lvl - 1.0) * panel.g_def + 20.0,
+            42.0 + 18.0 * panel.g_spd + (lvl - 1.0) * panel.g_spd + 20.0,
         )
     };
 
@@ -682,10 +702,10 @@ pub fn build_unit(spec: &UnitSpec, data: &GameData, side: usize, idx: usize) -> 
     } else if h.role.contains("武力") {
         b_atk += free_pts;
     } else {
-        let m = h.g_atk.max(h.g_int).max(h.g_def);
-        if m == h.g_int {
+        let m = panel.g_atk.max(panel.g_int).max(panel.g_def);
+        if m == panel.g_int {
             b_int += free_pts;
-        } else if m == h.g_def {
+        } else if m == panel.g_def {
             b_def += free_pts;
         } else {
             b_atk += free_pts;
@@ -710,6 +730,7 @@ pub fn build_unit(spec: &UnitSpec, data: &GameData, side: usize, idx: usize) -> 
         idx,
         pos: spec.pos,
         troop,
+        quality,
         sk,
         treasures: spec.treasures,
         treasure_len: spec.treasure_len,

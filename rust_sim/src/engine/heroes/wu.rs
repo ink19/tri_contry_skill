@@ -2,7 +2,7 @@
 
 use super::behavior::HeroBehavior;
 use crate::engine::{BattleSim, DmgParams, Pool, URef, Unit};
-use crate::ids::{BuffKind, CtrlType, DmgType, DotType, Faction, Gender, Pos, StatType};
+use crate::ids::{BuffKind, CtrlType, DmgType, DotType, Faction, Gender, Pos, Quality, StatType};
 
 /// 【孙坚】自带:烈虎披风 (sk1=吴室雄风, sk2=魂佑江东)
 pub struct SunJian;
@@ -683,31 +683,39 @@ impl HeroBehavior for ZhangZhao {
     }
 }
 
-/// 【徐盛】自带:断江刀 (sk1=)
+/// 【徐盛】自带:断江刀 (sk1=) 紫/升橙: 武力+5/10(受武力), 增伤+4%/8%(受武力)
 pub struct XuSheng;
 impl HeroBehavior for XuSheng {
     fn on_before_normal_attack_ally(sim: &mut BattleSim, xs: URef, u: URef) {
+        let is_org = sim.u(xs).quality == Quality::Orange;
+        let (atk_b, dmg_b) = if is_org { (10.0, 0.08) } else { (5.0, 0.04) };
         let sc = 1.0 + sim.u(xs).atk() / 400.0;
         if sim.rng.random() < 0.50 {
-            sim.um(u).add_temp(BuffKind::AtkFlat, 5.0 * sc, 1);
+            sim.um(u).add_temp(BuffKind::AtkFlat, atk_b * sc, 1);
         }
         if sim.rng.random() < 0.50 {
-            sim.um(u).add_temp(BuffKind::DmgUp, 0.04 * sc, 1);
+            sim.um(u).add_temp(BuffKind::DmgUp, dmg_b * sc, 1);
         }
     }
 }
 
-/// 【丁奉】自带:裁江刀 (sk1=)
+/// 【丁奉】自带:裁江刀 (sk1=) 紫/升橙: 连击+20%/40%, 普攻系数+15%/37.5%
 pub struct DingFeng;
 impl HeroBehavior for DingFeng {
     fn prebattle(sim: &mut BattleSim, u: URef) {
+        let is_org = sim.u(u).quality == Quality::Orange;
         let uu = sim.um(u);
-        uu.combo_perm += 0.20;
-        uu.atk_coeff_bonus += 0.15;
+        if is_org {
+            uu.combo_perm += 0.40;
+            uu.atk_coeff_bonus += 0.375;
+        } else {
+            uu.combo_perm += 0.20;
+            uu.atk_coeff_bonus += 0.15;
+        }
     }
 }
 
-/// 【凌操】自带:贯鳞枪 (sk1=)
+/// 【凌操】自带:贯鳞枪 (sk1=) 紫/升橙: 伤害率40%/94%
 pub struct LingCao;
 impl HeroBehavior for LingCao {
     #[inline]
@@ -716,12 +724,17 @@ impl HeroBehavior for LingCao {
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
+        let rate = if sim.u(u).quality == Quality::Orange {
+            0.94
+        } else {
+            0.40
+        };
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 2, false);
         for &e in ts.as_slice() {
-            sim.deal_damage(u, e, 0.40, DmgParams::innate(DmgType::Phys));
+            sim.deal_damage(u, e, rate, DmgParams::innate(DmgType::Phys));
             if sim.u(e).alive() {
-                sim.deal_damage(u, e, 0.40, DmgParams::innate(DmgType::Int));
+                sim.deal_damage(u, e, rate, DmgParams::innate(DmgType::Int));
             }
             if sim.u(e).alive()
                 && (sim.u(u).atk() > sim.u(e).atk() || sim.u(u).intel() > sim.u(e).intel())
@@ -731,13 +744,13 @@ impl HeroBehavior for LingCao {
                 } else {
                     DmgType::Int
                 };
-                sim.deal_damage(u, e, 0.40, DmgParams::innate(dt));
+                sim.deal_damage(u, e, rate, DmgParams::innate(dt));
             }
         }
     }
 }
 
-/// 【韩当】自带:解烦兜鍪 (sk1=)
+/// 【韩当】自带:解烦兜鍪 (sk1=) 紫/升橙: 武力暴击25%/37.5%, 伤害率280%/560%
 pub struct HanDang;
 impl HeroBehavior for HanDang {
     #[inline]
@@ -746,17 +759,19 @@ impl HeroBehavior for HanDang {
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
+        let is_org = sim.u(u).quality == Quality::Orange;
+        let (crit, rate) = if is_org { (0.375, 5.60) } else { (0.25, 2.80) };
         let es = sim.enemies(u);
         let dur2 = sim.ad(2);
-        sim.um(u).add_temp(BuffKind::PhysCrit, 0.25, dur2);
+        sim.um(u).add_temp(BuffKind::PhysCrit, crit, dur2);
         let ts = sim.pick_targets(u, es, 1, true);
         if !ts.is_empty() {
-            sim.deal_damage(u, ts.items[0], 2.80, DmgParams::innate(DmgType::Phys));
+            sim.deal_damage(u, ts.items[0], rate, DmgParams::innate(DmgType::Phys));
         }
     }
 }
 
-/// 【潘璋】自带:固陵刀 (sk1=)
+/// 【潘璋】自带:固陵刀 (sk1=) 蓝/升橙: 夺取武统5%/21.5%, 伤害率35%/158%(额外受统率)
 pub struct PanZhang;
 impl HeroBehavior for PanZhang {
     #[inline]
@@ -765,19 +780,21 @@ impl HeroBehavior for PanZhang {
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
+        let is_org = sim.u(u).quality == Quality::Orange;
+        let (steal, rate_base) = if is_org { (0.215, 1.58) } else { (0.05, 0.35) };
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 1, true);
         if !ts.is_empty() {
             let e = ts.items[0];
-            sim.apply_nonctrl_debuff(u, e, BuffKind::AtkPctDebuff, 0.05, 1);
-            sim.apply_nonctrl_debuff(u, e, BuffKind::DefPctDebuff, 0.05, 1);
-            let r = 0.35 * (1.0 + sim.u(u).defense() / 500.0);
+            sim.apply_nonctrl_debuff(u, e, BuffKind::AtkPctDebuff, steal, 1);
+            sim.apply_nonctrl_debuff(u, e, BuffKind::DefPctDebuff, steal, 1);
+            let r = rate_base * (1.0 + sim.u(u).defense() / 500.0);
             sim.deal_damage(u, e, r, DmgParams::innate(DmgType::Phys));
         }
     }
 }
 
-/// 【诸葛瑾】自带:止戈珏 (sk1=)
+/// 【诸葛瑾】自带:止戈珏 (sk1=) 紫/升橙: 免伤增加6%(引擎含养晦拟合0.12)/39.5%
 pub struct ZhuGeJin;
 impl HeroBehavior for ZhuGeJin {
     #[inline]
@@ -786,10 +803,15 @@ impl HeroBehavior for ZhuGeJin {
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
+        let dr = if sim.u(u).quality == Quality::Orange {
+            0.395
+        } else {
+            0.12
+        };
         let al = sim.allies(u);
         let dur2 = sim.ad(2);
         if let Some(t) = sim.max_by_key(al, |x| x.wounded) {
-            sim.um(t).add_temp(BuffKind::DmgDown, 0.12, dur2);
+            sim.um(t).add_temp(BuffKind::DmgDown, dr, dur2);
         }
     }
 }

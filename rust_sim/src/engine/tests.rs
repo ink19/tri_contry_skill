@@ -1,7 +1,8 @@
 use super::*;
 use crate::data::GameData;
 use crate::ids::{
-    BuffKind, CtrlType, DmgType, DotType, HeroId, LianhuanMode, Pos, StatType, TreasureId, Troop,
+    BuffKind, CtrlType, DmgType, DotType, HeroId, LianhuanMode, Pos, Quality, StatType, TreasureId,
+    Troop,
 };
 use crate::rng::FastRng;
 use std::path::PathBuf;
@@ -25,6 +26,7 @@ fn plain_spec(hero: HeroId, pos: Pos, sk: u8, troop: Troop) -> UnitSpec {
         red_override: Some(1),
         level_override: Some(45),
         troops_override: Some(9500.0),
+        quality_override: None,
     }
 }
 
@@ -753,6 +755,159 @@ fn weizhigonggu_heals_on_phys_or_int_damage() {
     assert!(
         healed_count > 0 && healed_count < 60,
         "WeiZhiGongGu should probabilistically heal (~15%): healed {healed_count}/60"
+    );
+}
+
+#[test]
+fn initial_qualities_and_treasure_prob_table_loaded() {
+    let data = load_game_data();
+    assert_eq!(data.hero(HeroId::ZhaoYun).initial_quality, Quality::Orange);
+    assert_eq!(data.hero(HeroId::MaDai).initial_quality, Quality::Purple);
+    assert_eq!(data.hero(HeroId::NiuJin).initial_quality, Quality::Blue);
+    assert_eq!(data.hero(HeroId::NiuJin).cost, 1);
+
+    let myd = data.treasure(TreasureId::MingYueDang);
+    assert_eq!(myd.initial_quality, Quality::Purple);
+    assert!((myd.prob_by_q[Quality::Purple as usize] - 0.38).abs() < 1e-6);
+    assert!((myd.prob_by_q[Quality::Orange as usize] - 0.59).abs() < 1e-6);
+
+    let fjs = data.treasure(TreasureId::FuJiangSuo);
+    assert_eq!(fjs.initial_quality, Quality::Blue);
+    assert!((fjs.prob_by_q[Quality::Blue as usize] - 0.28).abs() < 1e-6);
+    assert!((fjs.prob_by_q[Quality::Purple as usize] - 0.35).abs() < 1e-6);
+    assert!((fjs.prob_by_q[Quality::Orange as usize] - 0.50).abs() < 1e-6);
+
+    // 马矟 (full_game) vs 马槊 (treasure_skills_113) alias matching
+    let ms = data.treasure(TreasureId::MaShuo);
+    assert_eq!(ms.initial_quality, Quality::Blue);
+    assert!((ms.prob_by_q[Quality::Orange as usize] - 1.0).abs() < 1e-6);
+}
+
+#[test]
+fn hero_promotion_updates_cost_stats_and_madai_skill() {
+    let mut data = load_game_data();
+    // 蓝→紫→橙：牛金御值 1 -> 2 -> 4，基础武力 66 -> 74 -> 82
+    assert_eq!(data.hero(HeroId::NiuJin).cost, 1);
+    data.set_hero_quality(HeroId::NiuJin, Quality::Purple);
+    assert_eq!(data.hero(HeroId::NiuJin).cost, 2);
+    assert!((data.hero(HeroId::NiuJin).b_atk - 74.0).abs() < 1e-6);
+    data.set_hero_quality(HeroId::NiuJin, Quality::Orange);
+    assert_eq!(data.hero(HeroId::NiuJin).cost, 4);
+    assert!((data.hero(HeroId::NiuJin).b_atk - 82.0).abs() < 1e-6);
+
+    // 紫将不可降级至蓝
+    data.set_hero_quality(HeroId::MaDai, Quality::Blue);
+    assert_eq!(data.hero(HeroId::MaDai).cur_quality, Quality::Purple);
+
+    // 马岱紫档 vs 升橙档：概率 40%->50%、连击 25%->35%、抵御 1->2
+    let t0_p = [
+        plain_spec(HeroId::MaDai, Pos::Back, 1, Troop::Qi),
+        plain_spec(HeroId::GuanPing, Pos::Front, 1, Troop::Qiang),
+        plain_spec(HeroId::MaLiang, Pos::Back, 1, Troop::Gong),
+    ];
+    let t0_o = [
+        plain_spec(HeroId::MaDai, Pos::Back, 1, Troop::Qi).with_quality(Quality::Orange),
+        plain_spec(HeroId::GuanPing, Pos::Front, 1, Troop::Qiang),
+        plain_spec(HeroId::MaLiang, Pos::Back, 1, Troop::Gong),
+    ];
+    let (_, t1) = plain_teams();
+    let mut rng1 = FastRng::seed_from_u64(7);
+    let mut sim_p = BattleSim::new(&data, &t0_p, &t1, &mut rng1);
+    let mut rng2 = FastRng::seed_from_u64(7);
+    let mut sim_o = BattleSim::new(&data, &t0_o, &t1, &mut rng2);
+
+    let md = URef { side: 0, idx: 0 };
+    assert_eq!(sim_p._hero_innate_active_spec(md), Some((0.40, false)));
+    assert_eq!(sim_o._hero_innate_active_spec(md), Some((0.50, false)));
+    sim_p._cast_innate_active(md);
+    sim_o._cast_innate_active(md);
+    assert_eq!(sim_p.u(md).resist_stacks, 1);
+    assert_eq!(sim_o.u(md).resist_stacks, 2);
+    assert!((sim_p.u(md).get_temp(BuffKind::Combo) - 0.25).abs() < 1e-6);
+    assert!((sim_o.u(md).get_temp(BuffKind::Combo) - 0.35).abs() < 1e-6);
+}
+
+#[test]
+fn treasure_gold_upgrade_changes_prob_and_effects() {
+    let data_blue = load_game_data();
+    let mut data_purple = load_game_data();
+    let mut data_gold = load_game_data();
+
+    data_purple.set_treasure_quality(TreasureId::TongTianGuan, Quality::Purple);
+    data_gold.set_treasure_quality(TreasureId::TongTianGuan, Quality::Orange);
+    data_gold.set_treasure_quality(TreasureId::SunZiCanPian, Quality::Orange);
+    data_gold.set_treasure_quality(TreasureId::FuJiangSuo, Quality::Orange);
+    assert!((data_blue.treasure(TreasureId::FuJiangSuo).prob - 0.28).abs() < 1e-6);
+    assert!((data_gold.treasure(TreasureId::FuJiangSuo).prob - 0.50).abs() < 1e-6);
+
+    let (mut t0, t1) = plain_teams();
+    t0[0].treasures = [TreasureId::TongTianGuan, TreasureId::SunZiCanPian];
+    t0[0].treasure_len = 2;
+
+    let mut rng_b = FastRng::seed_from_u64(99);
+    let mut sim_b = BattleSim::new(&data_blue, &t0, &t1, &mut rng_b);
+    sim_b.setup_battle();
+    let mut rng_p = FastRng::seed_from_u64(99);
+    let mut sim_p = BattleSim::new(&data_purple, &t0, &t1, &mut rng_p);
+    sim_p.setup_battle();
+    let mut rng_o = FastRng::seed_from_u64(99);
+    let mut sim_o = BattleSim::new(&data_gold, &t0, &t1, &mut rng_o);
+    sim_o.setup_battle();
+
+    let u0 = URef { side: 0, idx: 0 };
+    let e0 = URef { side: 1, idx: 0 };
+    // 通天冠蓝 +16.0 / 紫 +22.5 (+6.5) / 橙 +32.0 (+16.0)（扣除队友李典同源加成）
+    assert!((sim_p.u(u0).perm_atk - sim_b.u(u0).perm_atk - 6.5).abs() < 1e-6);
+    assert!((sim_o.u(u0).perm_atk - sim_b.u(u0).perm_atk - 16.0).abs() < 1e-6);
+    // 孙子残篇紫 -30 vs 橙 -48
+    assert!((sim_p.u(e0).get_temp(BuffKind::IntDebuff) - 30.0).abs() < 1e-6);
+    assert!((sim_o.u(e0).get_temp(BuffKind::IntDebuff) - 48.0).abs() < 1e-6);
+}
+
+#[test]
+fn roster_json_optional_quality_field_parses_and_clamps() {
+    let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let full_game = manifest_dir
+        .join("..")
+        .join("data")
+        .join("game")
+        .join("full_game_data.json");
+    let tmp_roster = std::env::temp_dir().join("tri_contry_quality_test_roster.json");
+    let content = r#"{
+        "meta": { "cost_cap": 18 },
+        "owned_heroes": [
+            { "name": "牛金", "red": 0, "level": 41, "quality": "金" },
+            { "name": "马岱", "red": 0, "level": 41, "quality": "蓝" },
+            { "name": "赵云", "red": 0, "level": 41 }
+        ],
+        "owned_treasures": [
+            { "name": "缚将索", "level": 10, "quality": "紫" },
+            { "name": "战国策", "level": 10, "quality": "橙" },
+            { "name": "古锭刀", "level": 10 }
+        ]
+    }"#;
+    std::fs::write(&tmp_roster, content).expect("write temp roster");
+    let data = GameData::load(&full_game, &tmp_roster).expect("load roster with quality");
+    let _ = std::fs::remove_file(&tmp_roster);
+
+    assert_eq!(data.hero(HeroId::NiuJin).cur_quality, Quality::Orange);
+    assert_eq!(data.hero(HeroId::NiuJin).cost, 4);
+    assert_eq!(data.hero(HeroId::MaDai).cur_quality, Quality::Purple); // clamped >= initial
+    assert_eq!(data.hero(HeroId::ZhaoYun).cur_quality, Quality::Orange);
+
+    assert_eq!(
+        data.treasure(TreasureId::FuJiangSuo).cur_quality,
+        Quality::Purple
+    );
+    assert!((data.treasure(TreasureId::FuJiangSuo).prob - 0.35).abs() < 1e-6);
+    assert_eq!(
+        data.treasure(TreasureId::ZhanGuoCe).cur_quality,
+        Quality::Orange
+    );
+    assert!((data.treasure(TreasureId::ZhanGuoCe).prob - 0.50).abs() < 1e-6);
+    assert_eq!(
+        data.treasure(TreasureId::GuDingDao).cur_quality,
+        Quality::Orange
     );
 }
 

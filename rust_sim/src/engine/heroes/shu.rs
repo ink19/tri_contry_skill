@@ -2,7 +2,7 @@
 
 use super::behavior::HeroBehavior;
 use crate::engine::{BattleSim, DmgParams, Pool, URef, Unit};
-use crate::ids::{BuffKind, CtrlType, DmgType, DotType, Faction, LianhuanMode, Pos, StatType};
+use crate::ids::{BuffKind, CtrlType, DmgType, DotType, Faction, LianhuanMode, Pos, Quality, StatType};
 
 /// 【关羽】自带:忠义愤 (sk1=一骑当千, sk2=单刀赴会)
 pub struct GuanYu;
@@ -634,17 +634,22 @@ impl HeroBehavior for GuanYinPing {
     }
 }
 
-/// 【孟达】自带:环首剑 (sk1=)
+/// 【孟达】自带:环首剑 (sk1=) 蓝/升橙: 武力增伤+16%/72%
 pub struct MengDa;
 impl HeroBehavior for MengDa {
     fn on_normal_phase_start(sim: &mut BattleSim, u: URef) {
         if sim.side_alive_count(u.side) >= sim.side_alive_count(1 - u.side) {
-            sim.um(u).add_temp(BuffKind::PhysDmgUp, 0.16, 1);
+            let v = if sim.u(u).quality == Quality::Orange {
+                0.72
+            } else {
+                0.16
+            };
+            sim.um(u).add_temp(BuffKind::PhysDmgUp, v, 1);
         }
     }
 }
 
-/// 【关平】自带:关刀 (sk1=)
+/// 【关平】自带:关刀 (sk1=) 紫/升橙: 伤害率90%/190%, 降武40/84
 pub struct GuanPing;
 impl HeroBehavior for GuanPing {
     #[inline]
@@ -653,13 +658,15 @@ impl HeroBehavior for GuanPing {
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
+        let is_org = sim.u(u).quality == Quality::Orange;
+        let (rate, atk_deb) = if is_org { (1.90, 84.0) } else { (0.90, 40.0) };
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 2, false);
         for &e in ts.as_slice() {
             let had = sim.u(e).has_debuff();
-            sim.deal_damage(u, e, 0.90, DmgParams::innate(DmgType::Phys));
+            sim.deal_damage(u, e, rate, DmgParams::innate(DmgType::Phys));
             if sim.u(e).alive() {
-                sim.apply_nonctrl_debuff(u, e, BuffKind::AtkDebuff, 40.0, 1);
+                sim.apply_nonctrl_debuff(u, e, BuffKind::AtkDebuff, atk_deb, 1);
                 if had {
                     sim.apply_dot(u, e, DotType::KuiTao, 1);
                 }
@@ -668,22 +675,29 @@ impl HeroBehavior for GuanPing {
     }
 }
 
-/// 【马岱】自带:厚格剑 (sk1=)
+/// 【马岱】自带:厚格剑 (sk1=) 紫/升橙: 概率40%/50%, 连击25%/35%, 抵御1/2层
 pub struct MaDai;
 impl HeroBehavior for MaDai {
     #[inline]
-    fn innate_active_spec(_sim: &BattleSim, _u: URef) -> Option<(f64, bool)> {
-        Some((0.40, false))
+    fn innate_active_spec(sim: &BattleSim, u: URef) -> Option<(f64, bool)> {
+        let prob = if sim.u(u).quality == Quality::Orange {
+            0.50
+        } else {
+            0.40
+        };
+        Some((prob, false))
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
+        let is_org = sim.u(u).quality == Quality::Orange;
+        let (combo, stacks) = if is_org { (0.35, 2) } else { (0.25, 1) };
         let al = sim.allies(u);
         let dur1 = sim.ad(1);
         for &a in al.as_slice() {
             {
                 let au = sim.um(a);
-                au.add_temp(BuffKind::Combo, 0.25, dur1);
-                au.resist_stacks += 1;
+                au.add_temp(BuffKind::Combo, combo, dur1);
+                au.resist_stacks += stacks;
                 au.resist_turns = au.resist_turns.max(dur1);
             }
             sim.notify_buff_gained(a);
@@ -691,7 +705,7 @@ impl HeroBehavior for MaDai {
     }
 }
 
-/// 【张苞】自带:虎翼旗 (sk1=)
+/// 【张苞】自带:虎翼旗 (sk1=) 紫/升橙: 伤害率90%/190%, 降武40/84
 pub struct ZhangBaoShu;
 impl HeroBehavior for ZhangBaoShu {
     #[inline]
@@ -700,22 +714,24 @@ impl HeroBehavior for ZhangBaoShu {
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
+        let is_org = sim.u(u).quality == Quality::Orange;
+        let (rate, atk_deb) = if is_org { (1.90, 84.0) } else { (0.90, 40.0) };
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 2, false);
         for &e in ts.as_slice() {
             let had = sim.u(e).has_dot();
-            sim.deal_damage(u, e, 0.90, DmgParams::innate(DmgType::Phys));
+            sim.deal_damage(u, e, rate, DmgParams::innate(DmgType::Phys));
             if sim.u(e).alive() {
                 sim.apply_dot(u, e, DotType::KuiTao, 1);
                 if had {
-                    sim.apply_nonctrl_debuff(u, e, BuffKind::AtkDebuff, 40.0, 1);
+                    sim.apply_nonctrl_debuff(u, e, BuffKind::AtkDebuff, atk_deb, 1);
                 }
             }
         }
     }
 }
 
-/// 【马良】自带:经纬卷 (sk1=)
+/// 【马良】自带:经纬卷 (sk1=) 紫/升橙: 免伤减少12%/18%(受智力), 智力伤害130%/390%
 pub struct MaLiang;
 impl HeroBehavior for MaLiang {
     #[inline]
@@ -724,15 +740,17 @@ impl HeroBehavior for MaLiang {
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
+        let is_org = sim.u(u).quality == Quality::Orange;
+        let (deb_base, rate) = if is_org { (0.18, 3.90) } else { (0.12, 1.30) };
         let es = sim.enemies(u);
         let e = sim.rng.choose(es.as_slice());
-        let deb = 0.12 * (1.0 + sim.u(u).intel() / 500.0);
+        let deb = deb_base * (1.0 + sim.u(u).intel() / 500.0);
         sim.apply_nonctrl_debuff(u, e, BuffKind::DmgDownDebuff, deb, 2);
-        sim.deal_damage(u, e, 1.30, DmgParams::innate(DmgType::Int));
+        sim.deal_damage(u, e, rate, DmgParams::innate(DmgType::Int));
     }
 }
 
-/// 【马谡】自带:空节剑 (sk1=)
+/// 【马谡】自带:空节剑 (sk1=) 紫/升橙: 恢复率80%/144%, 净化概率50%/90%
 pub struct MaSu;
 impl HeroBehavior for MaSu {
     #[inline]
@@ -741,12 +759,14 @@ impl HeroBehavior for MaSu {
     }
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
+        let is_org = sim.u(u).quality == Quality::Orange;
+        let (heal_rate, cleanse_p) = if is_org { (1.44, 0.90) } else { (0.80, 0.50) };
         let al = sim.allies(u);
         let mut dst = [URef { side: 0, idx: 0 }; 2];
         let cnt = sim.rng.sample_copy(al.as_slice(), 2, &mut dst);
         for i in 0..cnt {
-            sim.apply_heal(u, dst[i], 0.80, StatType::Int, false, 0.0);
-            if sim.rng.random() < 0.50 {
+            sim.apply_heal(u, dst[i], heal_rate, StatType::Int, false, 0.0);
+            if sim.rng.random() < cleanse_p {
                 sim.um(dst[i]).cleanse(1, false);
             }
         }

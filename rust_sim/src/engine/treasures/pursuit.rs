@@ -1,8 +1,9 @@
 //! 追击类宝物实现（13 件），每件宝物为一个零大小结构体并实现 [`TreasureBehavior`]。
 
 use super::behavior::TreasureBehavior;
+use super::tq;
 use crate::engine::{BattleSim, DmgParams, URef};
-use crate::ids::{BuffKind, CtrlType, DmgType, DotType, StatType};
+use crate::ids::{BuffKind, CtrlType, DmgType, DotType, Quality, StatType, TreasureId};
 
 /// 【横江刀】追击 30%: 普攻后对随机目标武力攻击(40%，受武力)；控制下伤+200%，否则70%挂怯战1回合
 pub struct HengJiangDao;
@@ -166,46 +167,61 @@ impl TreasureBehavior for TianXiangShan {
     }
 }
 
-/// 【擘张弩】追击 21%: 普攻后对随机1敌武力攻击(76.4%，受武力)；目标无负面则伤+60%
+/// 【擘张弩】追击 21%/升橙25%: 普攻后对随机1敌武力攻击(76.4%/升橙93%，受武力)；目标无负面则伤+60%
 pub struct BoZhangNu;
 impl TreasureBehavior for BoZhangNu {
     fn cast_pursuit(sim: &mut BattleSim, u: URef) {
+        let base_r = if tq(sim, TreasureId::BoZhangNu) == Quality::Orange {
+            0.93
+        } else {
+            0.764
+        };
         let es = sim.enemies(u);
         if es.is_empty() {
             return;
         }
         let e = sim.rng.choose(es.as_slice());
-        let r = 0.764 * if !sim.u(e).has_debuff() { 1.60 } else { 1.0 };
+        let r = base_r * if !sim.u(e).has_debuff() { 1.60 } else { 1.0 };
         sim.deal_damage(u, e, r, DmgParams::skill(DmgType::Phys));
     }
 }
 
-/// 【日月双刀】追击 17%: 普攻后对优先前排随机1敌武力(145.6%)+智力(145.6%)攻击
+/// 【日月双刀】追击 17%/升橙20%: 普攻后对优先前排随机1敌武力(145.6%/升橙182%)+智力(145.6%/升橙182%)攻击
 pub struct RiYueShuangDao;
 impl TreasureBehavior for RiYueShuangDao {
     fn cast_pursuit(sim: &mut BattleSim, u: URef) {
+        let r = if tq(sim, TreasureId::RiYueShuangDao) == Quality::Orange {
+            1.82
+        } else {
+            1.456
+        };
         let es = sim.enemies(u);
         let ts = sim.pick_targets(u, es, 1, true);
         if !ts.is_empty() {
             let e = ts.items[0];
-            sim.deal_damage(u, e, 1.456, DmgParams::skill(DmgType::Phys));
+            sim.deal_damage(u, e, r, DmgParams::skill(DmgType::Phys));
             if sim.u(e).alive() {
-                sim.deal_damage(u, e, 1.456, DmgParams::skill(DmgType::Int));
+                sim.deal_damage(u, e, r, DmgParams::skill(DmgType::Int));
             }
         }
     }
 }
 
-/// 【钢鞭】追击 25%: 普攻后对随机目标1-2次武力攻击(36%，受武力)
+/// 【钢鞭】追击 25%/升紫28%/升橙35%: 普攻后对随机目标1-2次武力攻击(36%/42%/50%，受武力)
 pub struct GangBian;
 impl TreasureBehavior for GangBian {
     fn cast_pursuit(sim: &mut BattleSim, u: URef) {
+        let r = match tq(sim, TreasureId::GangBian) {
+            Quality::Orange => 0.50,
+            Quality::Purple => 0.42,
+            Quality::Blue => 0.36,
+        };
         let hits = if sim.rng.gen_range(2) == 0 { 1 } else { 2 };
         for _ in 0..hits {
             let es_now = sim.enemies(u);
             if !es_now.is_empty() {
                 let e = sim.rng.choose(es_now.as_slice());
-                sim.deal_damage(u, e, 0.36, DmgParams::skill(DmgType::Phys));
+                sim.deal_damage(u, e, r, DmgParams::skill(DmgType::Phys));
             }
         }
     }
