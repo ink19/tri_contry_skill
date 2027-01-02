@@ -65,7 +65,11 @@ impl<'a> BattleSim<'a> {
         // 基础伤害公式
         let troop_base = match p.dmg_type {
             DmgType::Phys => {
-                let a_stat = self.u(src).atk();
+                let a_stat = if p.use_def_as_atk {
+                    self.u(src).defense()
+                } else {
+                    self.u(src).atk()
+                };
                 let d_stat = self.u(tgt).defense() * (1.0 - p.armor_pierce);
                 (460.0 + 0.028 * self.u(src).hp + 0.80 * a_stat - 1.58 * d_stat).max(80.0)
             }

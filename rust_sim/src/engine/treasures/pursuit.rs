@@ -2,7 +2,7 @@
 
 use super::behavior::TreasureBehavior;
 use super::tq;
-use crate::engine::{BattleSim, DmgParams, URef};
+use crate::engine::{stat_scale, BattleSim, DmgParams, URef};
 use crate::ids::{BuffKind, CtrlType, DmgType, DotType, Quality, StatType, TreasureId};
 
 /// 【横江刀】追击 30%: 普攻后对随机目标武力攻击(40%，受武力)；控制下伤+200%，否则70%挂怯战1回合
@@ -31,7 +31,7 @@ impl TreasureBehavior for HuTouZhanJinQiang {
         if es.is_empty() {
             return;
         }
-        let add = 0.15 * (1.0 + sim.u(u).atk() / 500.0);
+        let add = 0.15 * stat_scale(sim.u(u).atk());
         sim.um(u).add_temp(BuffKind::PhysCrit, add, 1);
         let e = sim.rng.choose(es.as_slice());
         sim.deal_damage(u, e, 1.20, DmgParams::skill(DmgType::Phys));
@@ -51,7 +51,7 @@ impl TreasureBehavior for TieJiSheMao {
                     u,
                     e,
                     BuffKind::DmgUpDebuff,
-                    0.08 * (1.0 + uatk / 450.0),
+                    0.08 * stat_scale(uatk),
                     1,
                 );
             } else {

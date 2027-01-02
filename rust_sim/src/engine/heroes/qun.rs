@@ -1,7 +1,7 @@
 //! 群国武将：每位武将一个零大小结构体 + `impl HeroBehavior`，全部技能与被动钩子集中在一处。
 
 use super::behavior::HeroBehavior;
-use crate::engine::{BattleSim, DmgParams, Pool, URef, Unit};
+use crate::engine::{stat_scale, BattleSim, DmgParams, Pool, URef, Unit};
 use crate::ids::{
     BuffKind, CtrlType, DmgType, DotType, Faction, Gender, HeroId, Pos, Quality, StatType, Troop,
 };
@@ -144,12 +144,12 @@ impl HeroBehavior for HuaTuo {
     }
 
     fn on_start_turn(sim: &mut BattleSim, u: URef, units: Pool, _turn: i8) {
-        // v4.3 校准斜率 /760
+        // 战报校准：统一 stat_scale(intel) = 0.5 + intel / 360.0
         if let Some(t) = sim.max_by_key(units, |x| x.wounded) {
             sim.apply_heal(u, t, 1.50, StatType::Int, false, 0.0);
             let intel = sim.u(u).intel();
             sim.um(t)
-                .add_temp(BuffKind::DmgUp, 0.16 * (1.0 + intel / 760.0), 2);
+                .add_temp(BuffKind::DmgUp, 0.16 * stat_scale(intel), 2);
             if sim.rng.random() < 0.75 {
                 let tu = sim.um(t);
                 tu.calm_turns = tu.calm_turns.max(1);
@@ -220,7 +220,7 @@ impl HeroBehavior for DiaoChan {
                 let u_int = sim.u(u).intel();
                 let dur1 = sim.ad(1);
                 sim.um(low_i)
-                    .add_temp(BuffKind::DmgDown, 0.33 * (1.0 + u_int / 550.0), dur1);
+                    .add_temp(BuffKind::DmgDown, 0.33 * stat_scale(u_int), dur1);
                 let es = sim.enemies(u);
                 let mut males = Pool::new();
                 for &e in es.as_slice() {

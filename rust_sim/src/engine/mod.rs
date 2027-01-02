@@ -30,6 +30,17 @@ pub fn troop_counter(src: Troop, tgt: Troop) -> (f64, f64) {
     }
 }
 
+/// 战报校准的统一属性缩放系数：`0.5 + stat / 360.0`（等价 `1.0 + (stat - 180.0) / 360.0`）。
+///
+/// 经 `game_rules_doc.txt`、`battle_log_2.txt`、`battle_log_5.txt` 交叉校验（误差 `<= 0.05%`）：
+/// - `stat == 180` 时系数为 `1.0`；
+/// - `stat < 180` 时会衰减至基础值以下（匹配【郎将印】实机“统率降低，有所衰减”）；
+/// - 下限钳制在 `0.10`，避免极端减益翻转符号。
+#[inline]
+pub fn stat_scale(stat: f64) -> f64 {
+    (0.5 + stat / 360.0).max(0.10)
+}
+
 pub fn check_faction_bonus(units: &[Unit; 3]) -> (f64, Option<usize>) {
     let mut counts = [0u8; 4];
     for u in units {
@@ -65,6 +76,7 @@ pub struct DmgParams {
     pub allow_lvbu: bool,
     pub allow_zhuge: bool,
     pub allow_lianhuan: bool,
+    pub use_def_as_atk: bool,
 }
 
 impl DmgParams {
@@ -84,6 +96,7 @@ impl DmgParams {
             allow_lvbu: true,
             allow_zhuge: true,
             allow_lianhuan: true,
+            use_def_as_atk: false,
         }
     }
 
@@ -110,6 +123,7 @@ impl DmgParams {
             allow_lvbu: true,
             allow_zhuge: true,
             allow_lianhuan: true,
+            use_def_as_atk: false,
         }
     }
 
@@ -129,6 +143,7 @@ impl DmgParams {
             allow_lvbu: true,
             allow_zhuge: true,
             allow_lianhuan: true,
+            use_def_as_atk: false,
         }
     }
 }

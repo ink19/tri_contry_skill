@@ -2,7 +2,7 @@
 
 use super::behavior::TreasureBehavior;
 use super::tq;
-use crate::engine::{BattleSim, DmgParams, Pool, URef};
+use crate::engine::{stat_scale, BattleSim, DmgParams, Pool, URef};
 use crate::ids::{BuffKind, CtrlType, DmgType, DotType, Gender, Pos, Quality, StatType, TreasureId};
 
 /// 【青龙偃月刀】主动 45%: 准备1回合，对敌方全体施加溃逃2回合，并发动武力攻击(136%，受武力)；若目标已处溃逃则额外发动1次武力攻击(100%，受武力)
@@ -55,7 +55,7 @@ impl TreasureBehavior for ZhangBaSheMao {
                     u,
                     e,
                     BuffKind::DmgUpDebuff,
-                    0.106 * (1.0 + uatk / 450.0),
+                    0.106 * stat_scale(uatk),
                     1,
                 );
             }
@@ -164,7 +164,7 @@ impl TreasureBehavior for HongYuanGong {
 pub struct LongDanQiang;
 impl TreasureBehavior for LongDanQiang {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, from_jinfan: bool) {
-        let sc = 1.0 + (sim.u(u).atk() + sim.u(u).intel() + sim.u(u).defense()) / 1200.0;
+        let sc = stat_scale((sim.u(u).atk() + sim.u(u).intel() + sim.u(u).defense()) / 3.0);
         let dur2 = sim.ad(2);
         sim.um(u).add_temp(BuffKind::LifestealPhys, 0.15 * sc, dur2);
         sim.notify_buff_gained(u);
@@ -521,7 +521,7 @@ impl TreasureBehavior for ZuoShiChunQiu {
                 u,
                 e,
                 BuffKind::DmgDownDebuff,
-                deb_base * (1.0 + u_int / 765.0),
+                deb_base * stat_scale(u_int),
                 1,
             );
             sim.int_hit_t(u, e, rate, 0.0, gj_bonus);
@@ -594,7 +594,7 @@ impl TreasureBehavior for ShangShu {
                 u,
                 e,
                 BuffKind::IntDmgUpDebuff,
-                deb_base * (1.0 + u_int / 500.0),
+                deb_base * stat_scale(u_int),
                 1,
             );
         }
@@ -626,7 +626,7 @@ pub struct HuangJinShuaiJia;
 impl TreasureBehavior for HuangJinShuaiJia {
     const IS_PREP: bool = true;
     fn exec_active(sim: &mut BattleSim, u: URef, _gj_bonus: f64, _from_jinfan: bool) {
-        let dr = 0.242 * (1.0 + sim.u(u).defense() / 600.0);
+        let dr = 0.242 * stat_scale(sim.u(u).defense());
         let dur2 = sim.ad(2);
         {
             let uu = sim.um(u);
@@ -652,7 +652,7 @@ impl TreasureBehavior for JieYue {
             sim.apply_nonctrl_debuff(u, e, BuffKind::DmgDownDebuff, 0.30, 1);
             if was_ctrl {
                 sim.um(u)
-                    .add_temp(BuffKind::HealIn, 0.25 * (1.0 + u_def / 600.0), dur2);
+                    .add_temp(BuffKind::HealIn, 0.25 * stat_scale(u_def), dur2);
             }
         }
     }
@@ -707,7 +707,7 @@ impl TreasureBehavior for SuiXiangDaiGou {
         let es = sim.enemies(u);
         if let Some(top_a) = sim.max_by_key(al, |x| x.atk()) {
             let ts = sim.pick_targets(u, es, 2, false);
-            let r = 0.92 * (1.0 + sim.u(u).intel() / 800.0);
+            let r = 0.92 * stat_scale(sim.u(u).intel());
             for &e in ts.as_slice() {
                 if sim.u(top_a).alive() {
                     sim.deal_damage(top_a, e, r, DmgParams::skill(DmgType::Phys));
@@ -772,7 +772,7 @@ impl TreasureBehavior for FuBoChangBian {
                 u,
                 e,
                 BuffKind::DefPctDebuff,
-                0.10 * (1.0 + u_def / 500.0),
+                0.10 * stat_scale(u_def),
                 1,
             );
         }
@@ -799,9 +799,11 @@ impl TreasureBehavior for FuZhouTieBian {
         let pool = if af.is_empty() { al } else { af };
         if !pool.is_empty() {
             let pick = sim.rng.choose(pool.as_slice());
-            sim.deal_damage(u, pick, 1.26, DmgParams::skill(DmgType::Phys));
+            let mut dp = DmgParams::skill(DmgType::Phys);
+            dp.use_def_as_atk = true;
+            sim.deal_damage(u, pick, 1.26, dp);
         }
-        let p = (0.30 * (1.0 + sim.u(u).defense() / 600.0)).min(0.90);
+        let p = (0.30 * stat_scale(sim.u(u).defense())).min(0.90);
         let ts = sim.pick_targets(u, es, 2, false);
         for &e in ts.as_slice() {
             if sim.rng.random() < p {
@@ -880,7 +882,7 @@ impl TreasureBehavior for TunTianLing {
             sim.apply_heal(u, a, 1.30, StatType::Int, false, 0.0);
             if sim.u(a).hp_ratio() >= 0.50 {
                 sim.um(a)
-                    .add_temp(BuffKind::DmgUp, 0.10 * (1.0 + u_int / 550.0), dur2);
+                    .add_temp(BuffKind::DmgUp, 0.10 * stat_scale(u_int), dur2);
                 sim.notify_buff_gained(a);
             }
         }
@@ -946,7 +948,7 @@ impl TreasureBehavior for MaFeiSan {
         }
         if !al_s.is_empty() {
             let t0 = al_s.items[0];
-            let hi = 0.15 * (1.0 + sim.u(u).intel() / 500.0);
+            let hi = 0.15 * stat_scale(sim.u(u).intel());
             sim.um(t0).add_temp(BuffKind::HealIn, hi, dur2);
             sim.apply_heal(u, t0, 2.40, StatType::Int, false, 0.0);
         }

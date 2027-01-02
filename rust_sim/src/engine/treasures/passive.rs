@@ -2,7 +2,7 @@
 
 use super::behavior::TreasureBehavior;
 use super::tq;
-use crate::engine::{BattleSim, DmgParams, Pool, URef};
+use crate::engine::{stat_scale, BattleSim, DmgParams, Pool, URef};
 use crate::ids::{BuffKind, CtrlType, DmgType, DotType, Gender, Pos, Quality, StatType, TreasureId};
 
 /// 【云尘双枪】被动 100%: 连击+25%，暴伤+20%；普攻后28%几率对随机1敌武力攻击(30%，受武力)
@@ -36,7 +36,7 @@ impl TreasureBehavior for GuDingDao {
             let es_now = sim.enemies(u);
             if let Some(low) = sim.min_by_key(es_now, |x| x.hp) {
                 sim.deal_damage(u, low, 0.60, DmgParams::skill(DmgType::Phys));
-                let p = 0.35 * (1.0 + sim.u(u).defense() / 500.0);
+                let p = (0.35 * stat_scale(sim.u(u).defense())).min(1.0);
                 if sim.rng.random() < p {
                     sim.apply_hard_heal(u, low, 1);
                 }
@@ -256,7 +256,7 @@ impl TreasureBehavior for QingLuoSan {
                 let a = sim.rng.choose(al_t.as_slice());
                 let tdef = sim.u(tgt).defense();
                 sim.um(a)
-                    .add_temp(BuffKind::DmgUp, 0.26 * (1.0 + tdef / 610.0), 1);
+                    .add_temp(BuffKind::DmgUp, 0.26 * stat_scale(tdef), 1);
                 sim.notify_buff_gained(a);
             }
         }
@@ -287,7 +287,7 @@ impl TreasureBehavior for ZhaoWuKui {
                 e,
                 src,
                 BuffKind::DmgDownDebuff,
-                r * (1.0 + eatk / 500.0),
+                r * stat_scale(eatk),
                 1,
             );
         }
@@ -307,7 +307,7 @@ impl TreasureBehavior for ZhongXingChangShuo {
             .iter()
             .map(|a| a.defense())
             .fold(0.0f64, f64::max);
-        sim.um(u).atk_coeff_bonus += base_c * (1.0 + top_d / 400.0);
+        sim.um(u).atk_coeff_bonus += base_c * stat_scale(top_d);
     }
 }
 
@@ -331,7 +331,7 @@ impl TreasureBehavior for QinWangZhao {
 pub struct WuDuDuYin;
 impl TreasureBehavior for WuDuDuYin {
     fn prebattle(sim: &mut BattleSim, u: URef) {
-        let sc = 1.0 + sim.u(u).defense() / 1500.0;
+        let sc = stat_scale(sim.u(u).defense());
         for aidx in 0..3 {
             if aidx != u.idx {
                 let a = &mut sim.teams[u.side][aidx];
@@ -431,7 +431,7 @@ impl TreasureBehavior for XieZhiGuan {
     }
     fn start_turn(sim: &mut BattleSim, u: URef, units: Pool, turn: i8) {
         if turn == 3 {
-            let sc = 1.0 + sim.u(u).defense() / 500.0;
+            let sc = stat_scale(sim.u(u).defense());
             if let Some(top_a) = sim.max_by_key(units, |x| x.atk()) {
                 sim.um(top_a).perm_atk += 23.4 * sc;
             }
@@ -446,7 +446,7 @@ impl TreasureBehavior for XieZhiGuan {
 pub struct ZhenJunYin;
 impl TreasureBehavior for ZhenJunYin {
     fn prebattle(sim: &mut BattleSim, u: URef) {
-        let sc = 1.0 + sim.u(u).defense() / 720.0;
+        let sc = stat_scale(sim.u(u).defense());
         for a in &mut sim.teams[u.side] {
             a.add_temp(BuffKind::DmgDown, 0.20 * sc, 2);
             // Intentional self-side trade-off (not an enemy debuff)
@@ -517,7 +517,7 @@ impl TreasureBehavior for ZaShi {
         let all = sim.allies_by_side(u.side);
         let mut dst = [URef { side: 0, idx: 0 }; 2];
         let cnt = sim.rng.sample_copy(all.as_slice(), 2, &mut dst);
-        let add = base_v * (1.0 + sim.u(u).intel() / 500.0);
+        let add = base_v * stat_scale(sim.u(u).intel());
         for i in 0..cnt {
             sim.um(dst[i]).int_dmg_up_perm += add;
         }
@@ -575,7 +575,7 @@ impl TreasureBehavior for SunZiCanPian {
 pub struct LangJiangYin;
 impl TreasureBehavior for LangJiangYin {
     fn setup_battle(sim: &mut BattleSim, u: URef, opp_side: usize) {
-        let scale = 1.0 + sim.u(u).defense() / 1000.0;
+        let scale = stat_scale(sim.u(u).defense());
         let mut ef = Pool::new();
         let mut eb = Pool::new();
         let mut all_opps = Pool::new();
@@ -623,7 +623,7 @@ impl TreasureBehavior for DunJiaTianShu {
                 u,
                 dst[i],
                 BuffKind::DmgUpDebuff,
-                0.12 * (1.0 + intel / 600.0),
+                0.12 * stat_scale(intel),
                 2,
             );
         }
@@ -686,7 +686,7 @@ impl TreasureBehavior for ChiJiZe {
                             u,
                             tgt,
                             BuffKind::DmgUpDebuff,
-                            (0.13 + extra) * (1.0 + u_def / 600.0),
+                            (0.13 + extra) * stat_scale(u_def),
                             1,
                         );
                     }
@@ -730,7 +730,7 @@ impl TreasureBehavior for ShiKuiShouDai {
         if sim.u(t_c).alive() {
             let uatk = sim.u(u).atk();
             sim.um(t_c)
-                .add_temp(BuffKind::PhysDmgDown, -0.068 * (1.0 + uatk / 400.0), 2);
+                .add_temp(BuffKind::PhysDmgDown, -0.068 * stat_scale(uatk), 2);
             let es2 = sim.enemies(u);
             for &o in es2.as_slice() {
                 if o != t_c {
@@ -876,7 +876,7 @@ impl TreasureBehavior for QiCeJi {
                 let intel = sim.u(src).intel();
                 let dur = sim.ad(1);
                 sim.um(tgt)
-                    .add_temp(BuffKind::HealInDebuff, 0.40 * (1.0 + intel / 600.0), dur);
+                    .add_temp(BuffKind::HealInDebuff, 0.40 * stat_scale(intel), dur);
                 let d = sim.rng.choose(&[
                     DotType::KuiTao,
                     DotType::ZhuoShao,

@@ -974,4 +974,70 @@ fn roster_json_optional_quality_field_parses_and_clamps() {
     );
 }
 
+#[test]
+fn stat_scale_matches_battle_logs_and_langjiangyin_attenuates() {
+    // Verified against game_rules_doc.txt, battle_log_2.txt, and battle_log_5.txt (<= 0.05%).
+    assert!((0.12 * stat_scale(199.1) - 0.126).abs() < 0.001); // 遁甲天书 (log_doc)
+    assert!((0.12 * stat_scale(282.7) - 0.154).abs() < 0.001); // 遁甲天书 (log2)
+    assert!((0.126 * stat_scale(348.9) - 0.185).abs() < 0.001); // 遁甲天书 step1 (log5)
+    assert!((0.16 * stat_scale(199.1) - 0.169).abs() < 0.001); // 灵枢九针 (log_doc)
+    assert!((0.16 * stat_scale(372.9) - 0.246).abs() < 0.001); // 灵枢九针 (log5)
+    assert!((0.08 * stat_scale(363.4) - 0.121).abs() < 0.001); // 铁脊蛇矛 (log5)
+    assert!((0.1352 * stat_scale(215.4) - 0.149).abs() < 0.001); // 吴都督印 step1 (log_doc)
+    assert!((0.25 * stat_scale(154.1) - 0.232).abs() < 0.001); // 郎将印衰减 (log5)
+
+    // Extreme negative stat clamps safely above zero.
+    assert!((stat_scale(-1000.0) - 0.10).abs() < 1e-9);
+
+    // End-to-end LangJiangYin attenuation check when holder defense < 180.
+    let data = load_game_data();
+    let (mut t0, t1) = plain_teams();
+    t0[0].treasures[0] = TreasureId::LangJiangYin;
+    t0[0].treasure_len = 1;
+    let mut rng = FastRng::seed_from_u64(7);
+    let mut sim = BattleSim::new(&data, &t0, &t1, &mut rng);
+    let holder = URef { side: 0, idx: 0 };
+    sim.um(holder).base_def = 154.1;
+    sim.um(holder).perm_def = 0.0;
+    sim._treasure_setup_battle(holder, 1);
+
+    let total_heal_in_debuff: f64 = sim.teams[1].iter().map(|u| -u.heal_in_perm).sum();
+    assert!(
+        (total_heal_in_debuff - 0.232).abs() < 0.002,
+        "LangJiangYin should attenuate below 25% when def=154.1: got {total_heal_in_debuff}"
+    );
+}
+
+#[test]
+fn fuzhoutiebian_scales_phys_attack_with_defense_not_atk() {
+    let data = load_game_data();
+    let (t0, t1) = plain_teams();
+    let measure = |atk: f64, def: f64| -> f64 {
+        let mut rng = FastRng::seed_from_u64(42);
+        let mut sim = BattleSim::new(&data, &t0, &t1, &mut rng);
+        let src = URef { side: 0, idx: 0 };
+        let ally = URef { side: 0, idx: 1 };
+        let front_only = URef { side: 0, idx: 2 };
+        sim.um(src).pos = Pos::Back;
+        sim.um(ally).pos = Pos::Front;
+        sim.um(front_only).pos = Pos::Back;
+        sim.um(src).base_atk = atk;
+        sim.um(src).perm_atk = 0.0;
+        sim.um(src).base_def = def;
+        sim.um(src).perm_def = 0.0;
+        sim.um(src).crit_rate_perm = -1.0;
+        sim.um(ally).dodge_perm = -1.0;
+        sim.um(ally).hp = 9000.0;
+        sim._exec_active_treasure(src, TreasureId::FuZhouTieBian, false);
+        9000.0 - sim.u(ally).hp
+    };
+
+    let low_def_high_atk = measure(450.0, 120.0);
+    let high_def_low_atk = measure(120.0, 450.0);
+    assert!(
+        high_def_low_atk > low_def_high_atk * 1.4,
+        "FuZhouTieBian must scale damage with defense, not atk: low_def_high_atk={low_def_high_atk}, high_def_low_atk={high_def_low_atk}"
+    );
+}
+
 
