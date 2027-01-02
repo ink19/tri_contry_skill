@@ -42,20 +42,20 @@ impl TreasureBehavior for FangTianHuaJi {
     }
 }
 
-/// 【丈八蛇矛】主动 50%: 对敌方全体发动1次武力攻击(58.4%，受武力)；若目标已处溃逃则使其陷入10.6%增伤减少(受武力)1回合
+/// 【丈八蛇矛】主动 50%: 对敌方全体发动1次武力攻击(55%，受武力)；若目标已处溃逃则使其陷入10%增伤减少(受武力)1回合
 pub struct ZhangBaSheMao;
 impl TreasureBehavior for ZhangBaSheMao {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, from_jinfan: bool) {
         let es = sim.enemies(u);
         let uatk = sim.u(u).atk();
         for &e in es.as_slice() {
-            sim.phys_hit_t(u, e, 0.584, 0.0, gj_bonus, from_jinfan);
+            sim.phys_hit_t(u, e, 0.55, 0.0, gj_bonus, from_jinfan);
             if sim.u(e).alive() && sim.u(e).has_dot_type(DotType::KuiTao) {
                 sim.apply_nonctrl_debuff(
                     u,
                     e,
                     BuffKind::DmgUpDebuff,
-                    0.106 * stat_scale(uatk),
+                    0.10 * stat_scale(uatk),
                     1,
                 );
             }
@@ -220,14 +220,14 @@ impl TreasureBehavior for HuoYunDao {
     }
 }
 
-/// 【镇泣戟】主动 50%: 使兵力比最低敌方统率-42.4点2回合，并发动武力攻击(243.8%，受武力)
+/// 【镇泣戟】主动 40%: 使兵力比最低敌方统率-40点2回合，并发动武力攻击(230%，受武力)
 pub struct ZhenQiJi;
 impl TreasureBehavior for ZhenQiJi {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, from_jinfan: bool) {
         let es = sim.enemies(u);
         if let Some(e) = sim.min_by_key(es, |x| x.hp_ratio()) {
-            sim.apply_nonctrl_debuff(u, e, BuffKind::DefDebuff, 42.4, 2);
-            sim.phys_hit_t(u, e, 2.438, 0.0, gj_bonus, from_jinfan);
+            sim.apply_nonctrl_debuff(u, e, BuffKind::DefDebuff, 40.0, 2);
+            sim.phys_hit_t(u, e, 2.30, 0.0, gj_bonus, from_jinfan);
         }
     }
 }
@@ -383,7 +383,7 @@ impl TreasureBehavior for TieTaiGong {
     }
 }
 
-/// 【孔雀羽扇】主动 50%: 使随机2敌智力免伤-12.72%(整场，叠3层)，分别智力攻击(95.4%，受智力)
+/// 【孔雀羽扇】主动 50%: 使随机2敌智力免伤-12%(整场，叠3层)，分别智力攻击(90%，受智力)
 pub struct KongQueYuShan;
 impl TreasureBehavior for KongQueYuShan {
     fn exec_active(sim: &mut BattleSim, u: URef, gj_bonus: f64, _from_jinfan: bool) {
@@ -396,7 +396,7 @@ impl TreasureBehavior for KongQueYuShan {
                 sim._hero_on_apply_special_debuff(u, e, dur2);
                 sim._on_debuff_applied(u, e, false);
             }
-            sim.int_hit_t(u, e, 0.954, 0.0, gj_bonus);
+            sim.int_hit_t(u, e, 0.90, 0.0, gj_bonus);
         }
     }
 }
@@ -621,12 +621,12 @@ impl TreasureBehavior for BaMianHanJian {
     }
 }
 
-/// 【黄金帅甲】主动 60%: 准备1回合，使自身获24.2%免伤增加(受统率)和55%援护，持续2回合
+/// 【黄金帅甲】主动 60%: 准备1回合，使自身获22%免伤增加(受统率)和55%援护，持续2回合
 pub struct HuangJinShuaiJia;
 impl TreasureBehavior for HuangJinShuaiJia {
     const IS_PREP: bool = true;
     fn exec_active(sim: &mut BattleSim, u: URef, _gj_bonus: f64, _from_jinfan: bool) {
-        let dr = 0.242 * stat_scale(sim.u(u).defense());
+        let dr = 0.22 * stat_scale(sim.u(u).defense());
         let dur2 = sim.ad(2);
         {
             let uu = sim.um(u);
@@ -677,7 +677,7 @@ impl TreasureBehavior for YaZiQiang {
     }
 }
 
-/// 【焚天琴】主动 55%: 对随机1-2敌施加灼烧2回合；若目标已处灼烧则获22.6%智力暴击和暴击伤害2回合
+/// 【焚天琴】主动 55%: 对随机1-2敌施加灼烧2回合；若目标已处灼烧则获20%智力暴击和暴击伤害2回合
 pub struct FenTianQin;
 impl TreasureBehavior for FenTianQin {
     fn exec_active(sim: &mut BattleSim, u: URef, _gj_bonus: f64, _from_jinfan: bool) {
@@ -689,8 +689,8 @@ impl TreasureBehavior for FenTianQin {
             if sim.u(e).has_dot_type(DotType::ZhuoShao) {
                 {
                     let uu = sim.um(u);
-                    uu.add_temp(BuffKind::IntCrit, 0.226, dur2);
-                    uu.add_temp(BuffKind::CritDmg, 0.226, dur2);
+                    uu.add_temp(BuffKind::IntCrit, 0.20, dur2);
+                    uu.add_temp(BuffKind::CritDmg, 0.20, dur2);
                 }
                 sim.notify_buff_gained(u);
             }
@@ -889,7 +889,7 @@ impl TreasureBehavior for TunTianLing {
     }
 }
 
-/// 【漆木书帙】主动 50%: 准备1回合，驱散我方全体2个负面，并为伤兵最多友方恢复伤兵(322%，受智力)
+/// 【漆木书帙】主动 50%: 准备1回合，驱散我方全体2个负面，并为伤兵最多友方恢复伤兵(290%，受智力)
 pub struct QiMuShuZhi;
 impl TreasureBehavior for QiMuShuZhi {
     const IS_PREP: bool = true;
@@ -899,7 +899,7 @@ impl TreasureBehavior for QiMuShuZhi {
             sim.um(a).cleanse(2, false);
         }
         if let Some(w) = sim.max_by_key(al, |x| x.wounded) {
-            sim.apply_heal(u, w, 3.22, StatType::Int, false, 0.0);
+            sim.apply_heal(u, w, 2.90, StatType::Int, false, 0.0);
         }
     }
 }
@@ -920,14 +920,14 @@ impl TreasureBehavior for WoLongDan {
     }
 }
 
-/// 【祛疾符水】主动 50%: 清除我方全体1个持续伤害或异常状态；若无则恢复兵力(117.8%，受智力)
+/// 【祛疾符水】主动 60%: 清除我方全体1个持续伤害或异常状态；若无则恢复兵力(110%，受智力)
 pub struct QuJiFuShui;
 impl TreasureBehavior for QuJiFuShui {
     fn exec_active(sim: &mut BattleSim, u: URef, _gj_bonus: f64, _from_jinfan: bool) {
         let al = sim.allies(u);
         for &a in al.as_slice() {
             if sim.um(a).cleanse(1, true) == 0 {
-                sim.apply_heal(u, a, 1.178, StatType::Int, false, 0.0);
+                sim.apply_heal(u, a, 1.10, StatType::Int, false, 0.0);
             }
         }
     }

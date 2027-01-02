@@ -402,13 +402,13 @@ impl TreasureBehavior for HuangXiPian {
     }
 }
 
-/// 【太平要术】指挥 100%: 我方全体智力和统率+6.2点；首回合开始使随机2-3敌陷入妖术和中毒2回合
+/// 【太平要术】指挥 100%: 我方全体智力和统率+5点；首回合开始使随机2-3敌陷入妖术和中毒2回合
 pub struct TaiPingYaoShu;
 impl TreasureBehavior for TaiPingYaoShu {
     fn prebattle(sim: &mut BattleSim, u: URef) {
         for a in &mut sim.teams[u.side] {
-            a.perm_int += 6.2;
-            a.perm_def += 6.2;
+            a.perm_int += 5.0;
+            a.perm_def += 5.0;
         }
     }
     fn setup_battle(sim: &mut BattleSim, u: URef, opp_side: usize) {
@@ -423,20 +423,20 @@ impl TreasureBehavior for TaiPingYaoShu {
     }
 }
 
-/// 【獬豸冠】指挥 100%: 免伤+12.72%；第3回合起武力最高友方获23.4武力(受统率)，智力最高获12.72%施疗(受统率)
+/// 【獬豸冠】指挥 100%: 免伤+12%；第3回合起武力最高友方获22武力(受统率)，智力最高获12%施疗(受统率)
 pub struct XieZhiGuan;
 impl TreasureBehavior for XieZhiGuan {
     fn prebattle(sim: &mut BattleSim, u: URef) {
-        sim.um(u).dmg_down_perm += 0.1272;
+        sim.um(u).dmg_down_perm += 0.12;
     }
     fn start_turn(sim: &mut BattleSim, u: URef, units: Pool, turn: i8) {
         if turn == 3 {
             let sc = stat_scale(sim.u(u).defense());
             if let Some(top_a) = sim.max_by_key(units, |x| x.atk()) {
-                sim.um(top_a).perm_atk += 23.4 * sc;
+                sim.um(top_a).perm_atk += 22.0 * sc;
             }
             if let Some(top_i) = sim.max_by_key(units, |x| x.intel()) {
-                sim.um(top_i).heal_out_perm += 0.1272 * sc;
+                sim.um(top_i).heal_out_perm += 0.12 * sc;
             }
         }
     }
@@ -723,14 +723,19 @@ impl TreasureBehavior for QiXingDeng {
     }
 }
 
-/// 【狮盔兽带】被动 100%: 首次冲锋后使目标武免-6.8%(受武力)，另2敌武力高挂混乱否则怯战1回合
+/// 【狮盔兽带】被动 100%: 首次冲锋后使目标武免-5%(受武力)，另2敌武力高挂混乱否则怯战1回合
 pub struct ShiKuiShouDai;
 impl TreasureBehavior for ShiKuiShouDai {
     fn on_charge_success(sim: &mut BattleSim, u: URef, t_c: URef) {
         if sim.u(t_c).alive() {
             let uatk = sim.u(u).atk();
-            sim.um(t_c)
-                .add_temp(BuffKind::PhysDmgDown, -0.068 * stat_scale(uatk), 2);
+            sim.apply_nonctrl_debuff(
+                u,
+                t_c,
+                BuffKind::PhysDmgDownDebuff,
+                0.05 * stat_scale(uatk),
+                2,
+            );
             let es2 = sim.enemies(u);
             for &o in es2.as_slice() {
                 if o != t_c {
@@ -818,7 +823,7 @@ impl TreasureBehavior for GuiNiuJinYin {
     }
 }
 
-/// 【连环秘策】被动 100%: 回合结束对前排和后排各随机1敌智力攻击(58.8%，受智力)；目标有减益则伤+42%
+/// 【连环秘策】被动 100%: 回合结束对前排和后排各随机1敌智力攻击(56%，受智力)；目标有减益则伤+40%
 pub struct LianHuanMiCe;
 impl TreasureBehavior for LianHuanMiCe {
     fn end_turn(sim: &mut BattleSim, u: URef, _turn: i8) {
@@ -841,7 +846,7 @@ impl TreasureBehavior for LianHuanMiCe {
                 .choose(if eb.is_empty() { es.as_slice() } else { eb.as_slice() });
             for tgt in [t1, t2] {
                 if sim.u(tgt).alive() {
-                    let r = 0.588 * if sim.u(tgt).has_debuff() { 1.42 } else { 1.0 };
+                    let r = 0.56 * if sim.u(tgt).has_debuff() { 1.40 } else { 1.0 };
                     sim.deal_damage(u, tgt, r, DmgParams::skill(DmgType::Int));
                 }
             }
@@ -865,13 +870,13 @@ impl TreasureBehavior for CangZhuBi {
     }
 }
 
-/// 【奇策集】被动 100%: 敌方每回合首次受自身施加负面后，78.8%陷入40%承疗减少(受智力)和随机持续伤害1回合
+/// 【奇策集】被动 100%: 敌方每回合首次受自身施加负面后，75%陷入40%承疗减少(受智力)和随机持续伤害1回合
 pub struct QiCeJi;
 impl TreasureBehavior for QiCeJi {
     fn on_debuff_applied(sim: &mut BattleSim, src: URef, tgt: URef) {
         if src.side != tgt.side && sim.u(src).qice_used_turn[tgt.idx] != sim.turn {
             sim.um(src).qice_used_turn[tgt.idx] = sim.turn;
-            if sim.rng.random() < 0.788 {
+            if sim.rng.random() < 0.75 {
                 // Intentionally direct add_temp/set_dot inside _on_debuff_applied to avoid recursion.
                 let intel = sim.u(src).intel();
                 let dur = sim.ad(1);

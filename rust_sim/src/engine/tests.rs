@@ -718,7 +718,7 @@ fn qiceji_triggers_once_per_target_without_recursion() {
         plain_spec(HeroId::MaLiang, Pos::Back, 1, Troop::Gong),
     ];
 
-    // Pick a seed where the 78.8% roll succeeds and check no recursion + per-target limit.
+    // Pick a seed where the 75% roll succeeds and check no recursion + per-target limit.
     let mut saw_trigger = false;
     for seed in 1..=20u64 {
         let mut rng = FastRng::seed_from_u64(seed);
@@ -746,7 +746,7 @@ fn qiceji_triggers_once_per_target_without_recursion() {
             break;
         }
     }
-    assert!(saw_trigger, "QiCeJi should trigger within 20 seeds (p=0.788)");
+    assert!(saw_trigger, "QiCeJi should trigger within 20 seeds (p=0.75)");
 }
 
 #[test]
@@ -1038,6 +1038,131 @@ fn fuzhoutiebian_scales_phys_attack_with_defense_not_atk() {
         high_def_low_atk > low_def_high_atk * 1.4,
         "FuZhouTieBian must scale damage with defense, not atk: low_def_high_atk={low_def_high_atk}, high_def_low_atk={high_def_low_atk}"
     );
+}
+
+#[test]
+fn hero_stat_scale_matches_liru_and_xiaoqiao_logs() {
+    // 李儒 郿坞献计: game_rules_doc.txt int=333.3 -> steal=7.1
+    assert!((5.0 * stat_scale(333.3) - 7.1).abs() < 0.05);
+    // 小乔 合欢结: battle_log_5.txt int≈300 -> dr_debuff=36%
+    assert!((0.27 * stat_scale(300.0) - 0.36).abs() < 0.002);
+    // 小乔 晓风残月: battle_log_5.txt int≈290 -> prob_bonus=6.5%
+    assert!((0.05 * stat_scale(290.0) - 0.065).abs() < 0.002);
+
+    // Verify LiRu setup_battle actually uses unified stat_scale.
+    let data = load_game_data();
+    let t0 = [
+        plain_spec(HeroId::LiRu, Pos::Back, 2, Troop::Gong),
+        plain_spec(HeroId::CaoRen, Pos::Front, 1, Troop::Qi),
+        plain_spec(HeroId::YuJin, Pos::Back, 1, Troop::Qiang),
+    ];
+    let t1 = plain_teams().1;
+    let mut rng = FastRng::seed_from_u64(19);
+    let mut sim = BattleSim::new(&data, &t0, &t1, &mut rng);
+    let lr = URef { side: 0, idx: 0 };
+    let e0 = URef { side: 1, idx: 0 };
+    let def_before = sim.u(e0).perm_def;
+    sim.um(lr).base_int = 333.3;
+    sim.um(lr).perm_int = 0.0;
+    sim._hero_setup_battle(lr, 0, 1);
+    let stolen = def_before - sim.u(e0).perm_def;
+    assert!(
+        (stolen - 7.13).abs() < 0.05,
+        "LiRu steal at int=333.3 should match log (~7.1): got {stolen}"
+    );
+}
+
+#[test]
+fn shikuishoudai_debuff_respects_wuxie_cleanse_and_increases_phys_dmg() {
+    assert!(BuffKind::PhysDmgDownDebuff.is_debuff());
+    assert!(BuffKind::PhysDmgDownDebuff.is_keji_blocked());
+
+    let data = load_game_data();
+    let (mut t0, t1) = plain_teams();
+    t0[0].treasures[0] = TreasureId::ShiKuiShouDai;
+    t0[0].treasure_len = 1;
+    let mut rng = FastRng::seed_from_u64(23);
+    let mut sim = BattleSim::new(&data, &t0, &t1, &mut rng);
+    let src = URef { side: 0, idx: 0 };
+    let tgt = URef { side: 1, idx: 0 };
+    sim.um(src).crit_rate_perm = -1.0;
+    sim.um(tgt).dodge_perm = -1.0;
+
+    // 1. Blocked by wuxie.
+    sim.um(tgt).wuxie_turns = 1;
+    sim._treasure_on_charge_success(src, tgt);
+    assert_eq!(sim.u(tgt).get_temp(BuffKind::PhysDmgDownDebuff), 0.0);
+
+    // 2. Applies cleanly once wuxie expires and increases physical damage taken.
+    sim.um(tgt).wuxie_turns = 0;
+    let base_dmg = sim.deal_damage(src, tgt, 1.0, DmgParams::skill(DmgType::Phys));
+    sim._treasure_on_charge_success(src, tgt);
+    assert!(sim.u(tgt).get_temp(BuffKind::PhysDmgDownDebuff) > 0.0);
+    let debuffed_dmg = sim.deal_damage(src, tgt, 1.0, DmgParams::skill(DmgType::Phys));
+    assert!(
+        debuffed_dmg > base_dmg * 1.04,
+        "PhysDmgDownDebuff should raise phys damage taken: base={base_dmg}, debuffed={debuffed_dmg}"
+    );
+
+    // 3. Cleansable by cleanse(..., false).
+    let removed = sim.um(tgt).cleanse(4, false);
+    assert!(removed >= 1);
+    assert_eq!(sim.u(tgt).get_temp(BuffKind::PhysDmgDownDebuff), 0.0);
+}
+
+#[test]
+fn heal_formula_matches_battle_logs_and_treasures_use_base_lv10() {
+    let data = load_game_data();
+    let (mut t0, t1) = plain_teams();
+    t0[0].treasures[0] = TreasureId::TaiPingYaoShu;
+    t0[0].treasures[1] = TreasureId::XieZhiGuan;
+    t0[0].treasure_len = 2;
+    let mut rng = FastRng::seed_from_u64(31);
+    let mut sim = BattleSim::new(&data, &t0, &t1, &mut rng);
+
+    let src = URef { side: 0, idx: 0 };
+    let tgt = URef { side: 0, idx: 1 };
+
+    // Verify 4 clean full-HP battle-log heal points match within ±3% using stat_scale.
+    let cases = [
+        (7838.0, 348.9, 3.80, 0.00, 1904.0), // log5 貂蝉 惊鸿披帛
+        (7853.0, 348.9, 1.50, 0.00, 779.0),  // log5 貂蝉 夜研铃
+        (8189.0, 372.9, 1.50, 0.00, 806.0),  // log5 华佗 灵枢九针
+        (7700.0, 282.7, 0.728, 0.10, 350.0), // log2 华佗 博雅爵 (+10% 虚怀若谷)
+    ];
+    for (hp, intel, rate, heal_out, expected) in cases {
+        sim.um(src).hp = hp;
+        sim.um(src).base_int = intel;
+        sim.um(src).perm_int = 0.0;
+        sim.um(src).heal_out_perm = heal_out;
+        sim.um(tgt).hp = 3000.0;
+        sim.um(tgt).wounded = 6000.0;
+        sim.um(tgt).heal_in_perm = 0.0;
+        let actual = sim.apply_heal(src, tgt, rate, StatType::Int, false, 0.0);
+        let rel = (actual - expected).abs() / expected;
+        assert!(
+            rel < 0.03,
+            "heal mismatch for hp={hp}, int={intel}, rate={rate}: got={actual:.1}, expected={expected}"
+        );
+    }
+
+    // Verify base_lv10 normalization on TaiPingYaoShu (+5), XieZhiGuan (+12%), KongQueYuShan (-12%).
+    let mut rng2 = FastRng::seed_from_u64(32);
+    let mut sim2 = BattleSim::new(&data, &t0, &t1, &mut rng2);
+    let u0 = URef { side: 0, idx: 0 };
+    sim2.um(u0).perm_int = 0.0;
+    sim2.um(u0).perm_def = 0.0;
+    sim2.um(u0).dmg_down_perm = 0.0;
+    sim2._apply_treasure_prebattle(u0);
+    assert!((sim2.u(u0).perm_int - 5.0).abs() < 1e-6);
+    assert!((sim2.u(u0).perm_def - 5.0).abs() < 1e-6);
+    assert!((sim2.u(u0).dmg_down_perm - 0.12).abs() < 1e-6);
+
+    let e0 = URef { side: 1, idx: 0 };
+    sim2.um(e0).kongque_debuff = 1;
+    let mut dd = 0.0;
+    sim2._treasure_int_dmg_down_state_tgt(e0, &mut dd);
+    assert!((dd - (-0.12)).abs() < 1e-6);
 }
 
 

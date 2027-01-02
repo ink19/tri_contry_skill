@@ -126,7 +126,8 @@ impl<'a> BattleSim<'a> {
         match p.dmg_type {
             DmgType::Phys => {
                 let tu = self.u(tgt);
-                dmg_down += tu.phys_dmg_down_perm + tu.get_temp(BuffKind::PhysDmgDown);
+                dmg_down += tu.phys_dmg_down_perm + tu.get_temp(BuffKind::PhysDmgDown)
+                    - tu.get_temp(BuffKind::PhysDmgDownDebuff);
             }
             DmgType::Int => {
                 let tu = self.u(tgt);

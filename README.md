@@ -181,7 +181,7 @@ cargo build --release --manifest-path rust_sim/Cargo.toml
 - **引擎架构与机制校准（v4.3+ 解耦重构版）**：
   - 纯内核零 `HeroId::` / `TreasureId::` / `BondId::` 逻辑分支，零编译告警、生产代码零 `.unwrap()`，内置 18 个单元测试（引擎 15 个 + 优化器 3 个）；
   - 统一 `apply_nonctrl_debuff` / `apply_hard_heal` / `apply_dot` / `apply_ctrl` 路由，孔雀羽扇受**无懈**拦截；
-  - 支持主动阶段跨回合持续时长（`ad()`）及战报校准的智力斜率（昭烈袍/左氏春秋 `/765`、卧龙铛 `/730`、灵枢九针 `/760`、屯田令 `/550`）。
+  - 支持主动阶段跨回合持续时长（`ad()`）及战报校准的统一属性缩放公式 `stat_scale(s) = (0.5 + s / 360.0).max(0.10)`（等价 `1.0 + (s - 180.0) / 360.0`，覆盖全部宝物、武将受属性影响系数与治疗属性缩放，匹配 `game_rules_doc.txt` / `battle_log_2.txt` / `battle_log_5.txt`）；已修复【覆舟铁鞭】统率攻击、【狮盔兽带】负面路由（`PhysDmgDownDebuff`），并将 15 件混入 1 阶数值的宝物统一回退至 0 阶（`base_lv10`）基准。
 - **`data/game/full_game_data.json` 已合入热更包 `v1.0.7.278` 校验确认的**：
   - 79 名武将真实 1 级基础四维属性（`基础武力/智力/统率/先攻`）
   - 25 名武将修正后的兵种适性

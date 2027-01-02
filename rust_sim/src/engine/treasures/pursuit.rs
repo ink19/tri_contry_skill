@@ -109,7 +109,7 @@ impl TreasureBehavior for JieTouDaDao {
     }
 }
 
-/// 【虎步弓】追击 30%: 普攻后对随机1支敌方部队发动1次武力攻击(伤害率89.2%，受武力)，若其为敌方武力最高，则额外发动1次(89.2%，受武力)
+/// 【虎步弓】追击 30%: 普攻后对随机1支敌方部队发动1次武力攻击(伤害率85%，受武力)，若其为敌方武力最高，则额外发动1次(85%，受武力)
 pub struct HuBuGong;
 impl TreasureBehavior for HuBuGong {
     fn cast_pursuit(sim: &mut BattleSim, u: URef) {
@@ -119,14 +119,14 @@ impl TreasureBehavior for HuBuGong {
         }
         let e = sim.rng.choose(es.as_slice());
         let top_a = sim.max_by_key(es, |x| x.atk());
-        sim.deal_damage(u, e, 0.892, DmgParams::skill(DmgType::Phys));
+        sim.deal_damage(u, e, 0.85, DmgParams::skill(DmgType::Phys));
         if top_a == Some(e) && sim.u(e).alive() {
-            sim.deal_damage(u, e, 0.892, DmgParams::skill(DmgType::Phys));
+            sim.deal_damage(u, e, 0.85, DmgParams::skill(DmgType::Phys));
         }
     }
 }
 
-/// 【驱虎策】追击 20%: 普攻后对随机1敌智力攻击(66%，受智力)，50%几率挂混乱1回合
+/// 【驱虎策】追击 20%: 普攻后对随机1敌智力攻击(55%，受智力)，50%几率挂混乱1回合
 pub struct QuHuCe;
 impl TreasureBehavior for QuHuCe {
     fn cast_pursuit(sim: &mut BattleSim, u: URef) {
@@ -135,7 +135,7 @@ impl TreasureBehavior for QuHuCe {
             return;
         }
         let e = sim.rng.choose(es.as_slice());
-        sim.deal_damage(u, e, 0.66, DmgParams::skill(DmgType::Int));
+        sim.deal_damage(u, e, 0.55, DmgParams::skill(DmgType::Int));
         if sim.rng.random() < 0.50 {
             sim.apply_ctrl(u, e, CtrlType::HunLuan, 1);
         }
@@ -159,11 +159,11 @@ impl TreasureBehavior for KuangGeJi {
     }
 }
 
-/// 【天香扇】追击 35%: 普攻后驱散敌方随机1支优先前排1个强化状态，自带宝物获16.6%主动概率增加1回合
+/// 【天香扇】追击 35%: 普攻后驱散敌方随机1支优先前排1个强化状态，自带宝物获15%主动概率增加1回合
 pub struct TianXiangShan;
 impl TreasureBehavior for TianXiangShan {
     fn cast_pursuit(sim: &mut BattleSim, u: URef) {
-        sim.um(u).add_temp(BuffKind::InnateProb, 0.166, 1);
+        sim.um(u).add_temp(BuffKind::InnateProb, 0.15, 1);
     }
 }
 

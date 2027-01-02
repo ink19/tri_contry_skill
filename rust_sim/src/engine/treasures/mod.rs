@@ -427,7 +427,7 @@ impl<'a> BattleSim<'a> {
     pub(super) fn _treasure_int_dmg_down_state_tgt(&self, tgt: URef, dmg_down: &mut f64) {
         let tu = self.u(tgt);
         if tu.keji_turns <= 0 && tu.kongque_debuff > 0 {
-            *dmg_down -= (tu.kongque_debuff as f64) * 0.1272;
+            *dmg_down -= (tu.kongque_debuff as f64) * 0.12;
         }
     }
 

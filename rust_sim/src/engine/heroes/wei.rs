@@ -1,7 +1,7 @@
 //! 魏国武将：每位武将一个零大小结构体 + `impl HeroBehavior`，全部技能与被动钩子集中在一处。
 
 use super::behavior::HeroBehavior;
-use crate::engine::{BattleSim, DmgParams, Pool, URef, Unit};
+use crate::engine::{stat_scale, BattleSim, DmgParams, Pool, URef, Unit};
 use crate::ids::{
     BuffKind, CtrlType, DmgType, DotType, Faction, HeroId, Pos, Quality, StatType, TreasureId,
 };
@@ -32,7 +32,7 @@ impl HeroBehavior for CaoCao {
             .filter(|a| a.pos == Pos::Back)
             .count() as f64;
         let scale =
-            (1.0 + sim.u(u).highest_stat() / 830.0) * if sk == 1 /* 横槊赋诗 */ { 1.20 } else { 1.0 };
+            stat_scale(sim.u(u).highest_stat()) * if sk == 1 /* 横槊赋诗 */ { 1.20 } else { 1.0 };
         for a in &mut sim.teams[side] {
             a.dmg_down_perm += 0.06 * n_front * scale;
             a.dmg_up_perm += 0.09 * n_back * scale;
@@ -282,7 +282,7 @@ impl HeroBehavior for LiDian {
     fn prebattle(sim: &mut BattleSim, u: URef) {
         let side = u.side;
         let is_org = sim.u(u).quality == Quality::Orange;
-        let sc = 1.0 + sim.u(u).defense() / 500.0;
+        let sc = stat_scale(sim.u(u).defense());
         let (atk_b, ls_b) = if is_org { (30.5, 0.152) } else { (16.0, 0.08) };
         for a in &mut sim.teams[side] {
             a.perm_atk += atk_b * sc;
@@ -552,7 +552,7 @@ impl HeroBehavior for XiaHouDun {
                     tgt,
                     src,
                     BuffKind::DmgUpDebuff,
-                    deb * (1.0 + tatk / 500.0),
+                    deb * stat_scale(tatk),
                     1,
                 );
             }
@@ -593,7 +593,7 @@ impl HeroBehavior for CaoRen {
                 let d = sim.u(tgt).defense();
                 let tu = sim.um(tgt);
                 tu.caoren_dr_stacks += 1;
-                tu.dmg_down_perm += 0.05 * (1.0 + d / 720.0);
+                tu.dmg_down_perm += 0.05 * stat_scale(d);
             }
             sim.apply_heal(tgt, tgt, 0.40, StatType::Def, false, 0.0);
         }

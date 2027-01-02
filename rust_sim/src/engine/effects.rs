@@ -129,7 +129,7 @@ impl<'a> BattleSim<'a> {
             fixed_val * heal_mult
         } else {
             let troop_base = su.hp.max(400.0).powf(0.15) * 90.0;
-            let stat_scale = 0.45 + s / 420.0;
+            let stat_scale = super::stat_scale(s);
             let lost_mult = if extra_lost_scale {
                 1.0 + 0.5 * tu.lost_ratio()
             } else {

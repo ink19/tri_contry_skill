@@ -271,6 +271,7 @@ pub enum BuffKind {
     HyyTarget = 43,
     WenchouT = 44,
     ExtraNormalAtks = 45,
+    PhysDmgDownDebuff = 46,
 }
 
 impl BuffKind {
@@ -286,6 +287,7 @@ impl BuffKind {
                 | BuffKind::AtkPctDebuff
                 | BuffKind::IntPctDebuff
                 | BuffKind::DefPctDebuff
+                | BuffKind::PhysDmgDownDebuff
         )
     }
 
@@ -305,6 +307,7 @@ impl BuffKind {
                 | BuffKind::AtkPctDebuff
                 | BuffKind::IntPctDebuff
                 | BuffKind::DefPctDebuff
+                | BuffKind::PhysDmgDownDebuff
         )
     }
 
@@ -321,10 +324,11 @@ impl BuffKind {
                 | BuffKind::IntPctDebuff
                 | BuffKind::DefPctDebuff
                 | BuffKind::HealInDebuff
+                | BuffKind::PhysDmgDownDebuff
         )
     }
 
-    pub const CLEANSE_ORDER: [BuffKind; 12] = [
+    pub const CLEANSE_ORDER: [BuffKind; 13] = [
         BuffKind::DmgDownDebuff,
         BuffKind::DmgUpDebuff,
         BuffKind::DefDebuff,
@@ -337,6 +341,7 @@ impl BuffKind {
         BuffKind::AtkPctDebuff,
         BuffKind::IntPctDebuff,
         BuffKind::DefPctDebuff,
+        BuffKind::PhysDmgDownDebuff,
     ];
 }
 

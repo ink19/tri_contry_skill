@@ -1,7 +1,7 @@
 //! 吴国武将：每位武将一个零大小结构体 + `impl HeroBehavior`，全部技能与被动钩子集中在一处。
 
 use super::behavior::HeroBehavior;
-use crate::engine::{BattleSim, DmgParams, Pool, URef, Unit};
+use crate::engine::{stat_scale, BattleSim, DmgParams, Pool, URef, Unit};
 use crate::ids::{BuffKind, CtrlType, DmgType, DotType, Faction, Gender, Pos, Quality, StatType};
 
 /// 【孙坚】自带:烈虎披风 (sk1=吴室雄风, sk2=魂佑江东)
@@ -10,7 +10,7 @@ impl HeroBehavior for SunJian {
     fn prebattle(sim: &mut BattleSim, u: URef) {
         let side = u.side;
         let sk = sim.u(u).sk;
-        let sc = 1.0 + sim.u(u).defense() / 720.0;
+        let sc = stat_scale(sim.u(u).defense());
         for a in &mut sim.teams[side] {
             a.crit_rate_perm += 0.15 * sc;
             a.crit_dmg_perm += 0.15 * sc;
@@ -60,7 +60,7 @@ impl HeroBehavior for SunQuan {
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
         let al = sim.allies(u);
         let dur1 = sim.ad(1);
-        let sc = 1.0 + sim.u(u).highest_stat() / 450.0;
+        let sc = stat_scale(sim.u(u).highest_stat());
         for &a in al.as_slice() {
             {
                 let au = sim.um(a);
@@ -88,7 +88,7 @@ impl HeroBehavior for SunQuan {
             let es = sim.enemies(u);
             let en_hp: f64 = es.as_slice().iter().map(|&e| sim.u(e).hp).sum();
             let b = 0.10
-                * (1.0 + sim.u(u).highest_stat() / 400.0)
+                * stat_scale(sim.u(u).highest_stat())
                 * if my_hp < en_hp { 2.0 } else { 1.0 };
             for &a in units.as_slice() {
                 sim.um(a).add_temp(BuffKind::CritRate, b, 1);
@@ -366,7 +366,7 @@ impl HeroBehavior for HuangGai {
 
     fn cast_innate_active(sim: &mut BattleSim, u: URef) {
         let es = sim.enemies(u);
-        let deb = 0.076 * (1.0 + sim.u(u).defense() / 500.0);
+        let deb = 0.076 * stat_scale(sim.u(u).defense());
         for &e in es.as_slice() {
             sim.apply_nonctrl_debuff(u, e, BuffKind::DmgUpDebuff, deb, 2);
             if !sim.u(e).has_dot_type(DotType::ZhuoShao) {
@@ -422,7 +422,7 @@ impl HeroBehavior for LvMeng {
                 let v = sim.u(u).atk() * 0.08;
                 sim.um(u).add_temp(BuffKind::IntFlat, v, dur1);
             } else {
-                let p = 0.33 * (1.0 + sim.u(u).intel() / 500.0);
+                let p = (0.33 * stat_scale(sim.u(u).intel())).min(1.0);
                 let es = sim.enemies(u);
                 for &e in es.as_slice() {
                     if sim.rng.random() < p {
@@ -546,7 +546,7 @@ impl HeroBehavior for DaQiao {
     fn prebattle(sim: &mut BattleSim, u: URef) {
         let side = u.side;
         if sim.u(u).sk == 2 /* 瑶林琼树 */ {
-            let add = 0.10 * (1.0 + sim.u(u).intel() / 500.0);
+            let add = 0.10 * stat_scale(sim.u(u).intel());
             for a in &mut sim.teams[side] {
                 if a.gender == Gender::F {
                     a.heal_in_perm += add;
@@ -564,7 +564,7 @@ impl HeroBehavior for DaQiao {
     #[inline]
     fn on_dmg_mods_tgt_b(sim: &BattleSim, src: URef, tgt: URef, dmg_down: &mut f64) {
         if sim.u(tgt).sk == 1 /* 流绪微梦 */ && sim.u(src).gender == Gender::M {
-            *dmg_down += 0.13 * (1.0 + sim.u(tgt).intel() / 500.0);
+            *dmg_down += 0.13 * stat_scale(sim.u(tgt).intel());
         }
     }
 
@@ -584,14 +584,14 @@ impl HeroBehavior for XiaoQiao {
         let sk = sim.u(u).sk;
         let mut p = 0.50;
         if sk == 2 /* 晓风残月 */ {
-            p += 0.05 * (1.0 + sim.u(u).intel() / 300.0);
+            p += 0.05 * stat_scale(sim.u(u).intel());
         }
         Some((p, sk != 1 /* 春树暮云 */))
     }
 
     fn prebattle(sim: &mut BattleSim, u: URef) {
         if sim.u(u).sk == 1 /* 春树暮云 */ {
-            let add = 0.15 * (1.0 + sim.u(u).intel() / 500.0);
+            let add = 0.15 * stat_scale(sim.u(u).intel());
             sim.um(u).dmg_down_perm += add;
         }
     }
@@ -614,7 +614,7 @@ impl HeroBehavior for XiaoQiao {
                         u,
                         e,
                         BuffKind::DmgDownDebuff,
-                        0.27 * (1.0 + u_int / 500.0),
+                        0.27 * stat_scale(u_int),
                         dur,
                     );
                 }
@@ -657,7 +657,7 @@ impl HeroBehavior for ZhangZhao {
         let al = sim.allies(u);
         let dur2 = sim.ad(2);
         let a = sim.rng.choose(al.as_slice());
-        let val = 50.0 * (1.0 + sim.u(u).intel() / 500.0);
+        let val = 50.0 * stat_scale(sim.u(u).intel());
         let aa = sim.u(a).atk();
         let ai = sim.u(a).intel();
         let ad = sim.u(a).defense();
@@ -689,7 +689,7 @@ impl HeroBehavior for XuSheng {
     fn on_before_normal_attack_ally(sim: &mut BattleSim, xs: URef, u: URef) {
         let is_org = sim.u(xs).quality == Quality::Orange;
         let (atk_b, dmg_b) = if is_org { (10.0, 0.08) } else { (5.0, 0.04) };
-        let sc = 1.0 + sim.u(xs).atk() / 400.0;
+        let sc = stat_scale(sim.u(xs).atk());
         if sim.rng.random() < 0.50 {
             sim.um(u).add_temp(BuffKind::AtkFlat, atk_b * sc, 1);
         }
@@ -788,7 +788,7 @@ impl HeroBehavior for PanZhang {
             let e = ts.items[0];
             sim.apply_nonctrl_debuff(u, e, BuffKind::AtkPctDebuff, steal, 1);
             sim.apply_nonctrl_debuff(u, e, BuffKind::DefPctDebuff, steal, 1);
-            let r = rate_base * (1.0 + sim.u(u).defense() / 500.0);
+            let r = rate_base * stat_scale(sim.u(u).defense());
             sim.deal_damage(u, e, r, DmgParams::innate(DmgType::Phys));
         }
     }

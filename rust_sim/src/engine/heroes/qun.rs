@@ -113,11 +113,11 @@ impl HeroBehavior for YuanShao {
         if dmg_type == DmgType::Phys && sim.u(a_ref).yuanshao_phys_ord > 0 {
             let hs = sim.u(a_ref).highest_stat();
             sim.um(a_ref).yuanshao_phys_ord -= 1;
-            *dmg_up += 0.20 * (1.0 + hs / 450.0);
+            *dmg_up += 0.20 * stat_scale(hs);
         } else if dmg_type == DmgType::Int && sim.u(a_ref).yuanshao_int_ord > 0 {
             let hs = sim.u(a_ref).highest_stat();
             sim.um(a_ref).yuanshao_int_ord -= 1;
-            *dmg_up += 0.20 * (1.0 + hs / 450.0);
+            *dmg_up += 0.20 * stat_scale(hs);
         }
     }
 }
@@ -188,7 +188,7 @@ impl HeroBehavior for DiaoChan {
         let side = u.side;
         let sk = sim.u(u).sk;
         if sk == 1 /* 玉碎朱砂 */ {
-            let val = 0.12 * (1.0 + sim.u(u).intel() / 500.0);
+            let val = 0.12 * stat_scale(sim.u(u).intel());
             let u_pos = sim.u(u).pos;
             sim.um(u).dmg_down_perm += val;
             let mut males = Pool::new();
@@ -508,7 +508,7 @@ impl HeroBehavior for LiRu {
 
     fn setup_battle(sim: &mut BattleSim, u: URef, side: usize, opp_side: usize) {
         if sim.u(u).sk == 2 /* 郿坞献计 */ {
-            let steal = 5.0 * (1.0 + sim.u(u).intel() / 350.0);
+            let steal = 5.0 * stat_scale(sim.u(u).intel());
             for eidx in 0..3 {
                 sim.teams[opp_side][eidx].perm_def -= steal;
             }
@@ -672,7 +672,7 @@ impl HeroBehavior for ShenPei {
         let (dr_base, aid_per) = if is_org { (0.75, 0.265) } else { (0.30, 0.20) };
         let es = sim.enemies(u);
         let dur1 = sim.ad(1);
-        let dr = dr_base * (1.0 + sim.u(u).defense() / 500.0);
+        let dr = dr_base * stat_scale(sim.u(u).defense());
         sim.um(u).add_temp(BuffKind::PhysDmgDown, dr, dur1);
         let ur = sim.u(u).hp_ratio();
         let cnt = es
@@ -732,7 +732,7 @@ impl HeroBehavior for HuCheEr {
         let al = sim.allies(u);
         let dur2 = sim.ad(2);
         let e = sim.rng.choose(es.as_slice());
-        let v = base_v * (1.0 + sim.u(u).atk() / 400.0);
+        let v = base_v * stat_scale(sim.u(u).atk());
         sim.apply_nonctrl_debuff(u, e, BuffKind::AtkDebuff, v, 2);
         sim.apply_nonctrl_debuff(u, e, BuffKind::IntDebuff, v, 2);
         if let Some(ta) = sim.max_by_key(al, |x| x.atk()) {

@@ -1,7 +1,7 @@
 //! 蜀国武将：每位武将一个零大小结构体 + `impl HeroBehavior`，全部技能与被动钩子集中在一处。
 
 use super::behavior::HeroBehavior;
-use crate::engine::{BattleSim, DmgParams, Pool, URef, Unit};
+use crate::engine::{stat_scale, BattleSim, DmgParams, Pool, URef, Unit};
 use crate::ids::{BuffKind, CtrlType, DmgType, DotType, Faction, LianhuanMode, Pos, Quality, StatType};
 
 /// 【关羽】自带:忠义愤 (sk1=一骑当千, sk2=单刀赴会)
@@ -138,8 +138,8 @@ impl HeroBehavior for ZhuGeLiang {
 
     #[inline]
     fn on_int_skill_dmg_down_ally(a: &Unit, dmg_down: &mut f64) {
-        // 卧龙铛：智力技能免伤（v4.3 校准斜率 /730）
-        *dmg_down += 0.16 * (1.0 + a.intel() / 730.0);
+        // 卧龙铛：智力技能免伤（统一 stat_scale）
+        *dmg_down += 0.16 * stat_scale(a.intel());
     }
 
     #[inline]
@@ -165,7 +165,7 @@ impl HeroBehavior for MaChao {
         if sim.u(u).sk == 1 /* 铁骑突袭 */ {
             let al_now = sim.allies(u);
             if let Some(top_i) = sim.max_by_key(al_now, |x| x.intel()) {
-                return 50.0 * (1.0 + sim.u(top_i).intel() / 200.0);
+                return 50.0 * stat_scale(sim.u(top_i).intel());
             }
         }
         0.0
@@ -257,7 +257,7 @@ impl HeroBehavior for PangTong {
         } else {
             LianhuanMode::ShareDmg
         };
-        let deb = 0.18 * (1.0 + sim.u(u).intel() / 765.0);
+        let deb = 0.18 * stat_scale(sim.u(u).intel());
         for &e in es.as_slice() {
             if sim.u(e).alive() && sim.u(e).wuxie_turns == 0 {
                 let eu = sim.um(e);
@@ -500,7 +500,7 @@ impl HeroBehavior for HuangYueYing {
         let tu = sim.um(t);
         tu.perm_int += ui * 0.12;
         tu.perm_def += ui * 0.12;
-        tu.add_temp(BuffKind::HyyMaleDr, 0.12 * (1.0 + ui / 500.0), 8);
+        tu.add_temp(BuffKind::HyyMaleDr, 0.12 * stat_scale(ui), 8);
         tu.add_temp(BuffKind::HyyTarget, 1.0, 8);
     }
 
@@ -744,7 +744,7 @@ impl HeroBehavior for MaLiang {
         let (deb_base, rate) = if is_org { (0.18, 3.90) } else { (0.12, 1.30) };
         let es = sim.enemies(u);
         let e = sim.rng.choose(es.as_slice());
-        let deb = deb_base * (1.0 + sim.u(u).intel() / 500.0);
+        let deb = deb_base * stat_scale(sim.u(u).intel());
         sim.apply_nonctrl_debuff(u, e, BuffKind::DmgDownDebuff, deb, 2);
         sim.deal_damage(u, e, rate, DmgParams::innate(DmgType::Int));
     }
